@@ -3,6 +3,13 @@
 O AcoustID diz qual é a gravação, mas não o álbum: a mesma música sai no álbum de estúdio, em
 singles, ao vivo e em coletâneas. Aqui se escolhe o álbum de estúdio original (o mais antigo),
 o mesmo para as músicas de uma pasta, e dele vêm faixa, disco, ano, gravadora e código de barras."""
+import json
+import sqlite3
+import threading
+import time
+import zlib
+from pathlib import Path
+
 import httpx
 
 from mlo import online
@@ -14,10 +21,84 @@ PRIMARY = {"album": 0, "ep": 1, "single": 2}
 _releases: dict[str, dict] = {}  # release id → JSON completo (não muda; vale pela sessão toda)
 
 
+CACHE_DAYS = 90  # depois disso pergunta de novo: o MusicBrainz é corrigido pelas pessoas
+_cache: dict[str, Path | None] = {"path": None}  # None (testes) = sem cache em disco
+_cache_lock = threading.Lock()
+
+
+def use_cache(path: Path | None) -> None:
+    """Respostas guardadas em disco: uma biblioteca grande leva horas (1 pedido por segundo) e o que já foi
+    respondido não se perde se o app fechar. É só um cache: com problema, segue sem ele."""
+    _cache["path"] = path
+    try:
+        _sql("DELETE FROM recordings WHERE at < ?", (time.time() - CACHE_DAYS * 86400,))
+    except sqlite3.Error:
+        _cache["path"] = None
+
+
+def forget() -> None:
+    """Ler tudo de novo: pergunta outra vez também ao MusicBrainz."""
+    try:
+        _sql("DELETE FROM recordings")
+    except sqlite3.Error:
+        pass
+
+
+def _sql(sql: str, *rows: tuple) -> list:
+    if not _cache["path"]:
+        return []
+    with _cache_lock:
+        c = sqlite3.connect(str(_cache["path"]), timeout=30)
+        try:
+            with c:
+                c.execute("CREATE TABLE IF NOT EXISTS recordings(id TEXT PRIMARY KEY, at REAL, data BLOB)")
+                if len(rows) > 1:
+                    c.executemany(sql, rows)
+                    return []
+                return c.execute(sql, rows[0] if rows else ()).fetchall()
+        finally:
+            c.close()
+
+
+def _cached(ids: list[str]) -> dict[str, dict]:
+    out = {}
+    try:
+        for s in range(0, len(ids), 500):
+            part = ids[s:s + 500]
+            for rid, data in _sql(f"SELECT id, data FROM recordings WHERE id IN ({','.join('?' * len(part))})", tuple(part)):
+                out[rid] = json.loads(zlib.decompress(data))
+    except (sqlite3.Error, zlib.error, ValueError):
+        return {}
+    return out
+
+
+def _known(ids: list[str]) -> set[str]:
+    """Quais já estão guardadas (sem abrir o conteúdo)."""
+    try:
+        return {r for s in range(0, len(ids), 500) for (r,) in _sql(
+            f"SELECT id FROM recordings WHERE id IN ({','.join('?' * len(ids[s:s + 500]))})", tuple(ids[s:s + 500]))}
+    except sqlite3.Error:
+        return set()
+
+
 def recordings(rids: list[str]) -> dict[str, dict]:
-    """Gravações (com lançamentos, faixa e disco) de várias ids, até 25 por busca."""
-    out: dict[str, dict] = {}
+    """Gravações (com lançamentos, faixa e disco) de várias ids, até 25 por busca. As já guardadas em
+    disco não são pedidas de novo."""
     ids = list(dict.fromkeys(i for i in rids if i))
+    out = _cached(ids)
+    ids = [i for i in ids if i not in out]
+    new = _ask_recordings(ids)
+    if new:
+        try:
+            _sql("INSERT OR REPLACE INTO recordings VALUES(?,?,?)",
+                 *[(k, time.time(), zlib.compress(json.dumps(v).encode())) for k, v in new.items()])
+        except sqlite3.Error:
+            pass
+    return {**out, **new}
+
+
+def _ask_recordings(ids: list[str]) -> dict[str, dict]:
+    out: dict[str, dict] = {}
     for start in range(0, len(ids), BATCH):
         q = "rid:(" + " OR ".join(ids[start:start + BATCH]) + ")"
         d = online.retrying(lambda: online._mb_get("recording", {"query": q, "limit": 100}))
@@ -215,6 +296,18 @@ def _search_track(rel: dict) -> dict:
     return {}
 
 
+PATIENCE = 4  # com mais lotes que isto pela frente vale esperar o MusicBrainz voltar
+
+
+def _rest(go) -> bool:
+    """Espera o fim do descanso do MusicBrainz (limite de uso), respeitando pausar/cancelar."""
+    while (left := online._mb_cool[0] - time.monotonic()) > 0:
+        if not go():
+            return False
+        time.sleep(min(left, 1))
+    return True
+
+
 def by_mbid(rows: list[dict], step=lambda n, total: True) -> dict[int, dict]:
     """Como o Picard: com o ID gravado na música não precisa pesquisar pelo nome. As gravações vão
     em lotes de 25 na busca, que já traz todos os lançamentos de cada uma (faixa, disco, data, tipo):
@@ -226,14 +319,37 @@ def by_mbid(rows: list[dict], step=lambda n, total: True) -> dict[int, dict]:
     out: dict[int, dict] = {}
     with_rec = [r for r in rows if r.get("mb_recording")]
     by_album = [r for r in rows if not r.get("mb_recording") and r.get("mb_release")]
-    if with_rec:
-        if not step(0, 1 + len({r["mb_release"] for r in by_album})):
+    # um lote de cada vez: só ele fica na memória (com todas de uma vez, 16 mil músicas passavam de 1,5 GB)
+    # e uma falha passageira perde só o lote, não o atalho da biblioteca inteira
+    ids = list(dict.fromkeys(r["mb_recording"] for r in with_rec))
+    have = _known(ids)
+    ids.sort(key=lambda i: i not in have)  # as já guardadas primeiro
+    of: dict[str, list[dict]] = {}
+    for r in with_rec:
+        of.setdefault(r["mb_recording"], []).append(r)
+    lots = [ids[s:s + BATCH] for s in range(0, len(ids), BATCH)]
+    albums = len({r["mb_release"] for r in by_album})
+    strikes = 0
+    for n, lot in enumerate(lots):
+        if not step(n, len(lots) + albums):
             return out
         try:
-            recs = recordings([r["mb_recording"] for r in with_rec])
-        except Exception:  # MusicBrainz fora do ar: ficam para a pesquisa pelo nome
-            recs = None
-        for r in with_rec if recs is not None else []:
+            recs = recordings(lot)
+            strikes = 0
+        except Exception:
+            strikes += 1
+            if strikes >= 3 or len(lots) - n <= PATIENCE:
+                if strikes >= 3:
+                    break  # MusicBrainz fora do ar: as que faltam ficam para a pesquisa pelo nome
+                continue
+            if not _rest(lambda: step(n, len(lots) + albums)):
+                return out
+            try:  # descansou: o mesmo lote outra vez
+                recs = recordings(lot)
+                strikes = 0
+            except Exception:
+                continue
+        for r in [r for i in lot for r in of[i]]:
             rec = recs.get(r["mb_recording"])
             if not rec:  # gravação fora da busca: o lançamento gravado na música ainda pode dizer
                 if r.get("mb_release"):
@@ -251,8 +367,8 @@ def by_mbid(rows: list[dict], step=lambda n, total: True) -> dict[int, dict]:
     groups: dict[str, list[dict]] = {}
     for r in by_album:
         groups.setdefault(r["mb_release"], []).append(r)
-    total = len(groups) + 1
-    for n, (rid, items) in enumerate(groups.items(), 1):
+    total = len(lots) + len(groups)
+    for n, (rid, items) in enumerate(groups.items(), len(lots)):
         if not step(n, total):
             return out
         try:

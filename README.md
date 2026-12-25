@@ -87,6 +87,8 @@ Already have a library? Point to it on the same screen. You can change any folde
 | **Covers and lyrics** | Finds both, with synced lyrics when available. |
 | **Organizing** | Copies, moves or reorganizes in place, with preset or custom folder formats. |
 | **Automatic inbox** (Docker) | Organizes what lands in `Inbox`. Songs it is not sure about go to `_Review`. |
+| **Monthly library check** (Docker) | Reads the library once a month, organizes new songs it is sure about, fills in missing tags and lists the rest for you to approve. |
+| **Wrong names found by sound** | Compares the songs with each other, offline: the same sound under two different names means one of them is wrong. |
 | **Languages** | English, Spanish and Brazilian Portuguese. |
 
 ## Privacy

@@ -14,6 +14,7 @@ import mutagen
 LOSSY = {".mp3", ".m4a", ".aac", ".ogg", ".opus", ".wma"}
 LOSSLESS = {".flac", ".wav", ".aiff", ".aif"}  # formatos que o decodificador embutido lê
 N_FFT = 4096
+LOW_AAC = 112  # AAC, Vorbis e Opus soam bem com menos: o M4A normal de 128 kbps não é defeito
 
 
 def file_info(path: Path) -> dict:
@@ -87,7 +88,7 @@ def check(path: Path, ext: str, info: dict | None = None) -> tuple[list[str], in
             pass
     issues: list[str] = []
     br, sr, ch = info.get("bitrate"), info.get("samplerate"), info.get("channels")
-    if ext in LOSSY and br and br < 160:
+    if ext in LOSSY and br and br < (160 if ext in (".mp3", ".wma") else LOW_AAC):
         issues.append(f"Qualidade baixa ({br} kbps)")
     if sr and sr < 44100:
         issues.append(f"Taxa de amostragem baixa ({sr / 1000:g} kHz)")

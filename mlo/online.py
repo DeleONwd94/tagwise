@@ -12,7 +12,7 @@ import httpx
 
 import mlo
 from mlo import i18n, sound
-from mlo.analyze import TITLE_FEAT_RE, key, lead_artist, primary_artist
+from mlo.analyze import SOUND_NOTE, TITLE_FEAT_RE, key, lead_artist, primary_artist
 from mlo.tags import MBID_KEYS
 
 API = "https://api.deezer.com"
@@ -698,6 +698,8 @@ def apply_details(conn: sqlite3.Connection, file_id: int, d: dict, only_missing:
                   else f"Confirmado no {names[0]}")
     if d.get("sound"):
         issues = [i for i in issues if not i.startswith(("Som ", "Nome bate"))]
+        if d["sound"] == "ok":  # a prévia oficial decidiu: o nome errado é o da outra música
+            issues = [i for i in issues if not i.startswith(SOUND_NOTE)]
         issues.append("Som confirmado" if d["sound"] == "ok" else "Som não conferido (sem prévia)")
     if compare:
         issues = [i for i in issues if not i.startswith("Online diz")] + ([diff] if diff else [])

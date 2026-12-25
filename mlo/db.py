@@ -115,6 +115,22 @@ MIGRATIONS = [
     ALTER TABLE files ADD COLUMN gone_job INTEGER;
     ALTER TABLE files ADD COLUMN fresh INTEGER NOT NULL DEFAULT 0;
     """,
+    # v1.2.0.10: M4A/OGG/Opus normais de ~128 kbps deixaram de ser "Qualidade baixa": confere de novo
+    """
+    UPDATE files SET quality=NULL WHERE lower(ext) IN ('.m4a','.aac','.ogg','.opus') AND bitrate >= 112
+           AND quality LIKE '%Qualidade baixa%';
+    """,
+    # v1.2.0.10: varredura da biblioteca. checked = varredura em que a música apareceu (vazio = nova);
+    # check_kept = o que o usuário mandou deixar como está
+    """
+    ALTER TABLE files ADD COLUMN checked INTEGER;
+    CREATE TABLE library_checks(id INTEGER PRIMARY KEY, started_at TEXT, finished_at TEXT, mode TEXT, status TEXT,
+                                step TEXT, tries INTEGER NOT NULL DEFAULT 0, scan_job INTEGER, fill_job INTEGER,
+                                organize_job INTEGER, message TEXT, report TEXT);
+    CREATE TABLE check_kept(path TEXT, kind TEXT, PRIMARY KEY(path, kind));
+    """,
+    # começos da etapa sem ela terminar nem falhar: o app caiu no meio (memória); 3 vezes = para
+    "ALTER TABLE library_checks ADD COLUMN starts INTEGER NOT NULL DEFAULT 0;",
 ]
 
 

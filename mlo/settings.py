@@ -26,6 +26,12 @@ DEFAULTS = {
     "trash_dir": "",          # lixeira (NAS ou pasta de rede); vazio = pergunta na 1ª vez
     "setup_done": False,      # configuração rápida feita ou dispensada
     "setup_base": "",         # pasta principal escolhida nela
+    # varredura da biblioteca (modo servidor): uma vez por mês
+    "check_enabled": False,
+    "check_mode": "new",      # new = só o que entrou ou mudou | all = ler tudo de novo
+    "check_day": 1,           # 1 a 28
+    "check_hour": 2,
+    "check_since": 0,         # quando foi ligada: a primeira roda na próxima hora marcada
     "auto_interval": 10,      # minutos entre uma rodada e outra (mínimo 1)
 }
 

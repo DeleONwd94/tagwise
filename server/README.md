@@ -52,6 +52,17 @@ Tick **Organize new music in the inbox automatically** on the first run, or turn
 
 If another app downloads into your inbox, keep `_Review` and `Library` outside that app's folder, because some apps delete files they did not create. See [Using Tagwise with Aurral](https://github.com/DeleONwd94/tagwise-releases/blob/main/docs/USING-WITH-AURRAL.md).
 
+## Monthly library check
+
+Turn it on in **Automatic → Library check**. Pick a day and an hour; the first check runs at the next chosen hour. You can also start one by hand.
+
+- **New songs:** the ones Tagwise is sure about are organized.
+- **Older songs:** only empty tags are filled in. Renaming, moving or discarding waits for your approval in the report.
+- **Nothing is deleted.** Discarded copies go to `_Discarded`, and every change can be undone.
+- **Two modes:** only what is new or changed, or read everything again (several hours on a large library).
+
+If the container restarts, the check continues from the step it was on. Allow about 1.5 GB of memory for a library of 15,000 songs.
+
 ## Troubleshooting
 
 | Problem | What to do |

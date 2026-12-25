@@ -23,7 +23,7 @@ class Stop(Exception):
 
 
 # avisos que tiram a certeza: a internet diz outra coisa, o som não foi conferido ou não bate com o nome
-DOUBT_NOTES = ("Online diz", "Som não conferido", "Nome bate", "Pelo som")
+DOUBT_NOTES = ("Mesmo som de", "Online diz", "Som não conferido", "Nome bate", "Pelo som")
 # avisos de identificação positiva: o som bateu com a prévia, 2+ fontes concordam ou o ID do MusicBrainz
 SURE_NOTES = ("Som confirmado", "Confirmado em ", "Confirmado pelo ID do MusicBrainz")
 

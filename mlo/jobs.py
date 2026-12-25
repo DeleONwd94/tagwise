@@ -6,7 +6,7 @@ import threading
 import time
 from pathlib import Path
 
-from mlo import albums, analyze, covers, db, estimate, fingerprint, mb, online, organize, perf, quality, scanner, sound
+from mlo import albums, analyze, covers, crosscheck, db, estimate, fingerprint, mb, online, organize, perf, quality, scanner, sound
 from mlo.live import LIVE
 from mlo.scanner import iter_audio_entries, known_files, now, probe, save_probe
 
@@ -69,6 +69,8 @@ SCOPES = {
     "all": "1",                                           # todas de novo
     "ids": "1",                                           # só as de params["ids"] ("limpar e buscar de novo")
     # organização automática: todas, menos as com dúvida (som não confirma ou rodada desfeita pelo usuário)
+    # varredura da biblioteca: novas, as que falharam e as não encontradas (podem ter entrado nas fontes)
+    "check": "COALESCE(p.online_status,'') IN ('','failed','notfound')",
     "auto": "COALESCE(p.online_status,'')!='unsure'",
 }
 SEARCHABLE = "p.edited=0 AND f.error IS NULL AND p.title IS NOT NULL"
@@ -141,7 +143,7 @@ class JobRunner:
     def start_organize(self, scan_job: int, dest: str, pattern: str, mode: str,
                        write_tags: bool, skip_dups: bool, images: bool = False, lyrics: bool = False,
                        include_unsure: bool = False, file_ids: set[int] | None = None,
-                       replace_dir: str | None = None) -> int:
+                       replace_dir: str | None = None, check: int | None = None) -> int:
         c = self._conn()
         try:
             plan = organize.build_plan(c, scan_job, dest, pattern, skip_dups, images, lyrics, mode,
@@ -149,13 +151,33 @@ class JobRunner:
             job_id = self._create("organize", [dest], {"scan_job": scan_job, "pattern": pattern,
                                                       "mode": mode, "write_tags": write_tags,
                                                       "images": images, "lyrics": lyrics,
-                                                      "remote": organize.is_remote(Path(dest))})
+                                                      "remote": organize.is_remote(Path(dest)),
+                                                      **({"check": check} if check else {})})
             with c:
                 c.executemany(
                     "INSERT INTO operations(job_id,file_id,src,dst,mode,write_tags) VALUES(?,?,?,?,?,?)",
                     [(job_id, p["file_id"], p["src"], p["dst"], mode, int(write_tags))
                      for p in plan if p["status"] in ("ok", "warn")
                      or (p.get("same") and mode == "move" and write_tags)])  # no lugar: só tags
+        finally:
+            c.close()
+        self._launch(job_id)
+        return job_id
+
+    def start_retag(self, scan_job: int, file_ids: set[int], fill: bool, check: int) -> int:
+        """Corrige as tags sem mudar o arquivo de lugar (dá para desfazer). fill = só completa as vazias."""
+        c = self._conn()
+        try:
+            rows = [(r["id"], r["path"]) for r in c.execute("SELECT id, path FROM files WHERE job_id=? ORDER BY path",
+                                                            (scan_job,)) if r["id"] in file_ids]
+            roots = json.loads((self.get(scan_job) or {}).get("roots") or "[]")
+            job_id = self._create("organize", roots, {"scan_job": scan_job, "pattern": "tags", "mode": "tags",
+                                                      "write_tags": True, "images": False, "lyrics": False,
+                                                      "fill": fill, "check": check,
+                                                      "remote": any(organize.is_remote(Path(r)) for r in roots)})
+            with c:
+                c.executemany("INSERT INTO operations(job_id,file_id,src,dst,mode,write_tags) VALUES(?,?,?,?,'move',1)",
+                              [(job_id, i, p, p) for i, p in rows])
         finally:
             c.close()
         self._launch(job_id)
@@ -470,7 +492,8 @@ class JobRunner:
                     if params.get("scope") == "ids":
                         fresh_done = True
                         self._fresh_done(c, params)
-                    self._auto_extras(params["scan_job"])
+                    if params.get("scope") != "check":  # capa e letra da biblioteca inteira levariam horas
+                        self._auto_extras(params["scan_job"])
         except Exception as e:
             msg = str(e) if isinstance(e, online.SearchError) else f"{type(e).__name__}: {e}"
             self._set(c, job_id, status="failed", message=msg[:1].upper() + msg[1:])
@@ -601,9 +624,60 @@ class JobRunner:
         n = perf.workers(organize.is_remote(Path(first)), "cpu", perf.spinning_disk(first))
         ok = self._ploop(c, job_id, rows, fetch, save, n, stage="sound", scan=params["scan_job"])
         if ok:
+            self._set(c, job_id, message="Comparando o som das músicas entre si...")
+            try:
+                twins = self._crosscheck(c, params["scan_job"])
+            except Exception as e:  # é um aviso a mais: não pode derrubar a etapa
+                twins = 0
+                _log(f"tarefa {job_id}: comparação do som: {type(e).__name__}: {e}")
             self._set(c, job_id, message=f"Som e qualidade lidos em {len(rows)} músicas · {bad[0]} com alerta "
-                                         "de qualidade. A pesquisa online agora confere pelo som.")
+                                         "de qualidade. A pesquisa online agora confere pelo som."
+                                         + (f" · {twins} com o mesmo som de outra música" if twins else ""))
         return ok
+
+    def _crosscheck(self, c, scan_job: int) -> int:
+        """Mesmo som, nomes diferentes: avisa nas músicas desta análise (comparadas com tudo que já foi lido).
+        Não vale para o que já foi confirmado pelo som ou editado pelo usuário. Devolve quantas têm o aviso."""
+        rows, found = self.twins(c, scan_job)
+        n = 0
+        with c:
+            for i, r in rows.items():
+                if r["job_id"] != scan_job:
+                    continue
+                old = json.loads(r["issues"] or "[]")
+                new = [x for x in old if not x.startswith(crosscheck.NOTE)]
+                sure = r["edited"] or r["source"] == "acoustid" or "Som confirmado" in new or \
+                    any(x.startswith("Confirmado") and "AcoustID" in x for x in new)
+                flag = i in found and not sure
+                if flag:
+                    new.append(crosscheck.note(found[i][0]))
+                    n += 1
+                if new == old:
+                    continue
+                c.execute("UPDATE proposals SET issues=?, confidence=CASE WHEN ? THEN MIN(confidence,60) ELSE confidence END, "
+                          "online_status=CASE WHEN ? AND online_status='found' THEN 'unsure' ELSE online_status END "
+                          "WHERE file_id=?", (json.dumps(new, ensure_ascii=False), flag, flag, i))
+        return n
+
+    def twins(self, c, scan_job: int) -> tuple[dict[int, dict], dict[int, list[dict]]]:
+        """(músicas com som lido, id → as outras com o mesmo som e outro nome)."""
+        import numpy as np
+        c.commit()
+        rows = {r["id"]: r for r in self._rows(
+            c, "SELECT f.id, f.path, f.job_id, f.sound, p.title, p.artist, p.albumartist, p.issues, p.source, p.edited, "
+               "p.online_status FROM files f JOIN proposals p ON p.file_id=f.id WHERE f.error IS NULL "
+               "AND COALESCE(f.gone,'')='' AND length(f.sound) >= ?", crosscheck.MIN_ITEMS * 4)}
+        prints = {i: np.frombuffer(r.pop("sound"), np.uint32) for i, r in rows.items()}
+        mine = {i for i, r in rows.items() if r["job_id"] == scan_job}
+        pairs = crosscheck.same_sound(prints, mine if len(mine) < len(rows) else None)
+        alive: dict[int, bool] = {}
+
+        def exists(i):  # linha antiga de um arquivo que já saiu do lugar não acusa ninguém
+            if i not in mine and i not in alive:
+                alive[i] = os.path.exists(rows[i]["path"])
+            return i in mine or alive[i]
+        pairs = [(a, b) for a, b in pairs if exists(a) and exists(b)]
+        return rows, crosscheck.suspects(rows, pairs)
 
     def _song(self, r: dict) -> bytes | None:
         """Impressão da música: a guardada, ou calculada na hora se a etapa 2 ainda não chegou nela."""
@@ -638,6 +712,14 @@ class JobRunner:
                      key=lambda op: not (op.get("file_id") and not op["src"].startswith(organize.LRCLIB)))
         props ={r["file_id"]: dict(r) for r in c.execute(
             "SELECT p.* FROM proposals p JOIN operations o ON o.file_id=p.file_id WHERE o.job_id=?", (job_id,))}
+        if params.get("fill"):  # varredura da biblioteca: nas antigas só entra o que está vazio
+            for t in self._rows(c, "SELECT t.* FROM tags_original t JOIN operations o ON o.file_id=t.file_id "
+                                   "WHERE o.job_id=?", job_id):
+                p = props.get(t["file_id"])
+                if p:
+                    props[t["file_id"]] = {"cover": p["cover"], **{
+                        k: p[k] for k in organize.FILL_KEYS if not t[k] or k in ("title", "artist", "album", "albumartist")
+                        and analyze.is_unknown(t[k])}}
         emptied: set[str] = set()
         if params.get("mode") == "move":
             self._stop_sound()
@@ -710,6 +792,9 @@ class JobRunner:
                       (status, msg, op.get("backup"), op["id"]))
             if status == "error" or msg:
                 _log(f"tarefa {job_id}: {op['src']} -> {op['dst']}: {msg}")
+            if status == "done" and params.get("check") and is_song(op):
+                self._follow(c, op, props.get(op["file_id"]) if op["write_tags"]
+                             and not str(msg or "").startswith("tags não gravadas") else None)
             if msg == organize.SOURCE_GONE:
                 emptied.add(str(Path(op["src"]).parent))  # o arquivo sumiu: a pasta pode ter ficado vazia
             if status == "done" and op["mode"] == "move":
@@ -731,6 +816,25 @@ class JobRunner:
             self._set(c, job_id, message=f"{bad} arquivo(s) não foram organizados. Use “Tentar de novo” abaixo.")
         return ok
 
+    @staticmethod
+    def _follow(c, op: dict, row: dict | None) -> None:
+        """Varredura da biblioteca: a música mudada pelo app continua conhecida (som, identificação), para a
+        próxima varredura não a tratar como nova."""
+        try:
+            st = Path(op["dst"]).stat()
+        except OSError:
+            return
+        if op["src"] != op["dst"]:  # sobra de um arquivo que já esteve nesse caminho
+            old = c.execute("SELECT id FROM files WHERE path=? AND id!=?", (op["dst"], op["file_id"])).fetchone()
+            if old:
+                c.execute("DELETE FROM files WHERE id=?", (old[0],))
+        c.execute("UPDATE files SET path=?, size=?, mtime=? WHERE id=?",
+                  (op["dst"], st.st_size, st.st_mtime, op["file_id"]))
+        new = {k: row[k] for k in organize.FILL_KEYS if (row or {}).get(k)}
+        if new:
+            c.execute(f"UPDATE tags_original SET {', '.join(f'{k}=?' for k in new)} WHERE file_id=?",
+                      (*new.values(), op["file_id"]))
+
     def _run_undo(self, c, job_id, job, params) -> bool:
         of = params["of"]
         self._stop_sound()
@@ -750,6 +854,8 @@ class JobRunner:
         # identificação delas deixa de valer como certa (a próxima rodada as manda para _Revisar)
         from_auto = c.execute("SELECT 1 FROM auto_runs WHERE organize_job=?", (of,)).fetchone() is not None
 
+        from_check = json.loads(org.get("params") or "{}").get("check")
+
         moving = self._moving.setdefault(job_id, {})
 
         def work(op):
@@ -763,6 +869,13 @@ class JobRunner:
                 c.execute("UPDATE files SET gone=NULL, gone_job=NULL WHERE id=? AND gone_job=?", (op["file_id"], of))
             if from_auto and status == "undone" and op.get("file_id"):
                 c.execute("UPDATE proposals SET online_status='unsure' WHERE file_id=?", (op["file_id"],))
+            if from_check and status == "undone" and op.get("file_id"):  # desfeito = deixar como está
+                back = {**op, "src": op["dst"], "dst": op["src"]}
+                self._follow(c, back, None)
+                c.execute("UPDATE files SET size=NULL WHERE id=?", (op["file_id"],))  # as tags voltaram: ler de novo
+                c.execute("INSERT OR IGNORE INTO check_kept(path,kind) VALUES(?,?)",
+                          (op["src"], "tags" if op["src"] == op["dst"] else "moves"))
+                c.commit()
             return "error" if status == "error" else "ok"
         todo = list(reversed(self._ops(c, of, "done")))
         if params.get("op_ids") is not None:  # trazer de volta só algumas músicas
@@ -838,9 +951,14 @@ class JobRunner:
                 iss.append(f"Nome bate, som não confirma: {res}")
                 c.execute("UPDATE proposals SET issues=?, confidence=MIN(confidence,60) WHERE file_id=? AND edited=0",
                           (json.dumps(iss, ensure_ascii=False), r["file_id"]))
-            elif res and online.apply_details(c, r["file_id"], res[1], only_missing=True, source=res[0],
-                                            agree=res[2], compare=True):
-                n["diff"] += 1
+            elif res:
+                if online.apply_details(c, r["file_id"], res[1], only_missing=True, source=res[0],
+                                        agree=res[2], compare=True):
+                    n["diff"] += 1
+                if self._still_suspect(c, r["file_id"]):  # achada só pelo nome, e o som é o de outra música
+                    n["found"] -= 1
+                    n["unsure"] += 1
+                    status = "unsure"
             c.execute("UPDATE proposals SET online_status=?, online_job=? WHERE file_id=? AND edited=0",
                       (status, job_id, r["file_id"]))
             streak[0] = streak[0] + 1 if err else 0
@@ -883,6 +1001,15 @@ class JobRunner:
         return ok
 
     @staticmethod
+    def _still_suspect(c, file_id: int) -> bool:
+        """Continua com o aviso de mesmo som (a prévia não confirmou)? Então a confiança não sobe."""
+        row = c.execute("SELECT issues FROM proposals WHERE file_id=? AND edited=0", (file_id,)).fetchone()
+        if not row or not any(i.startswith(crosscheck.NOTE) for i in json.loads(row["issues"] or "[]")):
+            return False
+        c.execute("UPDATE proposals SET confidence=MIN(confidence,60) WHERE file_id=?", (file_id,))
+        return True
+
+    @staticmethod
     def _mbid_differences(r: dict, d: dict) -> list[str]:
         """O que o MusicBrainz (pelo ID) diz de diferente no título, artista e faixa (o arquivo fica
         como está; só avisa, para o usuário decidir)."""
@@ -901,7 +1028,9 @@ class JobRunner:
         """As músicas com o ID do MusicBrainz nas tags (como o Picard): o lançamento inteiro num pedido só.
         Só completa o que falta; o ID manda, então vale 100 (90 se título, artista ou faixa do arquivo
         forem outros: aparece em “Diferenças”). Devolve file_id → teve diferença (None = cancelaram)."""
-        use = [r for r in rows if r.get("mb_release") or r.get("mb_recording")]
+        # o ID pode ser de outra gravação: com o som igual ao de outra música, quem decide é a prévia oficial
+        use = [r for r in rows if (r.get("mb_release") or r.get("mb_recording"))
+               and not any(i.startswith(crosscheck.NOTE) for i in json.loads(r.get("issues") or "[]"))]
         if not use:
             return {}
         self._set(c, job_id, total=len(use), done=0, message="Consultando o MusicBrainz pelo ID gravado nas músicas...")
@@ -1029,7 +1158,7 @@ class JobRunner:
         sql = ("SELECT p.*, f.path, f.duration, f.sound, f.size, f.mtime FROM proposals p "
                "JOIN files f ON f.id=p.file_id WHERE f.job_id=? AND f.error IS NULL AND p.edited=0")
         if not params.get("all"):
-            sql += " AND p.source='local'"
+            sql += f" AND (p.source='local' OR p.issues LIKE '%\"{crosscheck.NOTE}:%')"
         rows = self._rows(c, sql, params["scan_job"])
         found = [0]
 
@@ -1089,6 +1218,12 @@ class JobRunner:
                     online.apply_details(c, r["file_id"], {}, only_missing=True, source=r["source"], agree=["acoustid"])
                 else:  # sem tags: o som manda no título/artista
                     online.apply_details(c, r["file_id"], d, only_missing=not no_tags, source="acoustid")
+                iss = json.loads(c.execute("SELECT issues FROM proposals WHERE file_id=?", (r["file_id"],)).fetchone()[0])
+                if any(i.startswith(crosscheck.NOTE) for i in iss):  # o som é mesmo desta: o nome errado é o da outra
+                    c.execute("UPDATE proposals SET issues=?, online_status=CASE WHEN online_status='unsure' THEN 'found' "
+                              "ELSE online_status END WHERE file_id=?",
+                              (json.dumps([i for i in iss if not i.startswith((crosscheck.NOTE, "Nome bate"))],
+                                          ensure_ascii=False), r["file_id"]))
             elif r["source"] == "local" and r.get("online_status") in ("notfound", None) \
                     and online.same_title_by_sound(r.get("title"), hit) and by_sound_name(r, hit):
                 pass  # o artista da tag era o canal/selo: achada de novo com o nome que o som deu

@@ -334,7 +334,8 @@ def _best_spelling(variants: Counter) -> str:
 
 
 KEEP_COLS = ("cover", "lyrics", "online_status", "online_job", "album_fix", "lyrics_status")
-KEEP_NOTES = ("Confirmado", "Álbum identificado", "Fora da lista", "Pelo som", "Online diz", "Som ", "Nome bate")
+SOUND_NOTE = "Mesmo som de"  # crosscheck: outra música da biblioteca tem este som e outro nome
+KEEP_NOTES = ("Confirmado", "Álbum identificado", "Fora da lista", "Pelo som", "Online diz", "Som ", "Nome bate", SOUND_NOTE)
 ALBUM_NOTES = ("Sem álbum", "Sem número de faixa", "Álbum diferente", "Grafia do álbum")
 
 
@@ -494,7 +495,7 @@ def analyze_job(conn: sqlite3.Connection, job_id: int) -> int:
             pr["issues"] = [i for i in pr["issues"] if not i.startswith(ALBUM_NOTES)]
             pr["confidence"] = max(pr["confidence"], 95)
         pr["issues"] = pr["issues"] + notes
-        if old["online_status"] == "unsure":
+        if old["online_status"] == "unsure" or any(i.startswith(SOUND_NOTE) for i in notes):
             pr["confidence"] = min(pr["confidence"], 60)
 
     # duplicadas: mesmo artista + título, mesmo álbum (ou sem álbum) e duração parecida; mantém a melhor

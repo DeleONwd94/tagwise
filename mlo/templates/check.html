@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% set active = 'auto' %}
+{% block content %}
+{% set rep = check.report %}
+<div class="page-head"><div>
+  <h1>Relatório da varredura</h1>
+  <p class="sub" style="margin:0">{{ check.started_at|localtime }} → {{ check.finished_at|localtime }}</p>
+</div><a class="btn" href="/auto#varredura">Voltar</a></div>
+
+{% if msg == 'started' %}<div class="alert ok">Aprovado. O Tagwise está fazendo em segundo plano; atualize a página em alguns minutos.</div>{% endif %}
+{% if msg == 'busy' %}<div class="alert bad">Espere terminar o que está em andamento.</div>{% endif %}
+{% if msg == 'stale' %}<div class="alert bad">A biblioteca já foi lida de novo depois deste relatório. Use o mais recente.</div>{% endif %}
+{% if msg == 'nodiscard' %}<div class="alert bad">Escolha primeiro a pasta de descarte (fora da biblioteca).</div>{% endif %}
+{% if applying and msg != 'started' %}<div class="alert ok">Fazendo o que você aprovou…</div>{% endif %}
+
+<div class="card">
+  <div class="stats">
+    <div class="stat"><b>{{ rep.total }}</b><span>músicas</span></div>
+    <div class="stat"><b>{{ rep.new }}</b><span>novas</span></div>
+    <div class="stat ok"><b>{{ rep.organized }}</b><span>novas organizadas</span></div>
+    <div class="stat ok"><b>{{ rep.filled }}</b><span>com tags completadas</span></div>
+    <div class="stat"><b>{{ rep.notfound }}</b><span>sem resultado online</span></div>
+  </div>
+  {% if rep.first %}<p class="muted small" style="margin:10px 0 0">Primeira varredura: todas contam como antigas, então nenhuma mudou de lugar.</p>{% endif %}
+  <div class="row" style="gap:8px;margin-top:10px">
+    {% if check.organize_job %}<a class="btn sm" href="/jobs/{{ check.organize_job }}">Novas organizadas (desfazer)</a>{% endif %}
+    {% if check.fill_job %}<a class="btn sm" href="/jobs/{{ check.fill_job }}">Tags completadas (desfazer)</a>{% endif %}
+  </div>
+</div>
+
+{% macro table(items, col, keep) %}
+<div class="tbl-wrap" style="box-shadow:none;max-height:460px;overflow:auto"><table>
+  <tr><th>Arquivo</th><th>{{ col }}</th>{% if keep %}<th>Deixar como está</th>{% endif %}</tr>
+  {% for i in items[:show] %}<tr><td class="small" style="word-break:break-word">{{ i.path }}</td><td class="small" style="word-break:break-word">{{ i.text|tr }}</td>
+    {% if keep %}<td><input type="hidden" name="id" value="{{ i.id }}"><input type="checkbox" name="keep" value="{{ i.id }}" aria-label="Deixar como está"></td>{% endif %}</tr>{% endfor %}
+</table></div>
+{% if items|length > show %}<p class="muted small">Mostrando {{ show }} de {{ items|length }}.</p>{% endif %}
+{% endmacro %}
+
+{% if rep.lists.wrong %}<form class="card" method="post" action="/auto/check/{{ check.id }}/apply">
+  <h2>Nome errado, e a certa já existe <span class="badge b-warn">{{ rep.lists.wrong|length }}</span></h2>
+  <p class="muted">O som é o da música da direita. Aprovar leva estas cópias para a pasta de descarte (nada é apagado).</p>
+  {{ table(rep.lists.wrong, "O som é de"|tr, true) }}
+  <input type="hidden" name="kind" value="wrong"><button class="btn primary" style="margin-top:12px" {{ 'disabled' if applying }}>Aprovar: levar para o descarte</button>
+</form>{% endif %}
+
+{% if rep.lists.moves %}<form class="card" method="post" action="/auto/check/{{ check.id }}/apply">
+  <h2>Mudar de nome ou de pasta <span class="badge b-info">{{ rep.lists.moves|length }}</span></h2>
+  <p class="muted">Aprovar corrige as tags e, pouco depois, move o arquivo. Dá para desfazer.</p>
+  {{ table(rep.lists.moves, "Vai para"|tr, true) }}
+  <input type="hidden" name="kind" value="moves"><button class="btn primary" style="margin-top:12px" {{ 'disabled' if applying }}>Aprovar as mudanças</button>
+</form>{% endif %}
+
+{% if rep.lists.dups %}<form class="card" method="post" action="/auto/check/{{ check.id }}/apply">
+  <h2>Repetidas no mesmo álbum <span class="badge b-info">{{ rep.lists.dups|length }}</span></h2>
+  <p class="muted">Fica a de melhor qualidade. Aprovar leva as outras para a pasta de descarte (nada é apagado).</p>
+  {{ table(rep.lists.dups, "Fica esta"|tr, true) }}
+  <input type="hidden" name="kind" value="dups"><button class="btn primary" style="margin-top:12px" {{ 'disabled' if applying }}>Aprovar: levar para o descarte</button>
+</form>{% endif %}
+
+{% if rep.lists.doubt %}<div class="card"><h2>Com dúvida, para conferir <span class="badge b-warn">{{ rep.lists.doubt|length }}</span></h2>
+  {{ table(rep.lists.doubt, "Motivo"|tr, false) }}
+  <a class="btn sm" style="margin-top:10px" href="/review?job={{ check.scan_job }}&filter=unsure">Abrir na Revisão</a></div>{% endif %}
+{% if rep.lists.broken %}<div class="card"><h2>Arquivos com defeito <span class="badge b-warn">{{ rep.lists.broken|length }}</span></h2>
+  {{ table(rep.lists.broken, "Problema"|tr, false) }}</div>{% endif %}
+{% if rep.lists.fake %}<div class="card"><h2>Qualidade falsa <span class="badge b-mute">{{ rep.lists.fake|length }}</span></h2>
+  {{ table(rep.lists.fake, "Problema"|tr, false) }}</div>{% endif %}
+{% if rep.lists.split %}<div class="card"><h2>Artistas em mais de uma pasta <span class="badge b-mute">{{ rep.lists.split|length }}</span></h2>
+  <ul>{% for i in rep.lists.split[:show] %}<li>{{ i.path }}</li>{% endfor %}</ul></div>{% endif %}
+{% endblock %}

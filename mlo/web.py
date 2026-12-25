@@ -17,8 +17,9 @@ from fastapi.templating import Jinja2Templates
 import threading
 import time
 
+from starlette.concurrency import run_in_threadpool
 from mlo import __version__, account, albums, analyze, auth, config, covers, db, estimate, online, organize, settings, updater
-from mlo import auto, scanner
+from mlo import auto, librarycheck, mb, scanner
 from mlo.auto import AutoOrganizer
 from mlo import i18n
 from mlo.i18n import tr
@@ -118,6 +119,7 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
         organize.set_custom(settings.load(base).get("custom_pattern"))
         i18n.set_lang(settings.load(base)["language"])
         i18n.use_templates(templates.env)
+        mb.use_cache(base / "musicbrainz.db")
         app.state.runner = JobRunner(db_path)
         app.state.runner.auto_extras_on = lambda: bool(settings.load(base)["auto_extras"])
 
@@ -131,11 +133,14 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
         app.state.runner.recover_interrupted()
         # NAS: a pasta vigiada é organizada sozinha (só o que tem certeza)
         app.state.auto = AutoOrganizer(app.state.runner, base) if config.server() else None
+        app.state.check = librarycheck.LibraryCheck(app.state.runner, base) if config.server() else None
         if app.state.auto:
             app.state.auto.start()
+            app.state.check.start()
         yield
         if app.state.auto:
             app.state.auto.stop()
+            app.state.check.stop()
 
     app = FastAPI(title="Tagwise", lifespan=lifespan)
     app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")
@@ -420,7 +425,7 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
 
     # ---------- organização automática (modo servidor) ----------
     @app.get("/auto", response_class=HTMLResponse)
-    def auto_page(request: Request, msg: str = ""):
+    def auto_page(request: Request, msg: str = "", cmsg: str = ""):
         a = request.app.state.auto
         if a is None:
             raise HTTPException(404)
@@ -430,7 +435,73 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
             from datetime import datetime
             when = datetime.fromtimestamp(nxt).strftime("%d/%m %H:%M") if nxt > time.time() else tr("agora")
         return render(request, "auto.html", {"s": prefs(request), "runs": a.runs(20), "running": a.running(),
-                                             "next_run": when, "msg": msg})
+                                             "next_run": when, "msg": msg, "cmsg": cmsg, **_check_ctx(request)})
+
+    def _check_ctx(request: Request) -> dict:
+        k = request.app.state.check
+        cur, nxt = k.pending(), k.next_run()
+        job = None
+        if cur:  # a tarefa da etapa atual, para a barra de progresso
+            job = next((j for j in runner(request).list_jobs(30) if j["status"] in JobRunner.ACTIVE and (
+                j["id"] == cur["scan_job"] or json.loads(j["params"] or "{}").get("scan_job") == cur["scan_job"])), None)
+        return {"check": cur, "check_job": job, "checks": k.checks(),
+                "check_step": librarycheck.STEP_PT[cur["step"]] if cur else "",
+                "check_n": librarycheck.STEPS.index(cur["step"]) + 1 if cur else 0,
+                "check_next": nxt.strftime("%d/%m %H:%M") if nxt else None}
+
+    def _check(request: Request) -> librarycheck.LibraryCheck:
+        k = request.app.state.check
+        if k is None:
+            raise HTTPException(404)
+        return k
+
+    @app.post("/auto/check/settings")
+    async def check_settings(request: Request):
+        _check(request)
+        f = await request.form()
+
+        def number(k, lo, hi):
+            try:
+                return max(lo, min(int(str(f.get(k) or "").strip()), hi))
+            except ValueError:
+                return settings.DEFAULTS[k]
+        on, was = bool(f.get("check_enabled")), prefs(request)["check_enabled"]
+        settings.save(request.app.state.data_dir, {
+            "check_enabled": on, "check_mode": "all" if f.get("check_mode") == "all" else "new",
+            "check_day": number("check_day", 1, 28), "check_hour": number("check_hour", 0, 23),
+            **({"check_since": time.time()} if on and not was else {})})
+        return RedirectResponse("/auto?cmsg=saved#varredura", status_code=303)
+
+    @app.post("/auto/check/start")
+    def check_start(request: Request, mode: str = Form("new")):
+        ok = _check(request).begin(mode)
+        return RedirectResponse(f"/auto?cmsg={'started' if ok else 'busy'}#varredura", status_code=303)
+
+    @app.post("/auto/check/stop")
+    def check_stop(request: Request):
+        _check(request).cancel()
+        return RedirectResponse("/auto#varredura", status_code=303)
+
+    @app.get("/auto/check/{check_id}", response_class=HTMLResponse)
+    def check_report(request: Request, check_id: int, msg: str = ""):
+        k = _check(request)
+        check = k.get(check_id)
+        if not check or check["status"] != "done":
+            raise HTTPException(404)
+        return render(request, "check.html", {"check": check, "msg": msg, "applying": k.applying,
+                                              "show": librarycheck.SHOW})
+
+    @app.post("/auto/check/{check_id}/apply")
+    async def check_apply(request: Request, check_id: int):
+        k = _check(request)
+        f = await request.form(max_fields=5000)
+
+        def ids(name):
+            return [int(v) for v in f.getlist(name) if str(v).isdigit()]
+        res = await run_in_threadpool(k.apply, check_id, str(f.get("kind") or ""), ids("id"), ids("keep"))
+        if res == "bad":
+            raise HTTPException(404)
+        return RedirectResponse(f"/auto/check/{check_id}?msg={res}", status_code=303)
 
     @app.post("/auto/run-now")
     def auto_run_now(request: Request):
@@ -464,7 +535,7 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
         c = conn(request)
         try:
             with c:
-                for t in ("operations", "proposals", "tags_original", "files", "jobs"):
+                for t in ("operations", "proposals", "tags_original", "files", "jobs", "library_checks", "check_kept"):
                     c.execute(f"DELETE FROM {t}")
             c.execute("VACUUM")
         finally:
@@ -855,7 +926,7 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
                  "ok": "f.error IS NULL AND p.dup_of IS NULL AND p.confidence >= 90",
                  "online": "p.source!='local'", "diff": "p.issues LIKE '%\"Online diz:%'",
                  "notfound": "p.online_status IN ('notfound','failed') AND p.source='local'", "edited": "p.edited=1",
-                 "unsure": "p.online_status='unsure' AND p.edited=0",
+                 "unsure": "(p.online_status='unsure' OR p.issues LIKE '%\"Mesmo som de:%') AND p.edited=0",
                  "quality": "f.quality IS NOT NULL AND f.quality != '[]'",
                  "flagged": "f.hold='review'", "noorg": "f.hold='skip'", "discarded": "f.gone='discard'",
                  "trashed": "f.gone IN ('trash','deleted')"}.get(filter, "1")

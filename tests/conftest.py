@@ -57,3 +57,10 @@ def _login_limits():
     from mlo import auth
     auth.FAILS.clear()
     auth.BLOCKED.clear()
+
+
+@pytest.fixture(autouse=True)
+def _no_mb_cache():
+    """O cache do MusicBrainz de um teste não pode responder ao seguinte."""
+    from mlo import mb
+    mb._cache["path"] = None

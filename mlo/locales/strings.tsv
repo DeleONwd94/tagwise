@@ -542,6 +542,65 @@ Tudo pronto.	All set.	Todo listo.
 Coloque músicas em {0}{1}{2} ou escolha abaixo onde elas estão.	Drop music in {0}{1}{2} or choose below where it is.	Pon música en {0}{1}{2} o elige abajo dónde está.
 Escolha abaixo onde estão as suas músicas.	Choose below where your music is.	Elige abajo dónde está tu música.
 As organizadas vão para {0}{1}{2}.	Organized songs go to {0}{1}{2}.	Las organizadas van a {0}{1}{2}.
+Varredura da biblioteca	Library check	Revisión de la biblioteca
+Uma vez por mês o Tagwise lê a biblioteca. Músicas novas com certeza são organizadas; nas antigas ele só completa as tags que faltam. Mudar uma antiga de lugar ou descartar espera a sua aprovação.	Once a month Tagwise reads the library. New songs it is sure about are organized; for older ones it only fills in missing tags. Moving or discarding an older song waits for your approval.	Una vez al mes Tagwise lee la biblioteca. Las canciones nuevas seguras se organizan; en las antiguas solo completa las etiquetas que faltan. Mover o descartar una antigua espera tu aprobación.
+Varredura iniciada.	Library check started.	Revisión iniciada.
+Já tem uma varredura em andamento.	A library check is already running.	Ya hay una revisión en curso.
+Varredura salva.	Library check settings saved.	Revisión guardada.
+{0} Nova tentativa em até 1 hora.	{0} It will try again within 1 hour.	{0} Nuevo intento en menos de 1 hora.
+Parar a varredura	Stop the check	Detener la revisión
+{0}Fazer sozinha uma vez por mês{1}	{0}Run by itself once a month{1}	{0}Hacerla sola una vez al mes{1}
+Próxima: {0}	Next: {0}	Próxima: {0}
+Usa a pasta da biblioteca escolhida acima.	Uses the library folder chosen above.	Usa la carpeta de la biblioteca elegida arriba.
+Dia do mês{0}	Day of the month{0}	Día del mes{0}
+Hora{0}	Hour{0}	Hora (0-23){0}
+O que ler{0}	What to read{0}	Qué leer{0}
+Só o que é novo ou mudou	Only what is new or changed	Solo lo nuevo o cambiado
+Ler tudo de novo (várias horas)	Read everything again (several hours)	Leer todo de nuevo (varias horas)
+Salvar varredura	Save library check	Guardar revisión
+Ler as novidades agora	Read what is new now	Leer lo nuevo ahora
+Ler tudo de novo agora	Read everything again now	Leer todo de nuevo ahora
+O que leu	What it read	Qué leyó
+Tudo	Everything	Todo
+Novidades	What is new	Novedades
+Concluída	Done	Terminada
+Parada	Stopped	Detenida
+Falhou	Failed	Falló
+Em andamento	Running	En curso
+{0}Ver relatório{1}	{0}See report{1}	{0}Ver informe{1}
+Relatório da varredura	Library check report	Informe de la revisión
+Aprovado. O Tagwise está fazendo em segundo plano; atualize a página em alguns minutos.	Approved. Tagwise is doing it in the background; refresh the page in a few minutes.	Aprobado. Tagwise lo está haciendo en segundo plano; actualiza la página en unos minutos.
+Espere terminar o que está em andamento.	Wait for the current work to finish.	Espera a que termine lo que está en curso.
+A biblioteca já foi lida de novo depois deste relatório. Use o mais recente.	The library was read again after this report. Use the latest one.	La biblioteca se leyó de nuevo después de este informe. Usa el más reciente.
+Escolha primeiro a pasta de descarte (fora da biblioteca).	Choose the discard folder first (outside the library).	Elige primero la carpeta de descarte (fuera de la biblioteca).
+Fazendo o que você aprovou…	Doing what you approved…	Haciendo lo que aprobaste…
+novas	new	nuevas
+novas organizadas	new, organized	nuevas organizadas
+com tags completadas	with tags filled in	con etiquetas completadas
+sem resultado online	not found online	sin resultado en línea
+Primeira varredura: todas contam como antigas, então nenhuma mudou de lugar.	First check: every song counts as an older one, so none were moved.	Primera revisión: todas cuentan como antiguas, así que ninguna cambió de lugar.
+{0}Novas organizadas (desfazer){1}	{0}New songs organized (undo){1}	{0}Nuevas organizadas (deshacer){1}
+{0}Tags completadas (desfazer){1}	{0}Tags filled in (undo){1}	{0}Etiquetas completadas (deshacer){1}
+Deixar como está	Leave as is	Dejar como está
+Mostrando {0} de {1}.	Showing {0} of {1}.	Mostrando {0} de {1}.
+Nome errado, e a certa já existe	Wrong name, and the right copy already exists	Nombre equivocado, y la correcta ya existe
+O som é o da música da direita. Aprovar leva estas cópias para a pasta de descarte (nada é apagado).	The sound is the song on the right. Approving moves these copies to the discard folder (nothing is deleted).	El sonido es el de la canción de la derecha. Aprobar lleva estas copias a la carpeta de descarte (no se borra nada).
+O som é de	The sound is	El sonido es de
+Aprovar: levar para o descarte	Approve: move to discard	Aprobar: llevar al descarte
+Mudar de nome ou de pasta	Rename or move	Cambiar de nombre o de carpeta
+Aprovar corrige as tags e, pouco depois, move o arquivo. Dá para desfazer.	Approving fixes the tags and, shortly after, moves the file. You can undo it.	Aprobar corrige las etiquetas y, poco después, mueve el archivo. Se puede deshacer.
+Vai para	Goes to	Va a
+Aprovar as mudanças	Approve the changes	Aprobar los cambios
+Repetidas no mesmo álbum	Duplicates in the same album	Repetidas en el mismo álbum
+Fica a de melhor qualidade. Aprovar leva as outras para a pasta de descarte (nada é apagado).	The best quality copy stays. Approving moves the others to the discard folder (nothing is deleted).	Se queda la de mejor calidad. Aprobar lleva las otras a la carpeta de descarte (no se borra nada).
+Fica esta	This one stays	Se queda esta
+Com dúvida, para conferir	In doubt, to check	Con dudas, para revisar
+Motivo	Reason	Motivo
+{0} {1}Abrir na Revisão{2}	{0} {1}Open in Review{2}	{0} {1}Abrir en Revisión{2}
+Arquivos com defeito	Damaged files	Archivos con defecto
+Problema	Problem	Problema
+Qualidade falsa	Fake quality	Calidad falsa
+Artistas em mais de uma pasta	Artists in more than one folder	Artistas en más de una carpeta
 [msg]
 lendo tags	reading tags	leyendo etiquetas
 lendo áudio	reading audio	leyendo audio
@@ -654,6 +713,9 @@ Som e qualidade lidos em {0} músicas	Sound and quality read for {0} songs	Sonid
 {0} com alerta de qualidade. A pesquisa online agora confere pelo som.	{0} with quality alerts. The online search now checks by sound.	{0} con alerta de calidad. La búsqueda en línea ahora verifica por el sonido.
 {0} arquivo(s) não foram organizados. Use “Tentar de novo” abaixo.	{0} file(s) were not organized. Use “Try again” below.	{0} archivo(s) no se organizaron. Usa “Intentar de nuevo” abajo.
 Nome bate, som não confirma: {0}	Name matches, sound does not: {0}	El nombre coincide, el sonido no: {0}
+Mesmo som de: {0} – {1}	Same sound as: {0} – {1}	Mismo sonido que: {0} – {1}
+{0} com o mesmo som de outra música	{0} with the same sound as another song	{0} con el mismo sonido que otra canción
+Comparando o som das músicas entre si...	Comparing the sound of the songs with each other...	Comparando el sonido de las canciones entre sí...
 {0} de {1} músicas confirmadas em uma segunda fonte	{0} of {1} songs confirmed by a second source	{0} de {1} canciones confirmadas en una segunda fuente
 {0} de {1} álbuns identificados	{0} of {1} albums identified	{0} de {1} álbumes identificados
 {0} músicas atualizadas. Veja as faixas que faltam em Álbuns.	{0} songs updated. See missing tracks in Albums.	{0} canciones actualizadas. Mira las pistas que faltan en Álbumes.
@@ -792,6 +854,25 @@ A pasta principal não pode ficar dentro da biblioteca. Escolha a pasta de cima.
 A pasta de entrada e a biblioteca precisam ser separadas.	The inbox and the library must be separate folders.	La carpeta de entrada y la biblioteca deben estar separadas.
 O Tagwise não consegue gravar em {0}. Ele roda como usuário {1}: ajuste PUID e PGID para o dono da pasta e recrie o contêiner.	Tagwise cannot write to {0}. It runs as user {1}: set PUID and PGID to the folder owner and recreate the container.	Tagwise no puede escribir en {0}. Se ejecuta como usuario {1}: ajusta PUID y PGID al dueño de la carpeta y vuelve a crear el contenedor.
 O Tagwise não consegue gravar em {0}. Escolha outra pasta.	Tagwise cannot write to {0}. Choose another folder.	Tagwise no puede escribir en {0}. Elige otra carpeta.
+Preparando	Preparing	Preparando
+Lendo as tags	Reading tags	Leyendo las etiquetas
+Lendo o som e a qualidade	Reading sound and quality	Leyendo el sonido y la calidad
+Pesquisando online	Searching online	Buscando en línea
+Reconhecendo pelo som	Recognizing by sound	Reconociendo por el sonido
+Organizando as novas	Organizing the new ones	Organizando las nuevas
+Montando o relatório	Building the report	Preparando el informe
+Escolha a pasta da biblioteca nas Configurações.	Choose the library folder in Settings.	Elige la carpeta de la biblioteca en Configuración.
+A biblioteca está fora das pastas permitidas.	The library is outside the allowed folders.	La biblioteca está fuera de las carpetas permitidas.
+A pasta da biblioteca não está acessível.	The library folder is not reachable.	La carpeta de la biblioteca no está accesible.
+Nenhuma música encontrada na pasta da biblioteca.	No songs found in the library folder.	No se encontraron canciones en la carpeta de la biblioteca.
+Outra análise da biblioteca foi feita depois desta. Comece a varredura de novo.	The library was analyzed again after this one. Start the check again.	La biblioteca se analizó de nuevo después de esta. Empieza la revisión otra vez.
+O Tagwise fechou 3 vezes nesta etapa (talvez falte memória). A varredura foi parada.	Tagwise closed 3 times at this step (it may be short of memory). The check was stopped.	Tagwise se cerró 3 veces en esta etapa (quizá falte memoria). La revisión se detuvo.
+A tarefa #{0} não terminou.	Task #{0} did not finish.	La tarea #{0} no terminó.
+O som é de	The sound is	El sonido es de
+Vai para	Goes to	Va a
+Fica esta	This one stays	Se queda esta
+Motivo	Reason	Motivo
+Problema	Problem	Problema
 [js]
 Este computador	This computer	Este equipo
 💻 Unidades	💻 Drives	💻 Unidades

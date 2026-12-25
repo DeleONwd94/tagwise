@@ -471,6 +471,9 @@ def write_tags(path: Path, p: dict) -> str | None:
     return None
 
 
+FILL_KEYS = ("title", "artist", "album", "albumartist", "date", "tracknumber", "discnumber", "genre")
+
+
 def _keeps(audio, k: str, v) -> bool:
     """O valor atual do arquivo já contém o proposto? ['Hip Hop', 'Pop Rap'] contém 'Hip Hop';
     '2014-06-20' contém '2014'; '03' é o mesmo que '3'."""
