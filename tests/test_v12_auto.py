@@ -82,7 +82,7 @@ def setup(tmp_path, net):
     r = _runner(tmp_path)
     settings.save(tmp_path / "data", {"auto_enabled": True, "auto_watch": str(watch), "auto_dest": str(dest)})
     org = auto.AutoOrganizer(r, tmp_path / "data")
-    org.min_age = 0
+    org.min_age = -1  # o relógio do Windows pode estar uma fração de ms atrás da data do arquivo
     return watch, dest, r, org
 
 
@@ -172,7 +172,7 @@ def test_auto_cleanup_never_leaves_watch_folder(tmp_path, net):
     r = _runner(tmp_path)
     settings.save(tmp_path / "data", {"auto_enabled": True, "auto_watch": str(watch), "auto_dest": str(dest)})
     org = auto.AutoOrganizer(r, tmp_path / "data")
-    org.min_age = 0
+    org.min_age = -1  # o relógio do Windows pode estar uma fração de ms atrás da data do arquivo
     res = org.run_once()
     assert res["moved"] == 2 and res["review"] == 0, res
     assert watch.is_dir() and (tmp_path / "Aurral").is_dir()
@@ -231,7 +231,7 @@ def test_auto_nothing_to_do(setup, tmp_path):
     assert org.run_once() == {"found": 0}
     watch.rename(tmp_path / "outro")  # outro app apaga a _MOVER vazia: sem erro, sem tarefa
     assert auto.stable_files(watch) == []
-    org.min_age = 0
+    org.min_age = -1  # o relógio do Windows pode estar uma fração de ms atrás da data do arquivo
     assert org.run_once() == {"found": 0}
     assert r.list_jobs() == []
     c = _db(r)

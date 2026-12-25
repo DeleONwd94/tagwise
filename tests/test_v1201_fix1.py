@@ -144,7 +144,7 @@ def test_scan_job_and_auto_skip_configured_folders(tmp_path):
     assert [os.path.basename(x[0]) for x in c.execute("SELECT path FROM files")] == ["ok.wav"]
     c.close()
     o = auto.AutoOrganizer(r, data)
-    assert [p.name for p in auto.stable_files(watch, 0, skip=o._skip())] == ["ok.wav"]
+    assert [p.name for p in auto.stable_files(watch, -1, skip=o._skip())] == ["ok.wav"]
 
 
 # ---------- I3: arquivo que volta ao mesmo caminho ----------
