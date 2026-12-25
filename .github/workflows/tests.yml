@@ -15,4 +15,13 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: fpcalc (Chromaprint)
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\fpcalc.zip"
+          Invoke-WebRequest https://github.com/acoustid/chromaprint/releases/download/v1.6.2/chromaprint-fpcalc-1.6.2-windows-x86_64.zip -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "b74369726676670af3ab0eadff45f960cf969fdf4a87a971ba37eaf8d530e874") { throw "fpcalc: SHA-256 diferente" }
+          Expand-Archive $zip "$env:RUNNER_TEMP\fpcalc"
+          New-Item -ItemType Directory -Force tools | Out-Null
+          Get-ChildItem "$env:RUNNER_TEMP\fpcalc" -Recurse -Filter fpcalc.exe | Copy-Item -Destination tools
       - run: python -m pytest -q

@@ -94,7 +94,7 @@ Python 3.12, FastAPI, HTMX e SQLite, em janela própria com pywebview. O `run.ba
 build.bat                              # gera dist\Tagwise-Setup-<versão>.exe
 ```
 
-Para reconhecer músicas pelo som, baixe o [fpcalc (Chromaprint)](https://acoustid.org/chromaprint) e coloque `fpcalc.exe` em `tools\`. O `build.bat` precisa dele e do [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+Para reconhecer músicas pelo som, baixe o [fpcalc (Chromaprint)](https://acoustid.org/chromaprint) e coloque `fpcalc.exe` em `tools\`. Os testes do som e o `build.bat` precisam dele; o `build.bat` usa também o [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 | Módulo | Responsabilidade |
 |---|---|

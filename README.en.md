@@ -101,7 +101,7 @@ Python 3.12, FastAPI, HTMX and SQLite, in its own window with pywebview. `run.ba
 build.bat                              # creates dist\Tagwise-Setup-<version>.exe
 ```
 
-To recognize songs by sound, download [fpcalc (Chromaprint)](https://acoustid.org/chromaprint) and put `fpcalc.exe` in `tools\`. `build.bat` needs it, plus [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+To recognize songs by sound, download [fpcalc (Chromaprint)](https://acoustid.org/chromaprint) and put `fpcalc.exe` in `tools\`. The sound tests and `build.bat` need it; `build.bat` also uses [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 The code is in `mlo/`: `web.py` (interface), `jobs.py` (background tasks), `analyze.py` and `online.py` (proposals and searches), `organize.py` (organize and undo), `auto.py` (watched folder), `auth.py` and `account.py` (server login). Comments are in Portuguese. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
