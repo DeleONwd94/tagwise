@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ html_lang() }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagwise</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="view" style="min-height:100vh;display:grid;place-items:center">
+  <form class="card" method="post" action="/login" style="width:min(380px,92vw)">
+    <h1 style="display:flex;align-items:center;gap:10px;margin-top:0"><img src="/static/icon.png" alt="" width="36" height="36"> Tagwise</h1>
+    <p class="muted">Entre com o seu usuário e a sua senha.</p>
+    {% if legacy_hint %}<p class="muted small">Use o usuário admin e a senha de antes.</p>{% endif %}
+    {% if error %}<div class="alert bad">{{ error }}</div>{% endif %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <input class="input" name="user" autocomplete="username" autocapitalize="none" autofocus required aria-label="Usuário" placeholder="Usuário" style="width:100%;margin-bottom:10px">
+    <input class="input" type="password" name="password" autocomplete="current-password" required aria-label="Senha" placeholder="Senha" style="width:100%;margin-bottom:12px">
+    <button class="btn primary lg" type="submit" style="width:100%">Entrar</button>
+    {% if can_recover %}<p class="muted small" style="text-align:center;margin-bottom:0"><a href="/recover">Esqueci a senha</a></p>{% endif %}
+  </form>
+</main>
+</body>
+</html>

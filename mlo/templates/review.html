@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% set active = 'review' %}
+{% block content %}
+<div class="page-head"><div>
+  <h1>Revisão</h1>
+  <p class="sub" style="margin:0">O app comparou tags × nome do arquivo × pasta e propôs correções. Os <b class="chg">destaques</b> mostram o que vai mudar. Clique em <b>Editar</b> para ajustar, ouvir ou buscar online (Deezer, iTunes, MusicBrainz).</p>
+</div>
+<div class="row">
+  <form method="post" action="/review/{{ job_id }}/confirm"
+        onsubmit="if(!confirm('Pedir uma segunda opinião para {{ stats.to_confirm }} músicas já encontradas online?
+
+Não consulta o Deezer de novo: compara os dados salvos com o MusicBrainz (e o iTunes se ele não achar). Tempo estimado: ≈ {{ tempo(est.t.confirm) }}. Pode pausar e continuar depois.')) return false; this.querySelector('button').disabled=true">
+    <button class="btn" title="Confirma em outra fonte as músicas achadas só no Deezer (sem buscar no Deezer de novo)" {{ 'disabled' if stats.to_confirm <= 0 }}>✓✓ Segunda opinião ({{ stats.to_confirm }})</button>
+  </form>
+  <form method="post" action="/review/{{ job_id }}/covers" onsubmit="this.querySelector('button').disabled=true">
+    <button class="btn" title="Procura no Deezer e iTunes a capa das músicas que ainda não têm">🖼 Buscar capas que faltam</button>
+  </form>
+  <form method="post" action="/review/{{ job_id }}/reanalyze"><button class="btn" title="Refaz a análise local (suas edições são mantidas)">↻ Reanalisar</button></form>
+  <a class="btn primary" href="/organize?job={{ job_id }}">Organizar →</a>
+</div></div>
+
+{% if msg == 'busy' %}<div class="alert bad">Há uma tarefa em andamento nesta análise. Espere terminar (ou cancele) para reanalisar.</div>
+{% elif msg == 'nodups' %}<div class="alert bad">Nenhuma duplicata foi movida: os arquivos não estão mais nas pastas analisadas. Analise a pasta de novo.</div>
+{% elif msg == 'nothing' %}<div class="alert bad">Nenhuma música foi alterada: elas já foram descartadas/apagadas ou não estão mais no lugar.</div>
+{% elif msg.startswith('deleted-') %}<div class="alert ok">Música(s) apagada(s). {% if '-err' in msg %}Algumas não puderam ser apagadas (arquivo em uso ou sem permissão).{% endif %}</div>
+{% elif msg.isdigit() %}<div class="alert ok">Reanálise pronta: {{ msg }} de {{ stats.total }} músicas mudaram. Suas edições e o que foi achado online foram mantidos.</div>{% endif %}
+
+{% if stats.flagged %}<div class="alert warn">⚑ {{ stats.flagged }} músicas marcadas para revisar — o Organizar não leva essas. <a href="?job={{ job_id }}&filter=flagged">Ver marcadas</a></div>{% endif %}
+
+{% if est.n.all %}{% set sid = job_id %}{% include "_search.html" %}{% endif %}
+
+<div class="card extras">
+  <h2 style="margin:0 0 10px">Mais análises</h2>
+  <div class="row">
+    <form method="post" action="/review/{{ job_id }}/run/albums" onsubmit="this.querySelector('button').disabled=true">
+      <button class="btn" title="Compara cada álbum com a lista oficial de faixas (Deezer/iTunes): deixa álbum, ano e números de faixa iguais em todas e mostra as faixas que faltam">💿 Identificar álbuns <small class="muted">≈ {{ tempo(est.t.albums) }}</small>{% if stats.albums_checked %} ({{ stats.albums_found }}/{{ stats.albums_checked }}){% endif %}</button>
+    </form>
+    <form method="post" action="/review/{{ job_id }}/run/quality" onsubmit="this.querySelector('button').disabled=true">
+      <button class="btn" title="Bitrate baixo, mono, FLAC convertido de MP3 (analisa o espectro) e arquivos corrompidos. Usa vários núcleos sem passar de 90% do computador">🔬 Checar qualidade {% if est.n.quality %}<small class="muted">≈ {{ tempo(est.t.quality) }}</small>{% endif %}{% if stats.quality_done %} ({{ stats.quality_bad }} alertas){% endif %}</button>
+    </form>
+    <form method="post" action="/review/{{ job_id }}/run/fingerprint" onsubmit="this.querySelector('button').disabled=true">
+      <button class="btn" {{ 'disabled' if 'acoustid' not in active_sources() }} title="{{ 'Reconhece pelo som (AcoustID) as músicas que não foram achadas pelas tags' if 'acoustid' in active_sources() else 'Cadastre sua chave do AcoustID em Configurações → Fontes de dados' }}">🎵 Reconhecer pelo som {% if est.n.fingerprint %}<small class="muted">≈ {{ tempo(est.t.fingerprint) }}</small>{% endif %}</button>
+    </form>
+    <form method="post" action="/review/{{ job_id }}/run/lyrics" onsubmit="this.querySelector('button').disabled=true">
+      <button class="btn" title="Baixa letras (sincronizadas quando houver) do LRCLIB para as músicas sem .lrc. O arquivo é criado ao organizar">📝 Buscar letras {% if est.n.lyrics %}<small class="muted">até {{ tempo(est.t.lyrics) }}</small>{% endif %}{% if stats.lyrics %} ({{ stats.lyrics }}){% endif %}</button>
+    </form>
+    {% if stats.albums_checked %}<a class="btn" href="/albums?job={{ job_id }}">Ver álbuns{% if stats.albums_incomplete %} · {{ stats.albums_incomplete }} incompletos{% endif %} →</a>{% endif %}
+  </div>
+</div>
+
+<div class="stats">
+  <a class="stat {{ 'on' if filter=='all' }}" href="?job={{ job_id }}&filter=all"><b>{{ stats.total }}</b><span>todas</span></a>
+  <a class="stat ok {{ 'on' if filter=='ok' }}" href="?job={{ job_id }}&filter=ok"><b>{{ stats.ok }}</b><span>prontas</span></a>
+  <a class="stat warn {{ 'on' if filter=='issues' }}" href="?job={{ job_id }}&filter=issues"><b>{{ stats.issues }}</b><span>para revisar</span></a>
+  <a class="stat info {{ 'on' if filter=='dups' }}" href="?job={{ job_id }}&filter=dups"><b>{{ stats.dups }}</b><span>duplicatas</span></a>
+  <a class="stat {{ 'on' if filter=='online' }}" href="?job={{ job_id }}&filter=online"><b>{{ stats.online }}</b><span>confirmadas online</span></a>
+  <a class="stat bad {{ 'on' if filter=='errors' }}" href="?job={{ job_id }}&filter=errors"><b>{{ stats.errors }}</b><span>ilegíveis</span></a>
+</div>
+
+<div class="toolbar">
+  <div class="tabs">
+    {% for k, v in [('all','Todas'),('issues','Para revisar'),('dups','Duplicatas'),('ok','Prontas'),('edited','Editadas'),('online','Online'),('notfound','Não encontradas'),('unsure','Som não confirma'),('diff','Diferenças' ~ (' (' ~ stats.diffs ~ ')' if stats.diffs else '')),('quality','Qualidade'),('errors','Ilegíveis'),('flagged','Marcadas ⚑'),('noorg','Não organizar'),('discarded','Descartadas'),('trashed','Lixeira')] %}
+    <a class="{{ 'on' if filter==k }}" href="?job={{ job_id }}&filter={{ k }}&q={{ q|urlencode }}">{{ v }}</a>
+    {% endfor %}
+  </div>
+  <form class="row" method="get">
+    <input type="hidden" name="job" value="{{ job_id }}"><input type="hidden" name="filter" value="{{ filter }}">
+    <input class="input search" name="q" value="{{ q }}" placeholder="🔎 Buscar artista, título, álbum…">
+  </form>
+</div>
+
+{% if filter == 'dups' and stats.dups %}
+<form class="card row" method="post" action="/jobs/{{ job_id }}/dedupe" style="justify-content:space-between"
+      onsubmit="if(!confirm('Mover as cópias para a pasta _Duplicadas? Nada é apagado e dá para desfazer.'))return false;this.querySelector('button').disabled=true">
+  <span>A melhor versão fica no lugar; as cópias vão para a pasta _Duplicadas (nada é apagado).</span>
+  <button class="btn primary">Separar duplicadas</button>
+</form>
+{% endif %}
+<p class="muted small">Arquivos da tarefa #{{ job_id }} ({{ count }}){% if pages > 1 %} — página {{ page }} de {{ pages }}{% endif %}</p>
+<form id="bulk" method="post" action="/review/{{ job_id }}/bulk" class="card bulk" hidden>
+  <input type="hidden" name="back" value="/review?job={{ job_id }}&filter={{ filter }}&q={{ q|urlencode }}&page={{ page }}">
+  <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true" formaction="/review/{{ job_id }}/bulk"></button>
+  <div class="row" style="justify-content:space-between;margin-bottom:8px">
+    <b><span id="bulk-n">0</span> marcadas — preencha só o que quer mudar em todas</b>
+    <button class="btn sm" type="button" onclick="mloBulkClear()">Desmarcar</button>
+  </div>
+  <div class="row bulk-actions" style="margin-bottom:12px">
+    <button class="btn sm" type="button" data-act="fresh" title="Esquece o que já foi achado e identifica do zero (som + internet), sem usar as tags do arquivo. O arquivo não muda.">↻ Limpar e buscar de novo</button>
+    <button class="btn sm" type="button" data-act="hold" data-hold="review" title="A música continua aqui, mas o Organizar não a leva até você tirar a marca.">⚑ Marcar para revisar</button>
+    <button class="btn sm" type="button" data-act="hold" data-hold="skip" title="O Organizar pula esta música (ela fica onde está).">⊘ Não organizar</button>
+    <button class="btn sm" type="button" data-act="discard" title="Move o arquivo para a pasta de descarte. Dá para trazer de volta.">🗂 Mover para descarte</button>
+    <button class="btn sm danger" type="button" data-act="delete">🗑 Apagar</button>
+    {% if filter in ('flagged', 'noorg') %}<button class="btn sm" type="button" data-act="hold" data-hold="clear">Tirar a marca</button>{% endif %}
+    {% if filter in ('discarded', 'trashed') %}<button class="btn sm" type="button" data-act="restore">↩ Trazer de volta</button>{% endif %}
+    <input class="input" id="hold-note" placeholder="Motivo (opcional)" style="max-width:240px" maxlength="200">
+  </div>
+  <div class="edit-grid">
+    {% for k in ['artist', 'albumartist', 'album', 'date', 'genre', 'discnumber'] %}
+    <div><label>{{ fields_pt[k]|tr }}</label><input class="input" name="{{ k }}"></div>
+    {% endfor %}
+    <div><label>Gravadora</label><input class="input" name="label"></div>
+    <div><label>Tipo de lançamento</label><input class="input" name="releasetype" placeholder="album, ep, single…"></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn primary" type="submit">Aplicar às marcadas</button></div>
+</form>
+<div class="tbl-wrap"><table>
+  <thead><tr><th style="width:28px"><input type="checkbox" aria-label="Marcar todas desta página" onclick="mloBulkAll(this.checked)"></th><th style="width:26%">Arquivo</th><th style="width:22%">Tags atuais</th><th style="width:28%">Proposta</th><th>Situação</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}{% include "_row.html" %}{% else %}
+  <tr><td colspan="6" class="muted" style="text-align:center;padding:30px">Nada por aqui 🎉</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if pages > 1 %}
+<div class="pager">
+  {% if page > 1 %}<a class="btn sm" href="?job={{ job_id }}&filter={{ filter }}&q={{ q|urlencode }}&page={{ page-1 }}">← Anterior</a>{% endif %}
+  {% if page < pages %}<a class="btn sm" href="?job={{ job_id }}&filter={{ filter }}&q={{ q|urlencode }}&page={{ page+1 }}">Próxima →</a>{% endif %}
+</div>
+{% endif %}
+<script>
+function mloBulkSync() {
+  const n = document.querySelectorAll('input[name=ids][form=bulk]:checked').length;
+  document.getElementById('bulk').hidden = n === 0;
+  document.getElementById('bulk-n').textContent = n;
+}
+function mloBulkAll(on) { document.querySelectorAll('input[name=ids][form=bulk]').forEach(b => b.checked = on); mloBulkSync(); }
+function mloBulkClear() { mloBulkAll(false); }
+document.addEventListener('change', e => { if (e.target.matches('input[name=ids][form=bulk]')) mloBulkSync(); });
+</script>
+<div class="modal" id="act-modal" onclick="if(event.target===this)mloActClose()">
+  <div class="modal-box" style="width:min(560px,100%)">
+    <div class="modal-head"><h3 style="margin:0" id="act-title"></h3></div>
+    <div class="modal-body" style="padding:6px 20px 12px">
+      <div id="act-ask-discard" hidden><p>Onde fica a pasta de descarte? As músicas descartadas vão para lá, na mesma estrutura de pastas, e dá para trazer de volta.</p></div>
+      <div id="act-ask-trash" hidden><p>Onde fica a pasta da lixeira? As músicas apagadas vão para lá e dá para trazer de volta até você esvaziar a lixeira.</p></div>
+      <div id="act-folder" hidden>
+        <div class="row"><input class="input" id="act-dir" style="flex:1;min-width:260px"><button class="btn sm" type="button" id="act-pick">📂 Escolher pasta…</button></div>
+        <p class="muted small">Você pode editar o nome sugerido. Isso fica guardado para as próximas vezes (e dá para mudar em Configurações).</p>
+      </div>
+      <div id="act-names-box" hidden><p class="muted small" id="act-count"></p><ul id="act-names" class="small" style="max-height:180px;overflow:auto;margin:0 0 10px;padding-left:18px"></ul></div>
+      <div id="act-confirm-discard" hidden><p>As músicas (e as letras .lrc/.txt do mesmo nome) vão para a pasta de descarte. Nada é apagado.</p></div>
+      <div id="act-confirm-delete" hidden>
+        <p>Em pasta local do Windows vai para a Lixeira do Windows; no NAS e em pastas de rede vai para a pasta da lixeira (dá para trazer de volta).</p>
+        <label class="check" style="border:1px solid var(--bad);border-radius:8px;padding:10px 12px;background:var(--bad-soft)"><input type="checkbox" id="act-forever"><span style="color:var(--bad)"><b>Apagar definitivo — não tem volta</b><small>O arquivo e a letra são apagados de vez, sem passar pela lixeira.</small></span></label>
+      </div>
+    </div>
+    <div class="modal-foot" style="justify-content:flex-end">
+      <button class="btn" type="button" onclick="mloActClose()">Cancelar</button>
+      <button class="btn primary" type="button" id="act-go">Continuar</button>
+      <button class="btn danger" type="button" id="act-go-del" hidden>Apagar definitivo</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

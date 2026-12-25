@@ -1,0 +1,15 @@
+{% if not albums and not loose %}
+<p class="muted small" style="margin:6px 0 0">{% if active %}Os álbuns vão se montando conforme as músicas são identificadas…{% else %}Sem detalhes desta tarefa (o quadro mostra só o que rodou desde que o Tagwise abriu).{% endif %}</p>
+{% else %}
+<div class="albums">
+{% for a in albums %}
+  <div class="alb"><div class="cov"><img src="{{ a.cover }}" alt="" loading="lazy" onerror="this.remove()"></div>
+    <b class="small">{{ a.album }}</b>
+    <div class="small muted">{% if a.year %}{{ a.year }} · {% endif %}{% if a.total %}{{ a.n }} de {{ a.total }} faixas{% else %}{{ a.n }} {{ 'faixa' if a.n == 1 else 'faixas' }}{% endif %}</div>
+    <div class="bar" style="margin:6px 0"><div style="width:{{ a.pct }}%"></div></div>
+    {% for t in a.tracks %}<div class="trk{% if t.new %} new{% endif %}"><span>{{ t.label }}</span><span>{% if t.new %}chegou agora{% elif t.seen %}✓{% endif %}</span></div>{% endfor %}
+  </div>
+{% endfor %}
+{% if loose %}<div class="alb"><div class="cov">?</div><b class="small">Ainda sem álbum</b><div class="small muted">{{ loose }} {{ 'música' if loose == 1 else 'músicas' }}</div></div>{% endif %}
+</div>
+{% endif %}

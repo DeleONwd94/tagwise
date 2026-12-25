@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div>
+  <h1>{{ kind_pt(job.kind) }} · tarefa #{{ job.id }}</h1>
+  <p class="sub" style="margin:0;word-break:break-all">{{ job.roots_l|join(', ') }}</p>
+</div><a class="btn" href="/">← Início</a></div>
+<div class="card">
+{% if job.status in ('running', 'paused', 'queued') %}
+<div data-reload-on-finish hx-get="/jobs/{{ job.id }}/status" hx-trigger="every 1s" hx-swap="innerHTML">
+{% include "_status.html" %}
+</div>
+{% else %}
+<div hx-get="/jobs/{{ job.id }}/status" hx-trigger="load" hx-swap="innerHTML">{% include "_status.html" %}</div>
+{% endif %}
+</div>
+{% if job.kind in ('organize', 'undo') %}
+<div class="card live-panel mv-panel">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>{{ 'Desfazendo agora' if job.kind == 'undo' else 'Movendo agora' }}</b>
+    <div class="tabs"><button type="button" class="tab on" data-mv="tracks">Por faixa</button><button type="button" class="tab" data-mv="folders">Por pasta</button><button type="button" class="tab" data-mv="errors">Problemas</button></div></div>
+  <div class="live-scroll"><div id="mv-body" data-url="/jobs/{{ job.id }}/moves" hx-get="/jobs/{{ job.id }}/moves?view=tracks"
+       hx-trigger="load{% if job.status in ('running', 'paused', 'queued') %}, every 1s{% endif %}" hx-swap="innerHTML"></div></div>
+</div>
+<script>
+(function(){
+  var body=document.getElementById('mv-body'), tabs=document.querySelectorAll('.mv-panel .tab[data-mv]');
+  function show(v, now){
+    tabs.forEach(function(t){t.classList.toggle('on', t.dataset.mv===v);});
+    body.setAttribute('hx-get', body.dataset.url+'?view='+v);
+    if(now && window.htmx){ htmx.process(body); htmx.ajax('GET', body.dataset.url+'?view='+v, {target:body, swap:'innerHTML'}); }
+  }
+  tabs.forEach(function(t){t.addEventListener('click', function(){
+    try{localStorage.setItem('tagwiseMoveView', t.dataset.mv);}catch(e){}
+    show(t.dataset.mv, true);});});
+  var v='tracks'; try{v=localStorage.getItem('tagwiseMoveView')||'tracks';}catch(e){}
+  if(v!=='tracks') show(v, false);
+})();
+</script>
+{% endif %}
+{% if job.kind in live_kinds %}
+<div class="card live-panel">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Processando agora</b>
+    <div class="row" style="gap:10px"><div class="zoom" role="group" aria-label="Zoom do quadro"><button type="button" class="tab" data-zoom="-1" title="Diminuir">−</button><button type="button" class="tab" data-zoom="0" title="Tamanho normal" id="live-zoom">100%</button><button type="button" class="tab" data-zoom="1" title="Aumentar">+</button></div>
+    <div class="tabs"><button type="button" class="tab on" data-view="list">Lista</button><button type="button" class="tab" data-view="albums">Por álbum</button></div></div></div>
+  <div class="live-scroll"><div id="live-body" data-url="/jobs/{{ job.id }}/live" hx-get="/jobs/{{ job.id }}/live?view=list"
+       hx-trigger="load{% if job.status in ('running', 'paused', 'queued') %}, every 1s{% endif %}" hx-swap="innerHTML"></div></div>
+</div>
+<script>
+(function(){
+  var body=document.getElementById('live-body'), tabs=document.querySelectorAll('.live-panel .tab[data-view]');
+  function show(v){
+    tabs.forEach(function(t){t.classList.toggle('on', t.dataset.view===v);});
+    body.setAttribute('hx-get', body.dataset.url+'?view='+v);
+    if(window.htmx && body.isConnected){
+      htmx.process(body);  /* htmx 1.9 lê o hx-get uma vez: sem isto a sondagem volta para a lista */
+      htmx.ajax('GET', body.dataset.url+'?view='+v, {target:body, swap:'innerHTML'});
+    }
+  }
+  tabs.forEach(function(t){t.addEventListener('click', function(){
+    try{localStorage.setItem('tagwiseLiveView', t.dataset.view);}catch(e){}
+    show(t.dataset.view);});});
+  var z=1, zl=document.getElementById('live-zoom');
+  try{z=parseFloat(localStorage.getItem('tagwiseLiveZoom'))||1;}catch(e){}
+  function zoom(n){z=Math.min(2,Math.max(0.5,Math.round(n*10)/10));body.style.zoom=z;zl.textContent=Math.round(z*100)+'%';
+    try{localStorage.setItem('tagwiseLiveZoom',z);}catch(e){}}
+  document.querySelectorAll('.live-panel [data-zoom]').forEach(function(b){b.addEventListener('click',function(){
+    var d=+b.dataset.zoom; zoom(d? z+d*0.1 : 1);});});
+  zoom(z);
+  var v='list'; try{v=localStorage.getItem('tagwiseLiveView')||'list';}catch(e){}
+  if(v!=='list'){
+    tabs.forEach(function(t){t.classList.toggle('on', t.dataset.view===v);});
+    body.setAttribute('hx-get', body.dataset.url+'?view='+v);
+  }
+})();
+</script>
+{% endif %}
+{% endblock %}

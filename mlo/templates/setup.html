@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ html_lang() }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagwise</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="view" style="min-height:100vh;display:grid;place-items:center">
+{% if mode == 'form' %}
+  <form class="card" method="post" action="/setup" style="width:min(420px,92vw)">
+    <h1 style="display:flex;align-items:center;gap:10px;margin-top:0"><img src="/static/icon.png" alt="" width="36" height="36"> Criar acesso</h1>
+    <p class="muted">Primeiro acesso ao Tagwise. Crie o seu usuário e a sua senha; é só você que entra.</p>
+    {% if error %}<div class="alert bad">{{ error }}</div>{% endif %}
+    <input class="input" name="name" value="{{ v.name or '' }}" autocomplete="name" aria-label="Nome" placeholder="Seu nome" style="width:100%;margin-bottom:10px">
+    <input class="input" name="user" value="{{ v.user or '' }}" autocomplete="username" autofocus required aria-label="Usuário" placeholder="Usuário (para entrar)" style="width:100%;margin-bottom:10px">
+    <input class="input" type="password" name="password" minlength="8" autocomplete="new-password" required aria-label="Senha" placeholder="Senha (mínimo 8 caracteres)" style="width:100%;margin-bottom:10px">
+    <input class="input" type="password" name="repeat" minlength="8" autocomplete="new-password" required aria-label="Repetir a senha" placeholder="Repita a senha" style="width:100%;margin-bottom:12px">
+    <button class="btn primary lg" type="submit" style="width:100%">Criar acesso</button>
+  </form>
+{% elif mode == 'code' %}
+  <div class="card" style="width:min(460px,92vw)">
+    <h1 style="margin-top:0">{{ title }}</h1>
+    {% if note %}<p class="muted">{{ note }}</p>{% endif %}
+    <p>Guarde este <b>código de recuperação</b>. Ele só aparece agora e é a única forma de criar uma senha nova se você esquecer a atual.</p>
+    <div id="rcode" class="input" style="font:700 1.4rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:14px;user-select:all">{{ code }}</div>
+    <div class="row" style="margin:14px 0;gap:8px">
+      <a class="btn" id="dl" download="tagwise-codigo-de-recuperacao.txt" href="{{ dl }}">⬇ Baixar .txt</a>
+      <button class="btn" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('rcode').textContent.trim())">Copiar</button>
+    </div>
+    <a class="btn primary lg" href="{{ next_url }}" style="width:100%;text-align:center">Já guardei, continuar</a>
+  </div>
+{% else %}
+  <div class="card" style="width:min(420px,92vw)">
+    <h1 style="margin-top:0">{{ title }}</h1>
+    <div class="alert bad">{{ error }}</div>
+    <a class="btn" href="/settings#perfil">Voltar</a>
+  </div>
+{% endif %}
+</main>
+</body>
+</html>

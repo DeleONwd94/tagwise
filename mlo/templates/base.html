@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="{{ html_lang() }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Tagwise{% endblock %}</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#121816">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/htmx.min.js"></script>
+<script>window.T_DICT = {{ js_dict()|tojson }}; window.TAGWISE_SERVER = {{ server_mode()|tojson }};</script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <a class="brand" href="/"><img class="logo" src="/static/icon.png" alt=""> Tagwise</a>
+  <nav class="nav" aria-label="Menu">
+    <a href="/" class="{{ 'on' if active == 'home' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Início</a>
+    <a href="/review{% if nav_job %}?job={{ nav_job }}{% endif %}" class="{{ 'on' if active == 'review' }} {{ 'off' if not nav_job }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7m5-1.5 2 2 4-4.5"/></svg>Revisar</a>
+    <a href="/albums{% if nav_job %}?job={{ nav_job }}{% endif %}" class="{{ 'on' if active == 'albums' }} {{ 'off' if not nav_job }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Álbuns</a>
+    <a href="/organize{% if nav_job %}?job={{ nav_job }}{% endif %}" class="{{ 'on' if active == 'organize' }} {{ 'off' if not nav_job }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>Organizar</a>
+    {% if server_mode() %}<a href="/auto" class="{{ 'on' if active == 'auto' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Automático</a>{% endif %}
+    <a href="/settings" class="{{ 'on' if active == 'settings' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1M5.3 18.7l2.1-2.1m9.2-9.2 2.1-2.1"/></svg>Configurações</a>
+  </nav>
+  {% if nav_job %}<a class="side-now" href="/review?job={{ nav_job }}"><span class="disc" aria-hidden="true"></span><span><b>Análise #{{ nav_job }}</b><small>em revisão</small></span></a>{% endif %}
+  {% if login_on() %}<a class="side-now" href="/logout"><span>Sair</span></a>{% endif %}
+  {% if server_mode() %}<button class="side-now" type="button" data-install hidden>📲 Instalar o Tagwise</button>
+  <p class="muted small" data-install-ios hidden style="padding:0 12px">Para instalar: Compartilhar → Adicionar à Tela de Início.</p>
+  <span class="ver">Tagwise v{{ app_version }}</span>
+  {% else %}<button class="ver" type="button" onclick="mloCheckUpdate(true)" title="Procurar atualização">Tagwise v{{ app_version }}</button>{% endif %}
+</aside>
+<main class="view tone-{{ active or 'job' }}">
+{% block content %}{% endblock %}
+</main>
+</div>
+
+<div class="modal" id="dir-modal" onclick="if(event.target===this)mloCloseDirs()">
+  <div class="modal-box">
+    <div class="modal-head"><h3 style="margin:0">Escolher pasta</h3><button class="btn sm" type="button" onclick="mloCloseDirs()">Fechar</button></div>
+    <div class="chips" id="dm-chips"></div>
+    <div class="modal-body" id="dm-list"></div>
+    <div class="modal-foot"><span class="crumb" id="dm-crumb"></span>
+      <button class="btn primary" id="dm-choose" type="button" onclick="mloChooseDir()">Usar esta pasta</button></div>
+  </div>
+</div>
+<div class="modal" id="upd-modal" onclick="if(event.target===this)mloUpdLater()">
+  <div class="modal-box" style="width:min(520px,100%)">
+    <div class="modal-head"><h3 style="margin:0" id="upd-title">Nova versão disponível</h3></div>
+    <div class="modal-body" style="padding:16px 18px">
+      <p style="margin:0 0 10px" id="upd-text"></p>
+      <pre class="upd-notes" id="upd-notes"></pre>
+    </div>
+    <div class="modal-foot" style="justify-content:flex-end">
+      <button class="btn" type="button" onclick="mloUpdLater()">Agora não</button>
+      <button class="btn primary" type="button" id="upd-go" onclick="mloUpdGo()">Atualizar agora</button>
+    </div>
+  </div>
+</div>
+<div class="deck" id="deck" aria-label="Player">
+  <div class="deck-in">
+    <button class="dk-btn dk-play" id="dk-play" type="button" title="Tocar / pausar (espaço)">▶</button>
+    <button class="dk-btn dk-skip" id="dk-back" type="button" title="Voltar 10 segundos">−10s</button>
+    <button class="dk-btn dk-skip" id="dk-fwd" type="button" title="Avançar 10 segundos">+10s</button>
+    <div class="dk-info"><div class="dk-title" id="dk-title"></div><div class="dk-src" id="dk-src"></div></div>
+    <span class="dk-time" id="dk-cur">0:00</span>
+    <input class="dk-seek" id="dk-seek" type="range" min="0" max="1000" value="0" aria-label="Posição da música">
+    <span class="dk-time" id="dk-dur">0:00</span>
+    <input class="dk-vol" id="dk-vol" type="range" min="0" max="100" value="90" aria-label="Volume" title="Volume">
+    <button class="dk-btn" id="dk-close" type="button" title="Fechar player">✕</button>
+  </div>
+</div>
+</body>
+</html>

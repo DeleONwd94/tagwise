@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% set active = 'settings' %}
+{% block content %}
+<div class="page-head"><div>
+  <h1>Configurações</h1>
+  <p class="sub" style="margin:0">Preferências usadas como padrão nas próximas organizações.</p>
+</div><a class="btn" href="/">← Início</a></div>
+
+{% if saved %}<div class="alert ok">Configurações salvas.</div>{% endif %}
+{% if perr %}<div class="alert bad">O formato personalizado não foi salvo: {{ perr|tr }}.</div>{% endif %}
+{% if cleared == '1' %}<div class="alert ok">Histórico apagado. Nenhuma música foi alterada.</div>{% endif %}
+{% if cleared == 'busy' %}<div class="alert bad">Há uma tarefa em andamento. Espere ela terminar para limpar o histórico.</div>{% endif %}
+
+<form method="post" action="/settings" id="set-form">
+<div class="grid g2">
+  <div class="card">
+    <h2>Idioma</h2>
+    <select name="language" aria-label="Idioma">
+      {% for k, v in languages.items() %}<option value="{{ k }}" {{ 'selected' if k == current_lang() }}>{{ v }}</option>{% endfor %}
+    </select>
+    <p class="muted small">Os avisos e as telas mudam na hora. Músicas e tags não são traduzidas.</p>
+
+    <h2 style="margin-top:18px">Ao abrir o app</h2>
+    <label class="check"><input type="checkbox" name="clean_start" value="1" {{ 'checked' if s.clean_start }}><span><b>Começar com a tela limpa</b><small>Não mostra contagens e tarefas de vezes anteriores. Elas continuam no histórico abaixo.</small></span></label>
+
+    <h2 style="margin-top:18px">Pasta de destino padrão</h2>
+    <div class="row">
+      <input class="input" id="default_dest" name="default_dest" value="{{ s.default_dest }}" placeholder="Nenhuma (escolher toda vez)" style="flex:1">
+      <button class="btn" type="button" onclick="mloPickInto('default_dest', this, {{ server_mode()|tojson }})">📂 Procurar…</button>
+    </div>
+    <p class="muted small">Já vem preenchida na tela Organizar.</p>
+
+    <h2 style="margin-top:18px">Formato das pastas</h2>
+    <select name="default_pattern">
+      {% for k, v in patterns.items() %}<option value="{{ k }}" {{ 'selected' if k == s.default_pattern }}>{{ v[0]|tr }}</option>{% endfor %}
+    </select>
+    <h3 style="margin-top:14px">Formato personalizado</h3>
+    <input class="input" name="custom_pattern" value="{{ s.custom_pattern }}" style="width:100%;font-family:var(--mono, monospace)">
+    <p class="muted small">Use <code>/</code> para separar pastas e os campos <code>{albumartist}</code> <code>{artist}</code> <code>{album}</code> <code>{title}</code> <code>{track}</code> <code>{year}</code> <code>{genre}</code> <code>{disc}</code> <code>{letter}</code>. Campos vazios somem sozinhos (ex.: sem ano, “2014 - Álbum” vira “Álbum”). Escolha “Personalizado” na lista acima ou em Organizar.</p>
+  </div>
+
+  <div class="card">
+    <h2>Como organizar</h2>
+    <div class="radio-cards" style="margin-bottom:12px">
+      <label><input type="radio" name="default_mode" value="copy" {{ 'checked' if s.default_mode != 'move' }}> <b>Copiar</b><br><span class="small muted">Originais ficam intactos.</span></label>
+      <label><input type="radio" name="default_mode" value="move" {{ 'checked' if s.default_mode == 'move' }}> <b>Mover</b><br><span class="small muted">Economiza espaço.</span></label>
+    </div>
+    <h2>O que levar junto com as músicas</h2>
+    <label class="check"><input type="checkbox" name="extras_images" value="1" {{ 'checked' if s.extras_images }}><span><b>Imagens da pasta</b><small>cover.jpg, folder.jpg, scans do encarte… (.jpg, .png, .gif, .bmp, .webp)</small></span></label>
+    <label class="check"><input type="checkbox" name="extras_lyrics" value="1" {{ 'checked' if s.extras_lyrics }}><span><b>Letras</b><small>.lrc ou .txt com o mesmo nome da música.</small></span></label>
+    <label class="check"><input type="checkbox" name="auto_extras" value="1" {{ 'checked' if s.auto_extras }}><span><b>Buscar capa e letra sozinho</b><small>Depois da pesquisa online e ao clicar em “Usar este”, em segundo plano.</small></span></label>
+    <p class="muted small">Desmarque as duas primeiras para levar só as músicas. A capa encontrada online é gravada <b>dentro</b> do arquivo da música (opção “Corrigir as tags” em Organizar).</p>
+  </div>
+</div>
+
+{% if server_mode() %}
+<div class="card" id="automatico">
+  <h2>Organização automática</h2>
+  <p class="muted" style="margin:-6px 0 14px;max-width:72ch">De tempos em tempos o Tagwise analisa a pasta vigiada, pesquisa as músicas e <b>move</b> para a biblioteca só as que tem certeza, com as tags corrigidas, capa e letra. As outras vão para a pasta _Revisar, dentro da pasta vigiada. Acompanhe em <a href="/auto">Automático</a>.</p>
+  <label class="check"><input type="checkbox" name="auto_enabled" value="1" {{ 'checked' if s.auto_enabled }}><span><b>Ligar a organização automática</b><small>Só funciona com as duas pastas preenchidas.</small></span></label>
+  <div class="grid g2" style="grid-template-columns:1fr 1fr;margin-top:10px">
+    <div>
+      <h3>Pasta vigiada</h3>
+      <div class="row">
+        <input class="input" id="auto_watch" name="auto_watch" value="{{ s.auto_watch }}" placeholder="Ex.: /mnt/musica/_MOVER" style="flex:1">
+        <button class="btn" type="button" onclick="mloPickInto('auto_watch', this, true)">📂 Procurar…</button>
+      </div>
+    </div>
+    <div>
+      <h3>Biblioteca (destino)</h3>
+      <div class="row">
+        <input class="input" id="auto_dest" name="auto_dest" value="{{ s.auto_dest }}" placeholder="Ex.: /mnt/musica/Storage" style="flex:1">
+        <button class="btn" type="button" onclick="mloPickInto('auto_dest', this, true)">📂 Procurar…</button>
+      </div>
+    </div>
+    <div>
+      <h3>Pasta para revisar e substituídas</h3>
+      <div class="row">
+        <input class="input" id="auto_hold" name="auto_hold" value="{{ s.auto_hold }}" placeholder="Vazio = dentro da pasta vigiada" style="flex:1">
+        <button class="btn" type="button" onclick="mloPickInto('auto_hold', this, true)">📂 Procurar…</button>
+      </div>
+      <p class="muted small" style="margin:4px 0 0">Aqui ficam _Revisar e _Substituídas. Use uma pasta fora da pasta vigiada se outro app (ex.: Aurral) mexe nela.</p>
+    </div>
+    <div>
+      <h3>Formato das pastas</h3>
+      <select name="auto_pattern">
+        {% for k, v in patterns.items() %}<option value="{{ k }}" {{ 'selected' if k == s.auto_pattern }}>{{ v[0]|tr }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <h3>Rodar a cada (minutos)</h3>
+      <input class="input" type="number" min="1" name="auto_interval" value="{{ s.auto_interval }}" style="width:120px">
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Fontes de dados</h2>
+  <p class="muted" style="margin:-6px 0 16px;max-width:72ch">Deezer, iTunes e MusicBrainz já funcionam sem cadastro. Se quiser mais resultados, crie uma chave grátis e cole aqui. Ela fica guardada só neste computador.</p>
+  {% for name, why in disabled %}
+  <div class="alert bad" style="margin:0 0 12px">⚠ {{ name }} desligada: {{ why }}. As pesquisas seguem com as outras fontes. Para usar de novo, troque a chave e salve.</div>
+  {% endfor %}
+  <div class="grid g2" style="grid-template-columns:1fr 1fr">
+    <div>
+      <h3>Discogs <span class="badge {{ 'b-ok' if s.discogs_token else 'b-mute' }}">{{ 'ligado' if s.discogs_token else 'desligado' }}</span></h3>
+      <p class="small muted">Ótimo para álbuns, ano, gênero e capas. Entre em <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener">discogs.com → Developers</a> e clique em <b>Generate new token</b>.</p>
+      <div class="row"><input class="input" type="password" autocomplete="off" name="discogs_token" id="k-discogs" value="{{ s.discogs_token }}" placeholder="Token pessoal" style="flex:1">
+        <button class="btn" type="button" onclick="mloTestKey('discogs')">Testar</button></div>
+    </div>
+    <div>
+      <h3>Last.fm <span class="badge {{ 'b-ok' if s.lastfm_key else 'b-mute' }}">{{ 'ligado' if s.lastfm_key else 'desligado' }}</span></h3>
+      <p class="small muted">Bom para gênero e álbum. Entre em <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm → Create API account</a> e copie a <b>API key</b>.</p>
+      <div class="row"><input class="input" type="password" autocomplete="off" name="lastfm_key" id="k-lastfm" value="{{ s.lastfm_key }}" placeholder="API key" style="flex:1">
+        <button class="btn" type="button" onclick="mloTestKey('lastfm')">Testar</button></div>
+    </div>
+    <div>
+      <h3>Vagalume — letras <span class="badge {{ 'b-ok' if s.vagalume_key else 'b-mute' }}">{{ 'ligado' if s.vagalume_key else 'desligado' }}</span></h3>
+      <p class="small muted">Letras de músicas brasileiras, usadas quando o LRCLIB não tem. Entre em <a href="https://auth.vagalume.com.br/settings/api/" target="_blank" rel="noopener">vagalume.com.br → Minhas credenciais</a>, crie uma chave e cole aqui.</p>
+      <div class="row"><input class="input" type="password" autocomplete="off" name="vagalume_key" id="k-vagalume" value="{{ s.vagalume_key }}" placeholder="Chave (API key)" style="flex:1">
+        <button class="btn" type="button" onclick="mloTestKey('vagalume')">Testar</button></div>
+    </div>
+    <div>
+      <h3>AcoustID — reconhecer pelo som <span class="badge {{ 'b-ok' if s.acoustid_key else 'b-mute' }}">{{ 'ligado' if s.acoustid_key else 'desligado' }}</span></h3>
+      <p class="small muted">Identifica a música pelo áudio, mesmo sem tags (como o Picard). Forte em música internacional, fraco em brasileira. Entre em <a href="https://acoustid.org/new-application" target="_blank" rel="noopener">acoustid.org → Register application</a> e copie a <b>API key</b> da aplicação.{% if not fpcalc %} <b>Atenção: o fpcalc não foi encontrado.</b>{% endif %}</p>
+      <div class="row"><input class="input" type="password" autocomplete="off" name="acoustid_key" id="k-acoustid" value="{{ s.acoustid_key }}" placeholder="API key da aplicação" style="flex:1">
+        <button class="btn" type="button" onclick="mloTestKey('acoustid')">Testar</button></div>
+    </div>
+  </div>
+</div>
+<div class="row" style="justify-content:flex-end;margin:-4px 0 20px">
+  <button class="btn primary lg" type="submit">Salvar configurações</button>
+</div>
+</form>
+<script>
+async function mloTestKey(src) {
+  const fd = new FormData(); fd.append("value", document.getElementById("k-" + src).value);
+  try {
+    const r = await (await fetch("/api/test-key/" + src, {method: "POST", body: fd})).json();
+    mloToast(r.ok ? T("Chave funcionando. Clique em Salvar configurações.") : T("Não funcionou: {0}", r.error));
+  } catch (e) { mloToast(T("Sem conexão para testar")); }
+}
+</script>
+
+<div class="card" id="pastas-descarte">
+  <h2 style="margin-top:0">Pastas de descarte e lixeira</h2>
+  <p class="muted small">Usadas pelas ações “Mover para descarte” e “Apagar” na revisão. Se ainda não estiverem definidas, o app pergunta na primeira vez. Escolha pastas separadas da biblioteca e da pasta vigiada.</p>
+  <div class="field" style="margin-bottom:12px"><label>Pasta de descarte</label>
+    <div class="row"><input class="input" id="discard_dir" value="{{ s.discard_dir }}" placeholder="Ainda não definida" readonly style="flex:1">
+      <button class="btn" type="button" onclick="mloFolderSet('discard_dir', this)">Trocar</button></div></div>
+  <div class="field" style="margin-bottom:12px"><label>Pasta da lixeira</label>
+    <div class="row"><input class="input" id="trash_dir" value="{{ s.trash_dir }}" placeholder="Ainda não definida" readonly style="flex:1">
+      <button class="btn" type="button" onclick="mloFolderSet('trash_dir', this)">Trocar</button></div></div>
+  {% if s.trash_dir %}
+  <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+    <span>Lixeira: <b>{{ trash_n }} arquivos</b> · {{ trash_size }}</span>
+    <button class="btn danger" type="button" id="trash-empty" onclick="mloTrashEmpty(this)">🗑 Esvaziar lixeira</button>
+  </div>
+  <span id="trash-confirm" hidden>Esvaziar a lixeira apaga de vez todos os arquivos dela. Isso não tem volta.</span>
+  {% endif %}
+</div>
+<script>
+async function mloFolderSet(key, btn) {
+  const inp = document.getElementById(key);
+  const old = inp.value;
+  const save = async () => {
+    if (inp.value === old) return;
+    const fd = new FormData(); fd.append(key, inp.value);
+    const r = await fetch("/settings/folders", {method: "POST", body: fd});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { inp.value = old; mloToast(d.error || String(r.status)); return; }
+    location.reload();
+  };
+  inp.addEventListener("change", save, {once: true});
+  mloPickInto(key, btn, {{ server_mode()|tojson }});
+}
+async function mloTrashEmpty(btn) {
+  if (!confirm(document.getElementById("trash-confirm").textContent)) return;
+  btn.disabled = true;
+  const fd = new FormData(); fd.append("confirm", "1");
+  const r = await fetch("/settings/trash/empty", {method: "POST", body: fd});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { btn.disabled = false; mloToast(d.detail || String(r.status)); return; }
+  location.reload();
+}
+</script>
+
+<div class="card" id="historico">
+  <div class="page-head" style="margin-bottom:10px"><div>
+    <h2 style="margin:0">Histórico</h2>
+    <p class="muted small" style="margin:4px 0 0">{{ n_jobs }} tarefas · {{ n_files }} músicas analisadas guardadas.</p>
+  </div>
+  <form method="post" action="/settings/clear-history" onsubmit="return confirm('Apagar todo o histórico?\n\nAs músicas (originais e organizadas) NÃO são tocadas, mas não será mais possível usar Desfazer nas organizações antigas.')">
+    <button class="btn danger" {{ 'disabled' if not n_jobs }}>🗑 Limpar histórico</button>
+  </form></div>
+  {% if jobs %}
+  <div class="tbl-wrap" style="box-shadow:none;max-height:480px;overflow:auto"><table>
+    <tr><th>#</th><th>Tipo</th><th>Pastas</th><th>Situação</th><th>Progresso</th><th></th></tr>
+    {% for j in jobs %}{% set st = j.status %}
+    <tr><td>{{ j.id }}</td><td>{{ kind_pt(j.kind) }}</td>
+      <td class="small" style="max-width:420px;word-break:break-all">{{ (j.roots|fromjson)|join(', ') or '—' }}</td>
+      <td><span class="badge {{ 'b-ok' if st=='completed' else 'b-info' if st in ('running','queued') else 'b-warn' if st in ('paused','interrupted','cancelled') else 'b-bad' }}">{{ status_pt(st) }}</span></td>
+      <td>{{ j.done }}/{{ j.total }}</td>
+      <td style="text-align:right;white-space:nowrap"><a class="btn sm" href="/jobs/{{ j.id }}">Abrir</a>
+        {% if j.kind == 'scan' and st == 'completed' %}<a class="btn sm" href="/review?job={{ j.id }}">Revisar</a>{% endif %}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">Histórico vazio.</p>{% endif %}
+</div>
+{% if server_mode() and acct %}
+{% set pok = request.query_params.get('pok') %}
+<div class="card" id="perfil">
+  <h2>Perfil</h2>
+  {% if pok %}<div class="alert ok">{{ {'name': 'Perfil salvo.', 'password': 'Senha trocada. Os outros aparelhos precisam entrar de novo.', 'logout': 'Todos os outros aparelhos saíram.'}.get(pok, 'Pronto.') }}</div>{% endif %}
+  <form method="post" action="/profile/name" class="grid g2" style="grid-template-columns:1fr 1fr;gap:10px;align-items:end">
+    <div><h3>Nome</h3><input class="input" name="name" value="{{ acct.name }}" autocomplete="name" style="width:100%"></div>
+    <div><h3>Usuário</h3><input class="input" name="user" value="{{ acct.user }}" autocomplete="username" required style="width:100%"></div>
+    <div><h3>Senha atual</h3><input class="input" type="password" name="current" autocomplete="current-password" required style="width:100%"></div>
+    <div><button class="btn" type="submit">Salvar nome e usuário</button></div>
+  </form>
+  <h3 style="margin-top:20px">Trocar a senha</h3>
+  <form method="post" action="/profile/password" class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px;align-items:end">
+    <input class="input" type="password" name="current" autocomplete="current-password" required placeholder="Senha atual" aria-label="Senha atual">
+    <input class="input" type="password" name="new" minlength="8" autocomplete="new-password" required placeholder="Senha nova (mín. 8)" aria-label="Senha nova">
+    <input class="input" type="password" name="repeat" minlength="8" autocomplete="new-password" required placeholder="Repita a senha nova" aria-label="Repita a senha nova">
+    <div><button class="btn" type="submit">Trocar a senha</button></div>
+  </form>
+  <h3 style="margin-top:20px">Código de recuperação</h3>
+  <p class="muted small" style="margin:0 0 8px">{% if acct.rhash %}Gerar um código novo invalida o anterior.{% else %}Você ainda não tem um código de recuperação. Gere um e guarde.{% endif %}</p>
+  <form method="post" action="/profile/code" class="row" style="gap:10px">
+    <input class="input" type="password" name="current" autocomplete="current-password" required placeholder="Senha atual" aria-label="Senha atual">
+    <button class="btn" type="submit">Gerar novo código de recuperação</button>
+  </form>
+  <h3 style="margin-top:20px">Aparelhos</h3>
+  <form method="post" action="/profile/logout-all"><button class="btn" type="submit">Sair de todos os outros aparelhos</button></form>
+</div>
+{% endif %}
+{% endblock %}

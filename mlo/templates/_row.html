@@ -1,0 +1,61 @@
+{% set iss = r.issues|fromjson %}
+{% set qi = r.quality|fromjson %}
+<tr id="row-{{ r.id }}"{% if r.hold or r.gone %} class="dim"{% endif %}{% if reload_row %} hx-get="/files/{{ r.id }}/row" hx-trigger="load delay:5s" hx-swap="outerHTML"{% endif %}>
+  <td>{% if not r.error %}<input type="checkbox" name="ids" value="{{ r.id }}" form="bulk" aria-label="Marcar para editar em lote">{% endif %}</td>
+  <td><div class="fn">{{ r.path|fname }}</div><div class="fd">{{ r.path|fdir }}</div>
+    <div class="small muted" style="margin-top:3px">{{ r|techinfo }} · {{ r.duration|dur }}{% if r.lyrics or r.has_lrc %} · <span title="{{ 'Na pasta da música' if r.has_lrc else 'Encontrada: o .lrc é criado ao organizar' }}">📝 letra</span>{% endif %}</div>
+    {% for i in qi %}<div><span class="badge b-warn" style="margin-top:4px">{{ i|tr }}</span></div>{% endfor %}</td>
+  <td class="cur">
+    {% if r.error %}<span class="badge b-bad">{{ r.error|tr }}</span>{% else %}
+    <div>{{ r.t_artist or "—" }}</div><div><b>{{ r.t_title or "—" }}</b></div>
+    <div>{{ r.t_album or "—" }}{% if r.t_date %} · {{ r.t_date }}{% endif %}</div>{% endif %}
+  </td>
+  <td class="prop">
+    {% if not r.error %}
+    {% if r.cover and not r.cover.startswith('file:') %}<img class="cv" src="{{ r.cover }}" alt="Capa do álbum" loading="lazy" title="Capa encontrada: gravada na cópia se o arquivo não tiver uma">
+    {% else %}<img class="cv" src="/files/{{ r.id }}/cover" alt="Capa" loading="lazy" onerror="this.remove()" title="{{ 'Imagem da pasta: será gravada na cópia' if r.cover else 'Capa que já está no arquivo' }}">{% endif %}
+    <div><span class="{{ '' if r.artist|same(r.t_artist) else 'chg' }}">{{ r.artist or "—" }}</span></div>
+    <div><b class="{{ '' if r.title|same(r.t_title) else 'chg' }}">{{ r.title or "—" }}</b></div>
+    <div><span class="{{ '' if r.album|same(r.t_album) else 'chg' }}">{{ r.album or "Singles" }}</span>
+      {% if r.date %}· <span class="{{ '' if (r.t_date or '')[:4] == r.date else 'chg' }}">{{ r.date }}</span>{% endif %}
+      {% if r.tracknumber %}· faixa {{ r.tracknumber }}{% endif %}</div>
+    {% if r.albumartist and not r.albumartist|same(r.artist) %}<div class="small muted">Artista do álbum: {{ r.albumartist }}</div>{% endif %}
+    {% set ex = [] %}{% if r.tracktotal %}{% set _ = ex.append('de ' ~ r.tracktotal ~ ' faixas') %}{% endif %}{% if r.label %}{% set _ = ex.append(r.label) %}{% endif %}{% if r.isrc %}{% set _ = ex.append('ISRC ' ~ r.isrc) %}{% endif %}
+    {% if ex %}<div class="small muted">{{ ex|join(' · ') }}</div>{% endif %}
+    {% endif %}
+  </td>
+  <td>
+    {% if r.error %}<span class="badge b-bad">Ilegível</span>
+    {% elif r.gone == 'discard' %}<span class="badge b-mut">🗂 Descartada</span> <button class="linkbtn" type="button" data-act="restore" data-ids="{{ r.id }}">trazer de volta</button>
+    {% elif r.gone == 'trash' %}<span class="badge b-mut">🗑 Na lixeira</span> <button class="linkbtn" type="button" data-act="restore" data-ids="{{ r.id }}">trazer de volta</button>
+    {% elif r.gone == 'deleted' %}<span class="badge b-mut">🗑 Apagada</span>
+    {% elif r.hold == 'review' %}<span class="badge b-warn">⚑ Para revisar</span> <button class="linkbtn" type="button" data-act="hold" data-hold="clear" data-ids="{{ r.id }}">desfazer</button>{% if r.hold_note %}<div class="small muted">{{ r.hold_note }}</div>{% endif %}
+    {% elif r.hold == 'skip' %}<span class="badge b-mut">⊘ Não organizar</span> <button class="linkbtn" type="button" data-act="hold" data-hold="clear" data-ids="{{ r.id }}">desfazer</button>
+    {% elif r.dup_of %}<span class="badge b-info">Duplicata</span>
+    {% elif r.edited %}<span class="badge b-acc">✎ Editada</span>
+    {% elif r.source != 'local' %}<span class="badge b-ok">✓ {{ source_pt(r.source) }}</span>
+    {% elif r.confidence >= 90 %}<span class="badge b-ok">✓ Pronta</span>
+    {% elif r.confidence >= 60 %}<span class="badge b-warn">Revisar</span>
+    {% else %}<span class="badge b-bad">Atenção</span>{% endif %}
+    {% if iss %}<ul class="issues">{% for i in iss %}<li>{{ i|tr }}</li>{% endfor %}</ul>{% endif %}
+  </td>
+  <td style="text-align:right;white-space:nowrap">
+    {% if not r.error %}
+    <button class="btn sm" hx-get="/files/{{ r.id }}/edit" hx-target="#row-{{ r.id }}" hx-swap="outerHTML">✎ Editar</button>
+    {% endif %}
+    <span class="rowmenu"><button class="btn sm" type="button" onclick="mloMenu(this)" aria-label="Mais ações" title="Mais ações">⋯</button>
+      <div class="menu" hidden>
+        {% if r.gone in ('discard', 'trash') %}<button type="button" data-act="restore" data-ids="{{ r.id }}">↩ Trazer de volta</button>
+        {% elif not r.gone %}
+        <button type="button" data-act="fresh" data-ids="{{ r.id }}" title="Esquece o que já foi achado e identifica do zero (som + internet), sem usar as tags do arquivo. O arquivo não muda.">↻ Limpar e buscar de novo<small>Ignora as tags e identifica do zero</small></button>
+        {% if r.hold == 'review' %}<button type="button" data-act="hold" data-hold="clear" data-ids="{{ r.id }}">⚑ Tirar a marca de revisar</button>
+        {% else %}<button type="button" data-act="hold" data-hold="review" data-ids="{{ r.id }}">⚑ Marcar para revisar<small>O Organizar não leva até tirar a marca</small></button>{% endif %}
+        {% if r.hold == 'skip' %}<button type="button" data-act="hold" data-hold="clear" data-ids="{{ r.id }}">⊘ Voltar a organizar</button>
+        {% else %}<button type="button" data-act="hold" data-hold="skip" data-ids="{{ r.id }}">⊘ Não organizar<small>Fica onde está, apagada na lista</small></button>{% endif %}
+        <hr>
+        <button type="button" data-act="discard" data-ids="{{ r.id }}">🗂 Mover para descarte<small>Dá para trazer de volta</small></button>
+        <button type="button" class="danger" data-act="delete" data-ids="{{ r.id }}">🗑 Apagar</button>
+        {% endif %}
+      </div></span>
+  </td>
+</tr>

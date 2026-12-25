@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% set active = 'albums' %}
+{% block content %}
+<div class="page-head"><div>
+  <h1>Álbuns</h1>
+  <p class="sub" style="margin:0">Cada álbum foi comparado com a lista oficial de faixas (Deezer ou iTunes). Aqui aparecem as faixas que você ainda não tem, com links para comprar.</p>
+</div>
+<div class="row">
+  <form method="post" action="/review/{{ job_id }}/run/albums" onsubmit="this.querySelector('button').disabled=true">
+    <button class="btn">💿 {{ 'Identificar de novo' if stats.albums_checked else 'Identificar álbuns' }}</button>
+  </form>
+  <a class="btn" href="/review?job={{ job_id }}">← Revisão</a>
+</div></div>
+
+{% if not stats.albums_checked %}
+<div class="card"><p class="muted" style="margin:0">Nenhum álbum identificado ainda. Clique em <b>💿 Identificar álbuns</b>.</p></div>
+{% else %}
+<div class="stats">
+  <a class="stat warn {{ 'on' if show=='incomplete' }}" href="?job={{ job_id }}&show=incomplete"><b>{{ stats.albums_incomplete }}</b><span>incompletos</span></a>
+  <a class="stat ok {{ 'on' if show=='found' }}" href="?job={{ job_id }}&show=found"><b>{{ stats.albums_found }}</b><span>identificados</span></a>
+  <a class="stat {{ 'on' if show=='notfound' }}" href="?job={{ job_id }}&show=notfound"><b>{{ stats.albums_checked - stats.albums_found }}</b><span>não encontrados</span></a>
+</div>
+
+{% for a in rows %}
+<div class="card album">
+  <div class="row" style="gap:14px;align-items:flex-start">
+    {% if a.cover %}<img src="{{ a.cover }}" alt="Capa de {{ a.title }}" width="88" height="88" loading="lazy" style="border-radius:8px;object-fit:cover">{% endif %}
+    <div style="flex:1;min-width:0">
+      <h3 style="margin:0">{{ a.title }}</h3>
+      <div class="muted">{{ a.artist or '' }}{% if a.date %} · {{ a.date }}{% endif %}{% if a.source %} · {{ source_pt(a.source) }}{% endif %}
+        {% if a.link %} · <a href="{{ a.link }}" target="_blank" rel="noopener">ver álbum ↗</a>{% endif %}</div>
+      {% if a.matched %}
+      <p style="margin:6px 0 0">Você tem <b>{{ a.matched }} de {{ a.nb_tracks }}</b> faixas{% if a.local > a.matched %} (+{{ a.local - a.matched }} fora da lista oficial){% endif %}.</p>
+      {% else %}
+      <p class="muted" style="margin:6px 0 0">Não encontrado nas fontes ({{ a.local }} faixas suas).</p>
+      {% endif %}
+    </div>
+  </div>
+  {% if a.missing_l %}
+  <details {{ 'open' if show == 'incomplete' and loop.index <= 3 }} style="margin-top:10px">
+    <summary>Faltam {{ a.missing_l|length }} faixas</summary>
+    <table style="margin-top:8px">
+      <tbody>
+      {% for t in a.missing_l %}
+      <tr><td style="width:56px" class="muted">{% if t.discnumber and t.discnumber > 1 %}{{ t.discnumber }}-{% endif %}{{ t.tracknumber or '' }}</td>
+        <td><b>{{ t.title }}</b> <span class="muted small">{{ t.duration|dur }}</span></td>
+        <td style="text-align:right;white-space:nowrap">
+          {% if t.link %}<a class="btn sm" href="{{ t.link }}" target="_blank" rel="noopener" title="Ouvir a prévia na página da música">▶</a>{% endif %}
+          {% for name, url in buy_links(a.artist or '', t.title) %}<a class="btn sm" href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% endfor %}
+        </td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endif %}
+</div>
+{% else %}
+<div class="card"><p class="muted" style="margin:0">Nada por aqui 🎉</p></div>
+{% endfor %}
+{% endif %}
+{% endblock %}

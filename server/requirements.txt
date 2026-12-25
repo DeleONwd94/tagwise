@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+mutagen
+httpx
+numpy
+soundfile
+psutil

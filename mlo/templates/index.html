@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% set active = 'home' %}
+{% block content %}
+<div class="page-head"><div>
+  <h1>Organize sua coleção de músicas</h1>
+  <p class="sub" style="margin:0">Escolha as pastas → revise o que o app encontrou → organize em uma pasta nova. Ao <b>copiar</b>, as pastas de origem nunca são alteradas.</p>
+</div></div>
+
+<div class="steps">
+  <span class="step {{ 'done' if nav_job else 'now' }}"><i>1</i> Analisar</span>
+  <span class="step {{ 'now' if nav_job }}"><i>2</i> Revisar</span>
+  <span class="step"><i>3</i> Organizar</span>
+</div>
+
+<div class="grid g2">
+  <div class="card" id="scan-box">
+    <h2>1. Escolha as pastas com suas músicas</h2>
+    {% if error %}<div class="alert bad">{{ error|tr }}</div>{% endif %}
+    <form method="post" action="/scan">
+      <textarea id="roots" name="roots" hidden>{{ roots }}</textarea>
+      <div class="row">
+        <button type="button" class="btn primary" data-pick>📂 Procurar pasta…</button>
+        {% if not server_mode() %}<button type="button" class="btn" data-browse>🗂️ Navegar no app</button>{% endif %}
+      </div>
+      <div class="folders"></div>
+      <div class="empty-drop">Nenhuma pasta escolhida ainda.<br><span class="small">Pastas de origem: clique em <b>Procurar pasta…</b> — pode adicionar várias.</span></div>
+      <details style="margin:10px 0"><summary class="muted small" style="cursor:pointer">Prefiro colar o caminho</summary>
+        <div class="row" style="margin-top:8px"><input class="input" data-manual placeholder="Ex.: C:\Users\voce\Music" style="flex:1"><button type="button" class="btn" data-add>Adicionar</button></div>
+      </details>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <span class="muted small">🔒 Somente leitura — nada é alterado aqui.</span>
+        <button type="submit" class="btn primary lg">Analisar músicas →</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    {% if stats %}
+    <h2>Última análise</h2>
+    <div class="stats" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><b>{{ stats.total }}</b><span>músicas</span></div>
+      <div class="stat"><b>{{ stats.artists }}</b><span>artistas</span></div>
+      <a class="stat ok" href="/review?job={{ nav_job }}&filter=ok"><b>{{ stats.ok }}</b><span>prontas</span></a>
+      <a class="stat warn" href="/review?job={{ nav_job }}&filter=issues"><b>{{ stats.issues }}</b><span>para revisar</span></a>
+    </div>
+    <p class="muted small">{{ "%.2f"|format(stats.size / 1073741824) }} GB · {{ (stats.duration // 3600)|int }} h {{ ((stats.duration % 3600) // 60)|int }} min de música ·
+      {% for f in stats.formats %}{{ (f.ext or '')|upper|replace('.', '') }} {{ f.n }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <div class="row">
+      <a class="btn primary" href="/review?job={{ nav_job }}">2. Revisar →</a>
+      <a class="btn" href="/organize?job={{ nav_job }}">3. Organizar</a>
+    </div>
+    {% else %}
+    <h2>Como funciona</h2>
+    <ol class="muted" style="padding-left:18px;margin:0">
+      <li style="margin-bottom:8px"><b>Analisar:</b> o app lê as tags, os nomes dos arquivos e das pastas.</li>
+      <li style="margin-bottom:8px"><b>Revisar:</b> mostra problemas (sem álbum, nomes diferentes, duplicatas) e propõe correções. Dá para ouvir e buscar online (Deezer, iTunes, MusicBrainz).</li>
+      <li><b>Organizar:</b> mostra uma prévia das pastas novas e copia (ou move) as músicas, já com as tags corrigidas.</li>
+    </ol>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Tarefas recentes</h2>
+  {% if jobs %}
+  <div class="tbl-wrap" style="box-shadow:none"><table>
+    <tr><th>#</th><th>Tipo</th><th>Pastas</th><th>Situação</th><th>Progresso</th><th></th></tr>
+    {% for j in jobs %}{% set s = j.status %}
+    <tr><td>{{ j.id }}</td><td>{{ kind_pt(j.kind) }}</td>
+      <td class="small" style="max-width:420px;word-break:break-all">{{ (j.roots|fromjson)|join(', ') or '—' }}</td>
+      <td><span class="badge {{ 'b-ok' if s=='completed' else 'b-info' if s in ('running','queued') else 'b-warn' if s in ('paused','interrupted','cancelled') else 'b-bad' }}">{{ status_pt(s) }}</span></td>
+      <td>{{ j.done }}/{{ j.total }}</td>
+      <td style="text-align:right;white-space:nowrap"><a class="btn sm" href="/jobs/{{ j.id }}">Abrir</a>
+        {% if j.kind == 'scan' and s == 'completed' %}<a class="btn sm" href="/review?job={{ j.id }}">Revisar</a>{% endif %}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">Nenhuma tarefa nesta sessão.</p>{% endif %}
+  {% if clean %}<p class="muted small" style="margin:10px 0 0">Tarefas de antes de abrir o app ficam em <a href="/settings#historico">Configurações → Histórico</a>.</p>{% endif %}
+</div>
+<script>document.addEventListener("DOMContentLoaded", () => mloFolders("scan-box"));</script>
+{% endblock %}

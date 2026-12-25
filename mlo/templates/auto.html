@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% set active = 'auto' %}
+{% block content %}
+<div class="page-head"><div>
+  <h1>Organização automática</h1>
+  <p class="sub" style="margin:0">As músicas que chegam na pasta vigiada são analisadas e pesquisadas. Só as que o Tagwise tem certeza vão para a biblioteca; as outras vão para a pasta _Revisar, dentro da pasta vigiada.</p>
+</div><a class="btn" href="/settings#automatico">Configurar</a></div>
+
+{% if msg == 'started' %}<div class="alert ok">Rodada iniciada. Atualize a página para acompanhar.</div>{% endif %}
+{% if msg == 'busy' %}<div class="alert bad">Já tem uma rodada em andamento. Espere ela terminar.</div>{% endif %}
+
+<div class="card">
+  <div class="row" style="justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+    <div>
+      <h2 style="margin-top:0">Situação {% if s.auto_enabled %}<span class="badge b-ok">ligada</span>{% else %}<span class="badge b-mute">desligada</span>{% endif %}
+        {% if running %}<span class="badge b-info">rodando agora</span>{% endif %}</h2>
+      <p style="margin:4px 0;word-break:break-all"><b>Pasta vigiada:</b> {{ s.auto_watch or '—' }}</p>
+      <p style="margin:4px 0;word-break:break-all"><b>Biblioteca:</b> {{ s.auto_dest or '—' }}</p>
+      <p style="margin:4px 0"><b>A cada:</b> {{ s.auto_interval }} min</p>
+      <p style="margin:4px 0"><b>Próxima rodada:</b> {{ next_run or '—' }}</p>
+    </div>
+    <form method="post" action="/auto/run-now"><button class="btn primary lg" type="submit" {{ 'disabled' if running }}>Rodar agora</button></form>
+  </div>
+  <p class="muted small" style="margin:10px 0 0">Arquivos que mudaram nos últimos 2 minutos ficam para a próxima rodada (podem estar chegando ainda). Nada é apagado: as duas organizações dá para desfazer na página da tarefa.</p>
+  <p class="muted small" style="margin:4px 0 0">Desfez uma rodada? As músicas voltam para a pasta vigiada e a próxima rodada as manda para _Revisar.</p>
+</div>
+
+<div class="card">
+  <h2>Últimas rodadas</h2>
+  {% if runs %}
+  <div class="tbl-wrap" style="box-shadow:none"><table>
+    <tr><th>#</th><th>Começou</th><th>Terminou</th><th>Encontradas</th><th>Na biblioteca</th><th>Para revisar</th><th>Aviso</th><th></th></tr>
+    {% for r in runs %}
+    <tr><td>{{ r.id }}</td><td class="small">{{ r.started_at|localtime }}</td><td class="small">{{ r.finished_at|localtime if r.finished_at else '…' }}</td>
+      <td>{{ r.found or 0 }}</td><td>{{ r.moved or 0 }}</td><td>{{ r.review or 0 }}</td>
+      <td class="small" style="max-width:360px">{{ r.message|tr if r.message else '—' }}</td>
+      <td style="text-align:right;white-space:nowrap">
+        {% if r.organize_job %}<a class="btn sm" href="/jobs/{{ r.organize_job }}">Organização</a>{% endif %}
+        {% if r.review_job %}<a class="btn sm" href="/jobs/{{ r.review_job }}">Revisão</a>{% endif %}
+        {% if r.scan_job %}<a class="btn sm" href="/review?job={{ r.scan_job }}">Análise</a>{% endif %}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">Nenhuma rodada ainda. Rodadas sem músicas novas não aparecem aqui.</p>{% endif %}
+</div>
+{% endblock %}

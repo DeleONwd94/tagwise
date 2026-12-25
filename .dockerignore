@@ -1,0 +1,11 @@
+.venv/
+.git/
+.superpowers/
+build/
+dist/
+tests/
+docs/
+installer/
+tools/
+**/__pycache__/
+*.db

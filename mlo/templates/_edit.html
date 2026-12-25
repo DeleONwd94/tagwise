@@ -1,0 +1,34 @@
+<tr id="row-{{ r.id }}" class="editing">
+  <td colspan="6">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <div><div class="fn">{{ r.path|fname }}</div><div class="fd">{{ r.path|fdir }}</div></div>
+      <div class="row" style="gap:6px">
+        <button class="btn sm" type="button" onclick="mloPlay(this, '/files/{{ r.id }}/audio')" data-title="{{ r.path|fname }}" data-sub="Seu arquivo · música inteira" title="Ouvir seu arquivo">▶ Ouvir</button>
+        {% if not server_mode() %}<button class="btn sm" type="button" onclick='mloOpen({{ r.path|tojson }})'>📂 Mostrar no Explorer</button>{% endif %}
+      </div>
+    </div>
+    <form id="ef-{{ r.id }}" data-fid="{{ r.id }}" hx-post="/files/{{ r.id }}" hx-target="#row-{{ r.id }}" hx-swap="outerHTML">
+      <div class="edit-grid">
+        {% for k in ['artist', 'title', 'album', 'albumartist', 'date', 'tracknumber', 'discnumber', 'genre'] %}
+        <div><label>{{ fields_pt[k]|tr }}</label><input class="input" name="{{ k }}" value="{{ r[k] or '' }}"></div>
+        {% endfor %}
+      </div>
+      <details style="margin-top:10px"><summary class="small">Mais tags (total de faixas, ISRC, gravadora, compositor…)</summary>
+        <div class="edit-grid" style="margin-top:8px">
+          {% for k, v in extra_pt.items() %}
+          <div><label>{{ v|tr }}</label><input class="input" name="{{ k }}" value="{{ r[k] or '' }}"></div>
+          {% endfor %}
+        </div>
+      </details>
+      <div class="row" style="margin-top:12px;justify-content:space-between">
+        <div class="row">
+          <button class="btn primary" type="submit">Salvar</button>
+          <button class="btn" type="button" hx-get="/files/{{ r.id }}/row" hx-target="#row-{{ r.id }}" hx-swap="outerHTML">Cancelar</button>
+          {% if r.edited %}<button class="btn danger" type="button" hx-post="/files/{{ r.id }}/revert" hx-target="#row-{{ r.id }}" hx-swap="outerHTML">Desfazer edição</button>{% endif %}
+        </div>
+        <button class="btn" type="button" id="ob-{{ r.id }}" hx-get="/files/{{ r.id }}/online" hx-include="#ef-{{ r.id }}" hx-target="#dz-{{ r.id }}" hx-indicator="#dzi-{{ r.id }}">🌐 Buscar online <span id="dzi-{{ r.id }}" class="htmx-indicator spin"></span></button>
+      </div>
+    </form>
+    <div id="dz-{{ r.id }}" style="margin-top:12px"></div>
+  </td>
+</tr>

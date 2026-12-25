@@ -1,0 +1,64 @@
+{% set pct = ((100 * job.done / job.total) | round | int) if job.total else 0 %}
+{% set s = job.status %}
+{% set oc = op_counts or {} %}
+<div class="row" style="justify-content:space-between;margin-bottom:12px">
+  <span class="badge {{ 'b-ok' if s=='completed' else 'b-info' if s in ('running','queued') else 'b-warn' if s in ('paused','interrupted','cancelled') else 'b-bad' }}">{% if s == 'running' %}<span class="spin"></span>{% endif %} {{ status_pt(s) }}</span>
+  <span class="muted">{{ job.done }}/{{ job.total }} arquivos ({{ pct }}%) · erros: {{ job.errors }}</span>
+</div>
+<div class="row" style="gap:18px;align-items:center;margin-bottom:10px"><span class="big-num">{{ pct }}%</span><div class="bar" style="flex:1"><div style="width:{{ pct }}%"></div></div></div>
+{% if s in ('running', 'paused', 'queued') %}
+<p class="times">⏱ Já passou: <b>{{ tempo(job.elapsed) }}</b> &nbsp;·&nbsp; ⏳ Falta: <b>{% if left is none or left is not defined %}calculando…{% else %}≈ {{ tempo(left) }}{% endif %}</b>{% if left is defined and left is not none %} &nbsp;·&nbsp; Total estimado: <b>≈ {{ tempo(job.elapsed + left) }}</b>{% endif %}{% if s == 'paused' %} &nbsp;·&nbsp; ⏸ em pausa{% endif %}</p>
+{% elif job.elapsed %}
+<p class="times">⏱ Levou <b>{{ tempo(job.elapsed) }}</b></p>
+{% endif %}
+{% if job.message %}<p class="muted">{{ job.message|tr }}</p>{% endif %}
+<form method="post" class="row" style="margin-top:14px">
+{% if s == "running" %}
+  <button class="btn" formaction="/jobs/{{ job.id }}/pause">⏸ Pausar</button>
+  <button class="btn danger" formaction="/jobs/{{ job.id }}/cancel">Cancelar</button>
+{% elif s == "paused" %}
+  <button class="btn primary" formaction="/jobs/{{ job.id }}/resume">▶ Retomar</button>
+  <button class="btn danger" formaction="/jobs/{{ job.id }}/cancel">Cancelar</button>
+{% elif s in ("interrupted", "failed", "cancelled") %}
+  <button class="btn primary" formaction="/jobs/{{ job.id }}/retry">Retomar de onde parou</button>
+{% endif %}
+</form>
+{% if s == 'completed' %}
+  {% if job.kind == 'scan' %}
+  <div class="alert ok" style="margin-top:16px">Análise concluída! Já pode revisar. O som e a qualidade são lidos em segundo plano.</div>
+  {% if est and est.n.all %}{% set sid = job.id %}{% include "_search.html" %}{% endif %}
+  <div class="row"><a class="btn primary lg" href="/review?job={{ job.id }}">Revisar músicas →</a>
+    <a class="btn" href="/organize?job={{ job.id }}">Ir direto para Organizar</a></div>
+  {% elif job.kind == 'identify' %}
+  <div class="row" style="margin-top:12px"><a class="btn primary" href="/review?job={{ job.params_d.scan_job }}">Ver resultado na Revisão →</a>
+  {% if est and est.n.failed %}
+  <form method="post" action="/review/{{ job.params_d.scan_job }}/identify"><input type="hidden" name="scope" value="failed">
+    <input type="hidden" name="fast" value="{{ '1' if job.params_d.fast else '' }}">
+    <button class="btn">↻ Repetir só as {{ est.n.failed }} que falharam</button></form>
+  {% endif %}</div>
+  {% elif job.kind in ('covers', 'confirm', 'quality', 'fingerprint', 'lyrics', 'sound') %}
+  <div class="row" style="margin-top:12px"><a class="btn primary" href="/review?job={{ job.params_d.scan_job }}">Ver resultado na Revisão →</a></div>
+  {% elif job.kind == 'albums' %}
+  <div class="row" style="margin-top:12px"><a class="btn primary" href="/albums?job={{ job.params_d.scan_job }}">Ver álbuns e faixas que faltam →</a>
+    <a class="btn" href="/review?job={{ job.params_d.scan_job }}">Revisão</a></div>
+  {% elif job.kind == 'organize' %}
+  <div class="alert ok" style="margin-top:16px">Pronto! {{ oc.get('done', 0) }} arquivos {{ 'movidos' if job.params_d.mode == 'move' else 'copiados' }} para <b>{{ job.roots_l[0] }}</b>.{% if oc.get('undone') %} ({{ oc.get('undone') }} já desfeitas){% endif %}</div>
+  <div class="row">
+    {% if not server_mode() %}<button class="btn primary" type="button" onclick='mloOpen({{ job.roots_l[0]|tojson }})'>📂 Abrir pasta organizada</button>{% endif %}
+    {% set bad = oc.get('error', 0) + oc.get('pending', 0) %}
+    {% if bad %}
+    <form method="post" action="/jobs/{{ job.id }}/retry_failed"><button class="btn primary">↻ Tentar de novo ({{ bad }} que falharam)</button></form>
+    {% endif %}
+    {% if oc.get('done', 0) %}
+    <form method="post" action="/jobs/{{ job.id }}/undo" onsubmit="return confirm('{{ 'Mover as músicas de volta para os lugares originais?' if job.params_d.mode == 'move' else 'Apagar as cópias criadas por esta organização? Os originais não são tocados.' }}')">
+      <button class="btn danger">↩ Desfazer</button></form>
+    {% endif %}
+  </div>
+  {% elif job.kind == 'undo' %}
+  <div class="alert ok" style="margin-top:16px">Desfeito: {{ oc.get('undone', 0) }} arquivos.</div>
+  {% endif %}
+{% endif %}
+{% if op_errors %}
+<h3 style="margin-top:18px">Avisos e problemas ({{ op_errors|length }})</h3>
+<ul class="small muted">{% for e in op_errors %}<li><b>{{ e.src|fname }}</b>: {{ e.error|tr }}</li>{% endfor %}</ul>
+{% endif %}

@@ -1,0 +1,799 @@
+# português	English	Español
+# Uma linha por texto, separada por TAB. {0}, {1}... são partes variáveis: mantenha todas. Não use aspas retas.
+[html]
+não concluído	not finished	no concluido
+Aguardando as primeiras músicas…	Waiting for the first songs…	Esperando las primeras canciones…
+Sem detalhes desta tarefa (o quadro mostra só o que rodou desde que o Tagwise abriu).	No details for this task (the panel only shows what ran since Tagwise was opened).	Sin detalles de esta tarea (el cuadro solo muestra lo que se ejecutó desde que se abrió Tagwise).
+Pronta	Ready	Lista
+As que estão rodando ficam no topo, as últimas terminadas embaixo (as mais antigas somem para não pesar).	Running songs stay on top, the latest finished ones below (older ones disappear to keep it light).	Las que se están procesando quedan arriba, las últimas terminadas abajo (las más antiguas desaparecen para no pesar).
+Os álbuns vão se montando conforme as músicas são identificadas…	Albums build up as songs are identified…	Los álbumes se van armando a medida que se identifican las canciones…
+{0} de {1} faixas	{0} of {1} tracks	{0} de {1} pistas
+chegou agora	just arrived	llegó ahora
+{0}Ainda sem álbum{1}	{0}No album yet{1}	{0}Aún sin álbum{1}
+música	song	canción
+{0}Processando agora{1}	{0}Processing now{1}	{0}Procesando ahora{1}
+Lista	List	Lista
+Por álbum	By album	Por álbum
+{0}Incluir as com dúvida{1}	{0}Include the doubtful ones{1}	{0}Incluir las dudosas{1}
+Leva também as músicas que precisam de revisão. As não identificadas (sem artista) nunca vão.	Also takes the songs that need review. Unidentified ones (no artist) never go.	Lleva también las canciones que necesitan revisión. Las no identificadas (sin artista) nunca van.
+⚠️ {0} músicas precisam de revisão e ficaram de fora. {1}Revisar{2}	⚠️ {0} songs need review and were left out. {1}Review{2}	⚠️ {0} canciones necesitan revisión y se quedaron fuera. {1}Revisar{2}
+Nenhuma duplicata foi movida: os arquivos não estão mais nas pastas analisadas. Analise a pasta de novo.	No duplicates were moved: the files are no longer in the analyzed folders. Analyze the folder again.	No se movió ningún duplicado: los archivos ya no están en las carpetas analizadas. Analiza la carpeta de nuevo.
+Mover as cópias para a pasta _Duplicadas? Nada é apagado e dá para desfazer.	Move the copies to the _Duplicadas folder? Nothing is deleted and it can be undone.	¿Mover las copias a la carpeta _Duplicadas? No se borra nada y se puede deshacer.
+A melhor versão fica no lugar; as cópias vão para a pasta _Duplicadas (nada é apagado).	The best version stays in place; the copies go to the _Duplicadas folder (nothing is deleted).	La mejor versión se queda en su lugar; las copias van a la carpeta _Duplicadas (no se borra nada).
+Separar duplicadas	Set duplicates aside	Separar duplicados
+Seu arquivo · música inteira	Your file · full song	Tu archivo · canción completa
+Ouvir seu arquivo	Play your file	Escuchar tu archivo
+▶ Ouvir	▶ Play	▶ Escuchar
+📂 Mostrar no Explorer	📂 Show in Explorer	📂 Mostrar en el Explorador
+Mais tags (total de faixas, ISRC, gravadora, compositor…)	More tags (track total, ISRC, label, composer…)	Más etiquetas (total de pistas, ISRC, sello, compositor…)
+Salvar	Save	Guardar
+Cancelar	Cancel	Cancelar
+Desfazer edição	Undo edit	Deshacer edición
+🌐 Buscar online	🌐 Search online	🌐 Buscar en línea
+igual	same	igual
+vai preencher	will fill in	se completará
+diferente	different	diferente
+Buscar	Search	Buscar
+Abre a pesquisa no navegador	Opens the search in your browser	Abre la búsqueda en el navegador
+ música álbum ano	 song album year	 canción álbum año
+{0}🔎 Pesquisar na web{1}	{0}🔎 Search the web{1}	{0}🔎 Buscar en la web{1}
+Buscado em {0}. Clique em {1}Comparar{2} para ver campo a campo o que muda.	Searched on {0}. Click {1}Compare{2} to see what changes, field by field.	Buscado en {0}. Haz clic en {1}Comparar{2} para ver campo por campo qué cambia.
+⚠ {0} — tente de novo em instantes.	⚠ {0} — try again in a moment.	⚠ {0} — inténtalo de nuevo en unos instantes.
+Mesmo título e artista em outra fonte	Same title and artist in another source	Mismo título y artista en otra fuente
+✓ também no {0}	✓ also on {0}	✓ también en {0}
+Compara o seu arquivo com a prévia de 30 s	Compares your file with the 30 s preview	Compara tu archivo con el avance de 30 s
+🔊 som confere	🔊 sound matches	🔊 el sonido coincide
+🔇 som diferente	🔇 sound differs	🔇 sonido diferente
+Seu arquivo:	Your file:	Tu archivo:
+· Encontrado:	· Found:	· Encontrado:
+duração igual	same length	misma duración
+mais longa	longer	más larga
+mais curta	shorter	más corta
+Ouvir prévia de 30 s	Play 30 s preview	Escuchar avance de 30 s
+Prévia de 30 s ·	30 s preview ·	Avance de 30 s ·
+Abrir no site	Open website	Abrir en el sitio
+Comparar	Compare	Comparar
+Usar este	Use this one	Usar este
+Seu arquivo	Your file	Tu archivo
+Encontrado ({0})	Found ({0})	Encontrado ({0})
+Título	Title	Título
+Artista	Artist	Artista
+Álbum	Album	Álbum
+Artista do álbum	Album artist	Artista del álbum
+Ano	Year	Año
+Faixa	Track	Pista
+Gênero	Genre	Género
+Duração	Length	Duración
+{0} s de diferença	{0} s difference	{0} s de diferencia
+Ano, faixa e gênero do Deezer são buscados ao clicar em {0}Usar este{1}.	Year, track and genre from Deezer are fetched when you click {0}Use this one{1}.	El año, la pista y el género de Deezer se buscan al hacer clic en {0}Usar este{1}.
+⚠ Diferença grande de duração: pode ser outra versão (ao vivo, remix, editada) ou arquivo cortado.	⚠ Large length difference: it may be another version (live, remix, edit) or a truncated file.	⚠ Gran diferencia de duración: puede ser otra versión (en vivo, remix, editada) o un archivo cortado.
+Nada encontrado. Tente mudar a busca (ex.: só o título) ou use “Pesquisar na web”.	Nothing found. Try changing the search (e.g. title only) or use “Search the web”.	No se encontró nada. Prueba a cambiar la búsqueda (p. ej., solo el título) o usa “Buscar en la web”.
+Marcar para editar em lote	Select for batch editing	Marcar para editar en lote
+Na pasta da música	In the song’s folder	En la carpeta de la canción
+Encontrada: o .lrc é criado ao organizar	Found: the .lrc is created when organizing	Encontrada: el .lrc se crea al organizar
+📝 letra	📝 lyrics	📝 letra
+Capa do álbum	Album cover	Portada del álbum
+Capa encontrada: gravada na cópia se o arquivo não tiver uma	Cover found: written to the copy if the file has none	Portada encontrada: se graba en la copia si el archivo no tiene una
+Capa	Cover	Portada
+Imagem da pasta: será gravada na cópia	Folder image: will be written to the copy	Imagen de la carpeta: se grabará en la copia
+Capa que já está no arquivo	Cover already in the file	Portada que ya está en el archivo
+· faixa {0}	· track {0}	· pista {0}
+Artista do álbum: {0}	Album artist: {0}	Artista del álbum: {0}
+de 	of 	de
+ faixas	 tracks	 pistas
+Ilegível	Unreadable	Ilegible
+Duplicata	Duplicate	Duplicada
+✎ Editada	✎ Edited	✎ Editada
+✓ Pronta	✓ Ready	✓ Lista
+Revisar	Review	Revisar
+Atenção	Attention	Atención
+✎ Editar	✎ Edit	✎ Editar
+🌐 Pesquisar online	🌐 Search online	🌐 Buscar en línea
+Só preenche o que falta e nunca muda o que você editou. Se a internet disser algo diferente, a música vai para o filtro {0}Diferenças{1} e você decide.	Only fills in what is missing and never changes what you edited. If online data disagrees, the song goes to the {0}Differences{1} filter and you decide.	Solo completa lo que falta y nunca cambia lo que editaste. Si internet dice algo diferente, la canción va al filtro {0}Diferencias{1} y tú decides.
+Quais músicas	Which songs	Qué canciones
+Só com pendências	Only with issues	Solo con pendientes
+Não encontradas ainda	Not found yet	Aún no encontradas
+As que falharam	The ones that failed	Las que fallaron
+Todas de novo	All again	Todas de nuevo
+Para na primeira fonte que achar, começando pelo Deezer	Stops at the first source with a match, starting with Deezer	Se detiene en la primera fuente que encuentre, empezando por Deezer
+⚡ Rápida · ≈	⚡ Quick · ≈	⚡ Rápida · ≈
+Pergunta a todas as fontes e confere uma com a outra	Asks every source and cross-checks them	Consulta todas las fuentes y las compara entre sí
+🔎 Completa · ≈	🔎 Full · ≈	🔎 Completa · ≈
+Rápida: a primeira fonte que achar. Completa: todas as fontes, com mais dados e mais confiança. Até umas 200 músicas, a completa costuma valer a pena.	Quick: the first source with a match. Full: all sources, with more data and more confidence. Up to about 200 songs, full is usually worth it.	Rápida: la primera fuente que encuentre. Completa: todas las fuentes, con más datos y más confianza. Hasta unas 200 canciones, la completa suele valer la pena.
+{0}/{1} arquivos ({2}%) · erros: {3}	{0}/{1} files ({2}%) · errors: {3}	{0}/{1} archivos ({2}%) · errores: {3}
+⏱ Já passou: {0}{1}{2} &nbsp;·&nbsp; ⏳ Falta: {3}	⏱ Elapsed: {0}{1}{2} &nbsp;·&nbsp; ⏳ Remaining: {3}	⏱ Transcurrido: {0}{1}{2} &nbsp;·&nbsp; ⏳ Falta: {3}
+calculando…	calculating…	calculando…
+&nbsp;·&nbsp; Total estimado: {0}≈ {1}{2}	&nbsp;·&nbsp; Estimated total: {0}≈ {1}{2}	&nbsp;·&nbsp; Total estimado: {0}≈ {1}{2}
+&nbsp;·&nbsp; ⏸ em pausa	&nbsp;·&nbsp; ⏸ paused	&nbsp;·&nbsp; ⏸ en pausa
+⏱ Levou {0}{1}{2}	⏱ Took {0}{1}{2}	⏱ Tardó {0}{1}{2}
+⏸ Pausar	⏸ Pause	⏸ Pausar
+▶ Retomar	▶ Resume	▶ Reanudar
+Retomar de onde parou	Resume where it stopped	Reanudar donde se detuvo
+Análise concluída! Já pode revisar. O som e a qualidade são lidos em segundo plano.	Analysis complete! You can review now. Sound and quality are read in the background.	¡Análisis completado! Ya puedes revisar. El sonido y la calidad se leen en segundo plano.
+{0}Revisar músicas →{1} {2}Ir direto para Organizar{3}	{0}Review songs →{1} {2}Go straight to Organize{3}	{0}Revisar canciones →{1} {2}Ir directo a Organizar{3}
+{0}Ver resultado na Revisão →{1}	{0}See result in Review →{1}	{0}Ver resultado en Revisión →{1}
+↻ Repetir só as {0} que falharam	↻ Retry only the {0} that failed	↻ Repetir solo las {0} que fallaron
+{0}Ver álbuns e faixas que faltam →{1} {2}Revisão{3}	{0}See albums and missing tracks →{1} {2}Review{3}	{0}Ver álbumes y pistas que faltan →{1} {2}Revisión{3}
+Pronto! {0} arquivos {1} para {2}{3}{4}.	Done! {0} files {1} to {2}{3}{4}.	¡Listo! {0} archivos {1} a {2}{3}{4}.
+movidos	moved	movidos
+copiados	copied	copiados
+({0} já desfeitas)	({0} already undone)	({0} ya deshechas)
+📂 Abrir pasta organizada	📂 Open organized folder	📂 Abrir carpeta organizada
+↻ Tentar de novo ({0} que falharam)	↻ Try again ({0} failed)	↻ Intentar de nuevo ({0} fallaron)
+Mover as músicas de volta para os lugares originais?	Move the songs back to their original locations?	¿Mover las canciones de vuelta a sus lugares originales?
+Apagar as cópias criadas por esta organização? Os originais não são tocados.	Delete the copies created by this run? The originals are not touched.	¿Borrar las copias creadas por esta organización? Los originales no se tocan.
+↩ Desfazer	↩ Undo	↩ Deshacer
+Desfeito: {0} arquivos.	Undone: {0} files.	Deshecho: {0} archivos.
+Avisos e problemas ({0})	Warnings and problems ({0})	Avisos y problemas ({0})
+Álbuns	Albums	Álbumes
+Cada álbum foi comparado com a lista oficial de faixas (Deezer ou iTunes). Aqui aparecem as faixas que você ainda não tem, com links para comprar.	Each album was compared with the official track list (Deezer or iTunes). Tracks you do not have yet are shown here, with links to buy them.	Cada álbum se comparó con la lista oficial de pistas (Deezer o iTunes). Aquí aparecen las pistas que aún no tienes, con enlaces para comprarlas.
+Identificar de novo	Identify again	Identificar de nuevo
+Identificar álbuns	Identify albums	Identificar álbumes
+{0}← Revisão{1}	{0}← Review{1}	{0}← Revisión{1}
+Nenhum álbum identificado ainda. Clique em {0}💿 Identificar álbuns{1}.	No albums identified yet. Click {0}💿 Identify albums{1}.	Aún no hay álbumes identificados. Haz clic en {0}💿 Identificar álbumes{1}.
+incompletos	incomplete	incompletos
+identificados	identified	identificados
+não encontrados	not found	no encontrados
+Capa de	Cover of	Portada de
+· {0}ver álbum ↗{1}	· {0}view album ↗{1}	· {0}ver álbum ↗{1}
+Você tem {0}{1} de {2}{3} faixas	You have {0}{1} of {2}{3} tracks	Tienes {0}{1} de {2}{3} pistas
+(+{0} fora da lista oficial)	(+{0} not in the official list)	(+{0} fuera de la lista oficial)
+Não encontrado nas fontes ({0} faixas suas).	Not found in the sources ({0} of your tracks).	No encontrado en las fuentes ({0} pistas tuyas).
+Faltam {0} faixas	{0} tracks missing	Faltan {0} pistas
+Ouvir a prévia na página da música	Listen to the preview on the song page	Escuchar el avance en la página de la canción
+Nada por aqui 🎉	Nothing here 🎉	Nada por aquí 🎉
+Início{0} {1}	Home{0} {1}	Inicio{0} {1}
+Revisar{0} {1}	Review{0} {1}	Revisar{0} {1}
+Álbuns{0} {1}	Albums{0} {1}	Álbumes{0} {1}
+Organizar{0} {1}	Organize{0} {1}	Organizar{0} {1}
+Configurações{0}	Settings{0}	Configuración{0}
+{0}Análise #{1}{2}	{0}Analysis #{1}{2}	{0}Análisis #{1}{2}
+em revisão	in review	en revisión
+Menu	Menu	Menú
+Procurar atualização	Check for updates	Buscar actualización
+Escolher pasta	Choose folder	Elegir carpeta
+Fechar	Close	Cerrar
+Usar esta pasta	Use this folder	Usar esta carpeta
+Nova versão disponível	New version available	Nueva versión disponible
+Agora não	Not now	Ahora no
+Atualizar agora	Update now	Actualizar ahora
+Player	Player	Reproductor
+Tocar / pausar (espaço)	Play / pause (space)	Reproducir / pausar (espacio)
+Voltar 10 segundos	Back 10 seconds	Retroceder 10 segundos
+Avançar 10 segundos	Forward 10 seconds	Avanzar 10 segundos
+Posição da música	Song position	Posición de la canción
+Volume	Volume	Volumen
+Fechar player	Close player	Cerrar reproductor
+Organize sua coleção de músicas	Organize your music collection	Organiza tu colección de música
+Escolha as pastas → revise o que o app encontrou → organize em uma pasta nova. Ao {0}copiar{1}, as pastas de origem nunca são alteradas.	Choose the folders → review what the app found → organize into a new folder. When {0}copying{1}, the source folders are never changed.	Elige las carpetas → revisa lo que encontró la app → organiza en una carpeta nueva. Al {0}copiar{1}, las carpetas de origen nunca se modifican.
+{0}1{1} Analisar	{0}1{1} Analyze	{0}1{1} Analizar
+{0}2{1} Revisar	{0}2{1} Review	{0}2{1} Revisar
+{0}3{1} Organizar	{0}3{1} Organize	{0}3{1} Organizar
+1. Escolha as pastas com suas músicas	1. Choose the folders with your music	1. Elige las carpetas con tu música
+📂 Procurar pasta…	📂 Browse folder…	📂 Buscar carpeta…
+🗂️ Navegar no app	🗂️ Browse in the app	🗂️ Explorar en la app
+Nenhuma pasta escolhida ainda.{0}	No folder chosen yet.{0}	Aún no hay carpetas elegidas.{0}
+Pastas de origem: clique em {0}Procurar pasta…{1} — pode adicionar várias.	Source folders: click {0}Browse folder…{1} — you can add several.	Carpetas de origen: haz clic en {0}Buscar carpeta…{1} — puedes añadir varias.
+Prefiro colar o caminho	I prefer to paste the path	Prefiero pegar la ruta
+Ex.: C:\Users\voce\Music	E.g. C:\Users\you\Music	Ej.: C:\Users\tu\Music
+Adicionar	Add	Añadir
+🔒 Somente leitura — nada é alterado aqui.	🔒 Read-only — nothing is changed here.	🔒 Solo lectura: aquí no se cambia nada.
+Analisar músicas →	Analyze music →	Analizar música →
+Última análise	Last analysis	Último análisis
+músicas	songs	canciones
+artistas	artists	artistas
+prontas	ready	listas
+para revisar	to review	por revisar
+{0} GB · {1} h {2} min de música ·	{0} GB · {1} h {2} min of music ·	{0} GB · {1} h {2} min de música ·
+{0}2. Revisar →{1} {2}3. Organizar{3}	{0}2. Review →{1} {2}3. Organize{3}	{0}2. Revisar →{1} {2}3. Organizar{3}
+Como funciona	How it works	Cómo funciona
+{0}Analisar:{1} o app lê as tags, os nomes dos arquivos e das pastas.	{0}Analyze:{1} the app reads tags, file names and folder names.	{0}Analizar:{1} la app lee las etiquetas y los nombres de archivos y carpetas.
+{0}Revisar:{1} mostra problemas (sem álbum, nomes diferentes, duplicatas) e propõe correções. Dá para ouvir e buscar online (Deezer, iTunes, MusicBrainz).	{0}Review:{1} shows problems (no album, different names, duplicates) and suggests fixes. You can listen and search online (Deezer, iTunes, MusicBrainz).	{0}Revisar:{1} muestra problemas (sin álbum, nombres diferentes, duplicadas) y propone correcciones. Puedes escuchar y buscar en línea (Deezer, iTunes, MusicBrainz).
+{0}Organizar:{1} mostra uma prévia das pastas novas e copia (ou move) as músicas, já com as tags corrigidas.	{0}Organize:{1} previews the new folders and copies (or moves) the songs, with corrected tags.	{0}Organizar:{1} muestra una vista previa de las carpetas nuevas y copia (o mueve) las canciones, ya con las etiquetas corregidas.
+Tarefas recentes	Recent tasks	Tareas recientes
+Tipo	Type	Tipo
+Pastas	Folders	Carpetas
+Situação	Status	Estado
+Progresso	Progress	Progreso
+{0}Abrir{1}	{0}Open{1}	{0}Abrir{1}
+{0}Revisar{1}	{0}Review{1}	{0}Revisar{1}
+Nenhuma tarefa nesta sessão.	No tasks in this session.	No hay tareas en esta sesión.
+Tarefas de antes de abrir o app ficam em {0}Configurações → Histórico{1}.	Tasks from before the app was opened are in {0}Settings → History{1}.	Las tareas anteriores a abrir la app están en {0}Configuración → Historial{1}.
+{0} · tarefa #{1}	{0} · task #{1}	{0} · tarea #{1}
+{0}← Início{1}	{0}← Home{1}	{0}← Inicio{1}
+Organizar	Organize	Organizar
+Escolha onde as músicas organizadas vão ficar e veja a prévia antes de confirmar. {0} músicas na análise #{1}.	Choose where the organized songs will go and check the preview before confirming. {0} songs in analysis #{1}.	Elige dónde quedarán las canciones organizadas y mira la vista previa antes de confirmar. {0} canciones en el análisis #{1}.
+{0}← Voltar à revisão{1}	{0}← Back to review{1}	{0}← Volver a la revisión{1}
+⚠️ Ainda há {0} músicas marcadas para revisar. Você pode organizar mesmo assim (o app usa a melhor proposta) ou {1}revisar antes{2}.	⚠️ There are still {0} songs to review. You can organize anyway (the app uses the best suggestion) or {1}review first{2}.	⚠️ Aún hay {0} canciones por revisar. Puedes organizar de todos modos (la app usa la mejor propuesta) o {1}revisar antes{2}.
+Pasta de destino	Destination folder	Carpeta de destino
+Clique em Procurar…	Click Browse…	Haz clic en Buscar…
+📂 Procurar…	📂 Browse…	📂 Buscar…
+Navegar no app	Browse in the app	Explorar en la app
+Reorganizar no lugar: as músicas serão arrumadas dentro da própria pasta de origem.	Reorganize in place: songs will be tidied up inside the source folder itself.	Reorganizar en el lugar: las canciones se ordenarán dentro de la propia carpeta de origen.
+Dica: escolha uma pasta nova/vazia, por ex. {0}Música Organizada{1}. Se ela não existir, será criada.	Tip: choose a new or empty folder, e.g. {0}Organized Music{1}. It is created if it does not exist.	Consejo: elige una carpeta nueva o vacía, p. ej. {0}Música Organizada{1}. Si no existe, se creará.
+Formato das pastas	Folder format	Formato de las carpetas
+Como organizar	How to organize	Cómo organizar
+{0}Copiar{1}{2}	{0}Copy{1}{2}	{0}Copiar{1}{2}
+Recomendado. Originais ficam intactos.	Recommended. Originals stay untouched.	Recomendado. Los originales quedan intactos.
+{0}Mover{1}{2}	{0}Move{1}{2}	{0}Mover{1}{2}
+Economiza espaço. Pode desfazer depois.	Saves space. Can be undone later.	Ahorra espacio. Se puede deshacer después.
+{0}Reorganizar no lugar{1}{2}	{0}Reorganize in place{1}{2}	{0}Reorganizar en el lugar{1}{2}
+Arruma as pastas dentro da própria origem, sem levar para outro lugar. Rápido no NAS. As tags são corrigidas nos arquivos originais (o Desfazer devolve nomes e tags).	Tidies up the folders inside the source itself, without moving them elsewhere. Fast on a NAS. Tags are corrected in the original files (Undo restores names and tags).	Ordena las carpetas dentro del propio origen, sin llevarlas a otro lugar. Rápido en NAS. Las etiquetas se corrigen en los archivos originales (Deshacer restaura nombres y etiquetas).
+{0}Corrigir as tags e gravar a capa{1}	{0}Fix tags and write the cover{1}	{0}Corregir las etiquetas y grabar la portada{1}
+Grava artista, título, álbum, ano, faixa e a capa do álbum (quando encontrada online) nos arquivos de destino.	Writes artist, title, album, year, track and album cover (when found) to the destination files.	Graba artista, título, álbum, año, pista y la portada del álbum (si se encuentra) en los archivos de destino.
+{0}Levar as imagens da pasta{1}	{0}Include folder images{1}	{0}Llevar las imágenes de la carpeta{1}
+Capas soltas (cover.jpg, folder.jpg, scans…) vão para a pasta do álbum.	Loose covers (cover.jpg, folder.jpg, scans…) go to the album folder.	Las portadas sueltas (cover.jpg, folder.jpg, escaneos…) van a la carpeta del álbum.
+{0}Levar as letras{1}	{0}Include lyrics{1}	{0}Llevar las letras{1}
+Arquivos .lrc ou .txt com o mesmo nome da música vão junto e são renomeados igual.	.lrc or .txt files with the same name as the song go along and are renamed to match.	Los archivos .lrc o .txt con el mismo nombre de la canción van junto a ella y se renombran igual.
+{0}Pular duplicatas{1}	{0}Skip duplicates{1}	{0}Omitir duplicadas{1}
+Leva só a melhor versão de cada música ({0} duplicatas).	Takes only the best version of each song ({0} duplicates).	Lleva solo la mejor versión de cada canción ({0} duplicadas).
+👁 Ver prévia	👁 Preview	👁 Vista previa
+Gerando prévia…	Generating preview…	Generando vista previa…
+Preparando…	Preparing…	Preparando…
+⏳ Montando a prévia de {0} músicas. Em pasta de rede (NAS) isso pode levar alguns segundos.	⏳ Building the preview of {0} songs. On a network folder (NAS) this may take a few seconds.	⏳ Preparando la vista previa de {0} canciones. En una carpeta de red (NAS) puede tardar unos segundos.
+⚠️ Reorganizar no lugar mexe nos seus arquivos originais. Na primeira vez, teste com uma pasta pequena. Duplicatas puladas e arquivos que não são música ficam onde estão.	⚠️ Reorganize in place changes your original files. The first time, test with a small folder. Skipped duplicates and non-music files stay where they are.	⚠️ Reorganizar en el lugar modifica tus archivos originales. La primera vez, prueba con una carpeta pequeña. Las duplicadas omitidas y los archivos que no son música se quedan donde están.
+Tags serão gravadas nos originais ({0} já estão no lugar certo e só terão as tags corrigidas).	Tags will be written to the originals ({0} are already in the right place and will only have their tags fixed).	Las etiquetas se grabarán en los originales ({0} ya están en el lugar correcto y solo se corregirán sus etiquetas).
+Prévia	Preview	Vista previa
+Destino: {0}{1}{2}	Destination: {0}{1}{2}	Destino: {0}{1}{2}
+Reorganizar	Reorganize	Reorganizar
+Mover	Move	Mover
+Copiar	Copy	Copiar
+dentro da pasta de origem	inside the source folder	dentro de la carpeta de origen
+para a pasta de destino	to the destination folder	a la carpeta de destino
+{{ verb }} {{ counts.ok + counts.warn }} músicas {{ where }}?	{{ verb }} {{ counts.ok + counts.warn }} songs {{ where }}?	¿{{ verb }} {{ counts.ok + counts.warn }} canciones {{ where }}?
+✓ {0} {1} músicas	✓ {0} {1} songs	✓ {0} {1} canciones
+prontas para ir	ready to go	listas para ir
+com nome ajustado	with adjusted name	con nombre ajustado
+puladas	skipped	omitidas
+tempo estimado	estimated time	tiempo estimado
+pastas	folders	carpetas
+Junto vão também: {0}{1}{2} imagens e {3}{4}{5} letras.	Also included: {0}{1}{2} images and {3}{4}{5} lyrics.	También van: {0}{1}{2} imágenes y {3}{4}{5} letras.
+Como vai ficar	How it will look	Cómo quedará
+Detalhes	Details	Detalles
+Origem	Source	Origen
+Tudo certo — nenhum ajuste necessário.	All good — no adjustments needed.	Todo bien: no hace falta ningún ajuste.
+Revisão	Review	Revisión
+O app comparou tags × nome do arquivo × pasta e propôs correções. Os {0}destaques{1} mostram o que vai mudar. Clique em {2}Editar{3} para ajustar, ouvir ou buscar online (Deezer, iTunes, MusicBrainz).	The app compared tags × file name × folder and suggested fixes. The {0}highlights{1} show what will change. Click {2}Edit{3} to adjust, listen or search online (Deezer, iTunes, MusicBrainz).	La app comparó etiquetas × nombre del archivo × carpeta y propuso correcciones. Los {0}destacados{1} muestran qué cambiará. Haz clic en {2}Editar{3} para ajustar, escuchar o buscar en línea (Deezer, iTunes, MusicBrainz).
+Pedir uma segunda opinião para {{ stats.to_confirm }} músicas já encontradas online? Não consulta o Deezer de novo: compara os dados salvos com o MusicBrainz (e o iTunes se ele não achar). Tempo estimado: ≈ {{ tempo(est.t.confirm) }}. Pode pausar e continuar depois.	Get a second opinion for {{ stats.to_confirm }} songs already found online? It does not ask Deezer again: it compares the saved data with MusicBrainz (and iTunes if needed). Estimated time: ≈ {{ tempo(est.t.confirm) }}. You can pause and continue later.	¿Pedir una segunda opinión para {{ stats.to_confirm }} canciones ya encontradas en línea? No consulta Deezer de nuevo: compara los datos guardados con MusicBrainz (e iTunes si no encuentra). Tiempo estimado: ≈ {{ tempo(est.t.confirm) }}. Puedes pausar y continuar después.
+Confirma em outra fonte as músicas achadas só no Deezer (sem buscar no Deezer de novo)	Confirms songs found only on Deezer with another source (without searching Deezer again)	Confirma en otra fuente las canciones encontradas solo en Deezer (sin buscar en Deezer de nuevo)
+✓✓ Segunda opinião ({0})	✓✓ Second opinion ({0})	✓✓ Segunda opinión ({0})
+Procura no Deezer e iTunes a capa das músicas que ainda não têm	Looks on Deezer and iTunes for covers of songs without one	Busca en Deezer e iTunes la portada de las canciones que aún no tienen
+🖼 Buscar capas que faltam	🖼 Find missing covers	🖼 Buscar portadas que faltan
+Refaz a análise local (suas edições são mantidas)	Redoes the local analysis (your edits are kept)	Rehace el análisis local (tus ediciones se conservan)
+↻ Reanalisar	↻ Reanalyze	↻ Reanalizar
+{0}Organizar →{1}	{0}Organize →{1}	{0}Organizar →{1}
+Há uma tarefa em andamento nesta análise. Espere terminar (ou cancele) para reanalisar.	A task is running on this analysis. Wait for it to finish (or cancel it) to reanalyze.	Hay una tarea en curso en este análisis. Espera a que termine (o cancélala) para reanalizar.
+Reanálise pronta: {0} de {1} músicas mudaram. Suas edições e o que foi achado online foram mantidos.	Reanalysis done: {0} of {1} songs changed. Your edits and online results were kept.	Reanálisis listo: cambiaron {0} de {1} canciones. Se conservaron tus ediciones y lo encontrado en línea.
+Mais análises	More analyses	Más análisis
+Compara cada álbum com a lista oficial de faixas (Deezer/iTunes): deixa álbum, ano e números de faixa iguais em todas e mostra as faixas que faltam	Compares each album with the official track list (Deezer/iTunes): makes album, year and track numbers consistent and shows missing tracks	Compara cada álbum con la lista oficial de pistas (Deezer/iTunes): unifica álbum, año y números de pista, y muestra las pistas que faltan
+💿 Identificar álbuns	💿 Identify albums	💿 Identificar álbumes
+Bitrate baixo, mono, FLAC convertido de MP3 (analisa o espectro) e arquivos corrompidos. Usa vários núcleos sem passar de 90% do computador	Low bitrate, mono, FLAC converted from MP3 (spectrum analysis) and corrupted files. Uses several cores and slows down when the computer is busy	Bitrate bajo, mono, FLAC convertido de MP3 (analiza el espectro) y archivos dañados. Usa varios núcleos y baja el ritmo si el equipo está ocupado
+🔬 Checar qualidade	🔬 Check quality	🔬 Revisar calidad
+({0} alertas)	({0} alerts)	({0} alertas)
+Reconhece pelo som (AcoustID) as músicas que não foram achadas pelas tags	Recognizes by sound (AcoustID) the songs not found by tags	Reconoce por el sonido (AcoustID) las canciones no encontradas por etiquetas
+Cadastre sua chave do AcoustID em Configurações → Fontes de dados	Add your AcoustID key in Settings → Data sources	Añade tu clave de AcoustID en Configuración → Fuentes de datos
+🎵 Reconhecer pelo som	🎵 Recognize by sound	🎵 Reconocer por el sonido
+Baixa letras (sincronizadas quando houver) do LRCLIB para as músicas sem .lrc. O arquivo é criado ao organizar	Downloads lyrics (synced when available) from LRCLIB for songs without .lrc. The file is created when organizing	Descarga letras (sincronizadas si las hay) de LRCLIB para las canciones sin .lrc. El archivo se crea al organizar
+📝 Buscar letras	📝 Find lyrics	📝 Buscar letras
+até {0}	up to {0}	hasta {0}
+{0}Ver álbuns	{0}View albums	{0}Ver álbumes
+· {0} incompletos	· {0} incomplete	· {0} incompletos
+todas	all	todas
+duplicatas	duplicates	duplicadas
+confirmadas online	confirmed online	confirmadas en línea
+ilegíveis	unreadable	ilegibles
+Todas	All	Todas
+Para revisar	To review	Por revisar
+Duplicatas	Duplicates	Duplicadas
+Prontas	Ready	Listas
+Editadas	Edited	Editadas
+Online	Online	En línea
+Não encontradas	Not found	No encontradas
+Som não confirma	Sound mismatch	Sonido no coincide
+Diferenças	Differences	Diferencias
+Qualidade	Quality	Calidad
+Ilegíveis	Unreadable	Ilegibles
+🔎 Buscar artista, título, álbum…	🔎 Search artist, title, album…	🔎 Buscar artista, título, álbum…
+Arquivos da tarefa #{0} ({1})	Files in task #{0} ({1})	Archivos de la tarea #{0} ({1})
+— página {0} de {1}	— page {0} of {1}	— página {0} de {1}
+marcadas — preencha só o que quer mudar em todas{0}	selected — fill in only what you want to change in all of them{0}	marcadas: completa solo lo que quieras cambiar en todas{0}
+Desmarcar	Clear selection	Desmarcar
+Gravadora	Label	Sello
+Tipo de lançamento	Release type	Tipo de lanzamiento
+Aplicar às marcadas	Apply to selected	Aplicar a las marcadas
+Marcar todas desta página	Select all on this page	Marcar todas en esta página
+Arquivo	File	Archivo
+Tags atuais	Current tags	Etiquetas actuales
+Proposta	Suggestion	Propuesta
+{0}← Anterior{1}	{0}← Previous{1}	{0}← Anterior{1}
+{0}Próxima →{1}	{0}Next →{1}	{0}Siguiente →{1}
+Configurações	Settings	Configuración
+Preferências usadas como padrão nas próximas organizações.	Preferences used by default the next time you organize.	Preferencias usadas por defecto en las próximas organizaciones.
+Configurações salvas.	Settings saved.	Configuración guardada.
+O formato personalizado não foi salvo: {0}.	The custom format was not saved: {0}.	El formato personalizado no se guardó: {0}.
+Histórico apagado. Nenhuma música foi alterada.	History deleted. No songs were changed.	Historial borrado. No se modificó ninguna canción.
+Há uma tarefa em andamento. Espere ela terminar para limpar o histórico.	A task is running. Wait for it to finish before clearing the history.	Hay una tarea en curso. Espera a que termine para borrar el historial.
+Idioma	Language	Idioma
+Os avisos e as telas mudam na hora. Músicas e tags não são traduzidas.	Screens and notices change right away. Songs and tags are not translated.	Las pantallas y los avisos cambian al instante. Las canciones y etiquetas no se traducen.
+Ao abrir o app	When the app opens	Al abrir la app
+{0}Começar com a tela limpa{1}	{0}Start with a clean screen{1}	{0}Empezar con la pantalla limpia{1}
+Não mostra contagens e tarefas de vezes anteriores. Elas continuam no histórico abaixo.	Hides counts and tasks from previous sessions. They remain in the history below.	No muestra conteos ni tareas anteriores. Siguen en el historial de abajo.
+Pasta de destino padrão	Default destination folder	Carpeta de destino predeterminada
+Nenhuma (escolher toda vez)	None (choose every time)	Ninguna (elegir cada vez)
+Já vem preenchida na tela Organizar.	Already filled in on the Organize screen.	Ya aparece completada en la pantalla Organizar.
+Formato personalizado	Custom format	Formato personalizado
+Use {0}/{1} para separar pastas e os campos {2}{albumartist}{3} {4}{artist}{5} {6}{album}{7} {8}{title}{9} {10}{track}{11} {12}{year}{13} {14}{genre}{15} {16}{disc}{17} {18}{letter}{19}. Campos vazios somem sozinhos (ex.: sem ano, “2014 - Álbum” vira “Álbum”). Escolha “Personalizado” na lista acima ou em Organizar.	Use {0}/{1} to separate folders and the fields {2}{albumartist}{3} {4}{artist}{5} {6}{album}{7} {8}{title}{9} {10}{track}{11} {12}{year}{13} {14}{genre}{15} {16}{disc}{17} {18}{letter}{19}. Empty fields disappear (e.g. without a year, “2014 - Album” becomes “Album”). Choose “Custom” in the list above or in Organize.	Usa {0}/{1} para separar carpetas y los campos {2}{albumartist}{3} {4}{artist}{5} {6}{album}{7} {8}{title}{9} {10}{track}{11} {12}{year}{13} {14}{genre}{15} {16}{disc}{17} {18}{letter}{19}. Los campos vacíos desaparecen (p. ej., sin año, “2014 - Álbum” queda “Álbum”). Elige “Personalizado” en la lista de arriba o en Organizar.
+Originais ficam intactos.	Originals stay untouched.	Los originales quedan intactos.
+Economiza espaço.	Saves space.	Ahorra espacio.
+O que levar junto com as músicas	What to include with the songs	Qué llevar junto con las canciones
+{0}Imagens da pasta{1}	{0}Folder images{1}	{0}Imágenes de la carpeta{1}
+cover.jpg, folder.jpg, scans do encarte… (.jpg, .png, .gif, .bmp, .webp)	cover.jpg, folder.jpg, booklet scans… (.jpg, .png, .gif, .bmp, .webp)	cover.jpg, folder.jpg, escaneos del libreto… (.jpg, .png, .gif, .bmp, .webp)
+{0}Letras{1}	{0}Lyrics{1}	{0}Letras{1}
+.lrc ou .txt com o mesmo nome da música.	.lrc or .txt with the same name as the song.	.lrc o .txt con el mismo nombre de la canción.
+{0}Buscar capa e letra sozinho{1}	{0}Find covers and lyrics automatically{1}	{0}Buscar portada y letra automáticamente{1}
+Depois da pesquisa online e ao clicar em “Usar este”, em segundo plano.	After the online search and when you click “Use this one”, in the background.	Después de la búsqueda en línea y al hacer clic en “Usar este”, en segundo plano.
+Desmarque as duas primeiras para levar só as músicas. A capa encontrada online é gravada {0}dentro{1} do arquivo da música (opção “Corrigir as tags” em Organizar).	Clear the first two to take only the songs. Covers found online are written {0}inside{1} the song file (“Fix tags” option in Organize).	Desmarca las dos primeras para llevar solo las canciones. La portada encontrada en línea se graba {0}dentro{1} del archivo de la canción (opción “Corregir las etiquetas” en Organizar).
+Fontes de dados	Data sources	Fuentes de datos
+Deezer, iTunes e MusicBrainz já funcionam sem cadastro. Se quiser mais resultados, crie uma chave grátis e cole aqui. Ela fica guardada só neste computador.	Deezer, iTunes and MusicBrainz work without signing up. For more results, create a free key and paste it here. It is stored only on this computer.	Deezer, iTunes y MusicBrainz funcionan sin registro. Si quieres más resultados, crea una clave gratuita y pégala aquí. Se guarda solo en este equipo.
+ligado	on	activado
+desligado	off	desactivado
+Ótimo para álbuns, ano, gênero e capas. Entre em {0}discogs.com → Developers{1} e clique em {2}Generate new token{3}.	Great for albums, year, genre and covers. Go to {0}discogs.com → Developers{1} and click {2}Generate new token{3}.	Muy bueno para álbumes, año, género y portadas. Entra en {0}discogs.com → Developers{1} y haz clic en {2}Generate new token{3}.
+Token pessoal	Personal token	Token personal
+Testar	Test	Probar
+Bom para gênero e álbum. Entre em {0}last.fm → Create API account{1} e copie a {2}API key{3}.	Good for genre and album. Go to {0}last.fm → Create API account{1} and copy the {2}API key{3}.	Bueno para género y álbum. Entra en {0}last.fm → Create API account{1} y copia la {2}API key{3}.
+Vagalume — letras	Vagalume — lyrics	Vagalume — letras
+Letras de músicas brasileiras, usadas quando o LRCLIB não tem. Entre em {0}vagalume.com.br → Minhas credenciais{1}, crie uma chave e cole aqui.	Lyrics for Brazilian music, used when LRCLIB has none. Go to {0}vagalume.com.br → Minhas credenciais{1}, create a key and paste it here.	Letras de música brasileña, usadas cuando LRCLIB no las tiene. Entra en {0}vagalume.com.br → Minhas credenciais{1}, crea una clave y pégala aquí.
+Chave (API key)	Key (API key)	Clave (API key)
+AcoustID — reconhecer pelo som	AcoustID — recognize by sound	AcoustID — reconocer por el sonido
+Identifica a música pelo áudio, mesmo sem tags (como o Picard). Forte em música internacional, fraco em brasileira. Entre em {0}acoustid.org → Register application{1} e copie a {2}API key{3} da aplicação.	Identifies songs by their audio, even without tags (like Picard). Strong for international music, weak for Brazilian music. Go to {0}acoustid.org → Register application{1} and copy the application {2}API key{3}.	Identifica la canción por el audio, incluso sin etiquetas (como Picard). Fuerte en música internacional, débil en brasileña. Entra en {0}acoustid.org → Register application{1} y copia la {2}API key{3} de la aplicación.
+{0}Atenção: o fpcalc não foi encontrado.{1}	{0}Warning: fpcalc was not found.{1}	{0}Atención: no se encontró fpcalc.{1}
+API key da aplicação	Application API key	API key de la aplicación
+Salvar configurações	Save settings	Guardar configuración
+Histórico	History	Historial
+{0} tarefas · {1} músicas analisadas guardadas.	{0} tasks · {1} analyzed songs stored.	{0} tareas · {1} canciones analizadas guardadas.
+Apagar todo o histórico?\n\nAs músicas (originais e organizadas) NÃO são tocadas, mas não será mais possível usar Desfazer nas organizações antigas.	Delete the whole history?\n\nYour songs (original and organized) are NOT touched, but Undo will no longer be available for past runs.	¿Borrar todo el historial?\n\nLas canciones (originales y organizadas) NO se tocan, pero ya no será posible usar Deshacer en organizaciones anteriores.
+🗑 Limpar histórico	🗑 Clear history	🗑 Borrar historial
+Histórico vazio.	History is empty.	Historial vacío.
+Sair	Log out	Salir
+Digite a senha para entrar.	Enter the password to sign in.	Escribe la contraseña para entrar.
+Senha	Password	Contraseña
+Entrar	Sign in	Entrar
+Organização automática	Automatic organizing	Organización automática
+As músicas que chegam na pasta vigiada são analisadas e pesquisadas. Só as que o Tagwise tem certeza vão para a biblioteca; as outras vão para a pasta _Revisar, dentro da pasta vigiada.	Songs that arrive in the watched folder are analyzed and searched. Only the ones Tagwise is sure about go to the library; the others go to the _Revisar folder, inside the watched folder.	Las canciones que llegan a la carpeta vigilada se analizan y se buscan. Solo las que Tagwise tiene seguras van a la biblioteca; las demás van a la carpeta _Revisar, dentro de la carpeta vigilada.
+{0}Configurar{1}	{0}Set up{1}	{0}Configurar{1}
+Rodada iniciada. Atualize a página para acompanhar.	Run started. Refresh the page to follow it.	Ronda iniciada. Actualice la página para seguirla.
+Já tem uma rodada em andamento. Espere ela terminar.	A run is already in progress. Wait for it to finish.	Ya hay una ronda en curso. Espere a que termine.
+ligada	on	activada
+desligada	off	desactivada
+rodando agora	running now	ejecutándose ahora
+{0}Pasta vigiada:{1} {2}	{0}Watched folder:{1} {2}	{0}Carpeta vigilada:{1} {2}
+{0}Biblioteca:{1} {2}	{0}Library:{1} {2}	{0}Biblioteca:{1} {2}
+{0}A cada:{1} {2} min	{0}Every:{1} {2} min	{0}Cada:{1} {2} min
+{0}Próxima rodada:{1} {2}	{0}Next run:{1} {2}	{0}Próxima ronda:{1} {2}
+Rodar agora	Run now	Ejecutar ahora
+Arquivos que mudaram nos últimos 2 minutos ficam para a próxima rodada (podem estar chegando ainda). Nada é apagado: as duas organizações dá para desfazer na página da tarefa.	Files changed in the last 2 minutes wait for the next run (they may still be arriving). Nothing is deleted: both organizations can be undone on the task page.	Los archivos que cambiaron en los últimos 2 minutos quedan para la próxima ronda (pueden estar llegando todavía). Nada se borra: las dos organizaciones se pueden deshacer en la página de la tarea.
+Desfez uma rodada? As músicas voltam para a pasta vigiada e a próxima rodada as manda para _Revisar.	Undid a run? The songs go back to the watch folder and the next run sends them to _Revisar.	¿Deshiciste una ronda? Las canciones vuelven a la carpeta vigilada y la próxima ronda las manda a _Revisar.
+Últimas rodadas	Latest runs	Últimas rondas
+Encontradas	Found	Encontradas
+Na biblioteca	In the library	En la biblioteca
+Aviso	Note	Aviso
+{0}Organização{1}	{0}Organization{1}	{0}Organización{1}
+{0}Revisão{1}	{0}Review{1}	{0}Revisión{1}
+{0}Análise{1}	{0}Scan{1}	{0}Análisis{1}
+Nenhuma rodada ainda. Rodadas sem músicas novas não aparecem aqui.	No runs yet. Runs without new songs are not listed here.	Ninguna ronda todavía. Las rondas sin canciones nuevas no aparecen aquí.
+Organizar{0}	Organize{0}	Organizar{0}
+Automático{0}	Automatic{0}	Automático{0}
+De tempos em tempos o Tagwise analisa a pasta vigiada, pesquisa as músicas e {0}move{1} para a biblioteca só as que tem certeza, com as tags corrigidas, capa e letra. As outras vão para a pasta _Revisar, dentro da pasta vigiada. Acompanhe em {2}Automático{3}.	From time to time Tagwise analyzes the watched folder, searches the songs and {0}moves{1} to the library only the ones it is sure about, with fixed tags, cover and lyrics. The others go to the _Revisar folder, inside the watched folder. Follow it in {2}Automatic{3}.	De vez en cuando Tagwise analiza la carpeta vigilada, busca las canciones y {0}mueve{1} a la biblioteca solo las que tiene seguras, con las etiquetas corregidas, portada y letra. Las demás van a la carpeta _Revisar, dentro de la carpeta vigilada. Siga en {2}Automático{3}.
+{0}Ligar a organização automática{1}	{0}Turn on automatic organizing{1}	{0}Activar la organización automática{1}
+Só funciona com as duas pastas preenchidas.	Only works with both folders filled in.	Solo funciona con las dos carpetas completadas.
+Pasta vigiada	Watched folder	Carpeta vigilada
+Ex.: /mnt/musica/_MOVER	E.g.: /mnt/musica/_MOVER	Ej.: /mnt/musica/_MOVER
+Biblioteca (destino)	Library (destination)	Biblioteca (destino)
+Ex.: /mnt/musica/Storage	E.g.: /mnt/musica/Storage	Ej.: /mnt/musica/Storage
+Rodar a cada (minutos)	Run every (minutes)	Ejecutar cada (minutos)
+Começou	Started	Empezó
+Terminou	Finished	Terminó
+Use o usuário admin e a senha de antes.	Use the admin username and your previous password.	Usa el usuario admin y la contraseña de antes.
+Entre com o seu usuário e a sua senha.	Sign in with your username and password.	Entra con tu usuario y tu contraseña.
+Usuário	Username	Usuario
+{0}Esqueci a senha{1}	{0}Forgot my password{1}	{0}Olvidé mi contraseña{1}
+Recuperar acesso	Recover access	Recuperar acceso
+Digite o seu usuário, o código de recuperação e escolha uma senha nova.	Enter your username and recovery code, then choose a new password.	Escribe tu usuario y el código de recuperación, y elige una contraseña nueva.
+Código de recuperação	Recovery code	Código de recuperación
+Código (K7QX2-…)	Code (K7QX2-…)	Código (K7QX2-…)
+Senha nova	New password	Contraseña nueva
+Senha nova (mínimo 8 caracteres)	New password (at least 8 characters)	Contraseña nueva (mínimo 8 caracteres)
+Trocar a senha	Change password	Cambiar la contraseña
+{0}Voltar ao login{1}	{0}Back to sign in{1}	{0}Volver al inicio de sesión{1}
+Perfil	Profile	Perfil
+Perfil salvo.	Profile saved.	Perfil guardado.
+Senha trocada. Os outros aparelhos precisam entrar de novo.	Password changed. Other devices must sign in again.	Contraseña cambiada. Los otros dispositivos deben entrar de nuevo.
+Todos os outros aparelhos saíram.	All other devices were signed out.	Todos los otros dispositivos cerraron sesión.
+Pronto.	Done.	Listo.
+Nome	Name	Nombre
+Salvar nome e usuário	Save name and username	Guardar nombre y usuario
+Senha atual	Current password	Contraseña actual
+Senha nova (mín. 8)	New password (min. 8)	Contraseña nueva (mín. 8)
+Repita a senha nova	Repeat the new password	Repite la contraseña nueva
+Gerar um código novo invalida o anterior.	Generating a new code invalidates the previous one.	Generar un código nuevo invalida el anterior.
+Você ainda não tem um código de recuperação. Gere um e guarde.	You do not have a recovery code yet. Generate one and keep it safe.	Aún no tienes un código de recuperación. Genera uno y guárdalo.
+Gerar novo código de recuperação	Generate new recovery code	Generar nuevo código de recuperación
+Aparelhos	Devices	Dispositivos
+Sair de todos os outros aparelhos	Sign out of all other devices	Cerrar sesión en todos los otros dispositivos
+Criar acesso	Create access	Crear acceso
+Primeiro acesso ao Tagwise. Crie o seu usuário e a sua senha; é só você que entra.	First time using Tagwise. Create your username and password; only you get in.	Primer acceso a Tagwise. Crea tu usuario y tu contraseña; solo tú entras.
+Seu nome	Your name	Tu nombre
+Usuário (para entrar)	Username (to sign in)	Usuario (para entrar)
+Senha (mínimo 8 caracteres)	Password (at least 8 characters)	Contraseña (mínimo 8 caracteres)
+Repetir a senha	Repeat the password	Repetir la contraseña
+Repita a senha	Repeat the password	Repite la contraseña
+Guarde este {0}código de recuperação{1}. Ele só aparece agora e é a única forma de criar uma senha nova se você esquecer a atual.	Keep this {0}recovery code{1}. It is shown only now and is the only way to set a new password if you forget the current one.	Guarda este {0}código de recuperación{1}. Solo aparece ahora y es la única forma de crear una contraseña nueva si olvidas la actual.
+{0}⬇ Baixar .txt{1}	{0}⬇ Download .txt{1}	{0}⬇ Descargar .txt{1}
+{0}Já guardei, continuar{1}	{0}I have saved it, continue{1}	{0}Ya lo guardé, continuar{1}
+{0}Voltar{1}	{0}Back{1}	{0}Volver{1}
+📲 Instalar o Tagwise	📲 Install Tagwise	📲 Instalar Tagwise
+Para instalar: Compartilhar → Adicionar à Tela de Início.	To install: Share → Add to Home Screen.	Para instalar: Compartir → Añadir a pantalla de inicio.
+🗂 Descartada	🗂 Discarded	🗂 Descartada
+trazer de volta	bring back	traer de vuelta
+🗑 Na lixeira	🗑 In the trash	🗑 En la papelera
+🗑 Apagada	🗑 Deleted	🗑 Eliminada
+⚑ Para revisar	⚑ To review	⚑ Para revisar
+desfazer	undo	deshacer
+⊘ Não organizar	⊘ Do not organize	⊘ No organizar
+Mais ações	More actions	Más acciones
+↩ Trazer de volta	↩ Bring back	↩ Traer de vuelta
+Esquece o que já foi achado e identifica do zero (som + internet), sem usar as tags do arquivo. O arquivo não muda.	Forgets what was found and identifies from scratch (sound + internet), ignoring the tags in the file. The file does not change.	Olvida lo encontrado e identifica desde cero (sonido + internet), sin usar las etiquetas del archivo. El archivo no cambia.
+↻ Limpar e buscar de novo	↻ Clear and search again	↻ Limpiar y buscar de nuevo
+Ignora as tags e identifica do zero	Ignores the tags and identifies from scratch	Ignora las etiquetas e identifica desde cero
+⚑ Tirar a marca de revisar	⚑ Remove the review mark	⚑ Quitar la marca de revisar
+⚑ Marcar para revisar	⚑ Mark for review	⚑ Marcar para revisar
+O Organizar não leva até tirar a marca	Organize skips it until the mark is removed	Organizar no la lleva hasta quitar la marca
+⊘ Voltar a organizar	⊘ Organize again	⊘ Volver a organizar
+Fica onde está, apagada na lista	Stays where it is, dimmed in the list	Se queda donde está, atenuada en la lista
+🗂 Mover para descarte	🗂 Move to discard	🗂 Mover a descarte
+Dá para trazer de volta	You can bring it back	Se puede traer de vuelta
+🗑 Apagar	🗑 Delete	🗑 Eliminar
+⚑ {0} músicas marcadas para revisar — o Organizar não leva essas. {1}Ver marcadas{2}	⚑ {0} songs marked for review — Organize does not take these. {1}Show marked{2}	⚑ {0} canciones marcadas para revisar — Organizar no las lleva. {1}Ver marcadas{2}
+Nenhuma música foi alterada: elas já foram descartadas/apagadas ou não estão mais no lugar.	No song was changed: they were already discarded/deleted or are no longer in place.	No se cambió ninguna canción: ya fueron descartadas/eliminadas o ya no están en su lugar.
+Música(s) apagada(s).	Song(s) deleted.	Canción(es) eliminada(s).
+Algumas não puderam ser apagadas (arquivo em uso ou sem permissão).	Some could not be deleted (file in use or no permission).	Algunas no se pudieron eliminar (archivo en uso o sin permiso).
+Marcadas ⚑	Marked ⚑	Marcadas ⚑
+Descartadas	Discarded	Descartadas
+Lixeira	Trash	Papelera
+A música continua aqui, mas o Organizar não a leva até você tirar a marca.	The song stays here, but Organize will not take it until you remove the mark.	La canción sigue aquí, pero Organizar no la lleva hasta que quites la marca.
+O Organizar pula esta música (ela fica onde está).	Organize skips this song (it stays where it is).	Organizar omite esta canción (se queda donde está).
+Move o arquivo para a pasta de descarte. Dá para trazer de volta.	Moves the file to the discard folder. You can bring it back.	Mueve el archivo a la carpeta de descarte. Se puede traer de vuelta.
+Tirar a marca	Remove the mark	Quitar la marca
+Motivo (opcional)	Reason (optional)	Motivo (opcional)
+Onde fica a pasta de descarte? As músicas descartadas vão para lá, na mesma estrutura de pastas, e dá para trazer de volta.	Where is the discard folder? Discarded songs go there, keeping the same folder structure, and you can bring them back.	¿Dónde está la carpeta de descarte? Las canciones descartadas van allí, con la misma estructura de carpetas, y se pueden traer de vuelta.
+Onde fica a pasta da lixeira? As músicas apagadas vão para lá e dá para trazer de volta até você esvaziar a lixeira.	Where is the trash folder? Deleted songs go there and you can bring them back until you empty the trash.	¿Dónde está la carpeta de la papelera? Las canciones eliminadas van allí y se pueden traer de vuelta hasta que vacíes la papelera.
+📂 Escolher pasta…	📂 Choose folder…	📂 Elegir carpeta…
+Você pode editar o nome sugerido. Isso fica guardado para as próximas vezes (e dá para mudar em Configurações).	You can edit the suggested name. It is saved for next time (and can be changed in Settings).	Puedes editar el nombre sugerido. Se guarda para las próximas veces (y se puede cambiar en Configuración).
+As músicas (e as letras .lrc/.txt do mesmo nome) vão para a pasta de descarte. Nada é apagado.	The songs (and the .lrc/.txt lyrics with the same name) go to the discard folder. Nothing is deleted.	Las canciones (y las letras .lrc/.txt con el mismo nombre) van a la carpeta de descarte. No se elimina nada.
+Em pasta local do Windows vai para a Lixeira do Windows; no NAS e em pastas de rede vai para a pasta da lixeira (dá para trazer de volta).	On a local Windows folder it goes to the Windows Recycle Bin; on the NAS and network folders it goes to the trash folder (you can bring it back).	En una carpeta local de Windows va a la Papelera de Windows; en el NAS y carpetas de red va a la carpeta de la papelera (se puede traer de vuelta).
+{0}Apagar definitivo — não tem volta{1}	{0}Delete permanently — no way back{1}	{0}Eliminar definitivamente — no se puede deshacer{1}
+O arquivo e a letra são apagados de vez, sem passar pela lixeira.	The file and the lyrics are deleted for good, without going to the trash.	El archivo y la letra se eliminan para siempre, sin pasar por la papelera.
+Continuar	Continue	Continuar
+Apagar definitivo	Delete permanently	Eliminar definitivamente
+Não organizar	Do not organize	No organizar
+Ainda não definida	Not set yet	Aún no definida
+Esvaziar a lixeira apaga de vez todos os arquivos dela. Isso não tem volta.	Emptying the trash permanently deletes every file in it. This cannot be undone.	Vaciar la papelera elimina para siempre todos sus archivos. No se puede deshacer.
+Lixeira: {0}{1} arquivos{2} · {3}	Trash: {0}{1} files{2} · {3}	Papelera: {0}{1} archivos{2} · {3}
+Pasta da lixeira	Trash folder	Carpeta de la papelera
+Pasta de descarte	Discard folder	Carpeta de descarte
+Pastas de descarte e lixeira	Discard and trash folders	Carpetas de descarte y papelera
+Trocar	Change	Cambiar
+Usadas pelas ações “Mover para descarte” e “Apagar” na revisão. Se ainda não estiverem definidas, o app pergunta na primeira vez. Escolha pastas separadas da biblioteca e da pasta vigiada.	Used by the “Move to discard” and “Delete” actions in the review. If they are not set yet, the app asks the first time. Choose folders separate from the library and the watched folder.	Usadas por las acciones “Mover a descarte” y “Eliminar” en la revisión. Si aún no están definidas, la app pregunta la primera vez. Elige carpetas separadas de la biblioteca y de la carpeta vigilada.
+🗑 Esvaziar lixeira	🗑 Empty trash	🗑 Vaciar papelera
+na fila	in queue	en cola
+com problema	with problems	con problemas
+Destino	Destination	Destino
+Preparando a lista de arquivos…	Preparing the file list…	Preparando la lista de archivos…
+Nenhum arquivo nesta tarefa.	No files in this task.	No hay archivos en esta tarea.
+concluída	done	terminada
+em andamento	in progress	en curso
+Nenhum problema até agora.	No problems so far.	Ningún problema hasta ahora.
+Próximas na fila	Next in queue	Siguientes en la cola
+já feitas (veja “Por pasta” para o resumo)	already done (see “By folder” for the summary)	ya hechas (vea “Por carpeta” para el resumen)
+Desfazendo agora	Undoing now	Deshaciendo ahora
+Movendo agora	Moving now	Moviendo ahora
+Por faixa	By track	Por pista
+Por pasta	By folder	Por carpeta
+Problemas	Problems	Problemas
+Zoom do quadro	Panel zoom	Zoom del panel
+Diminuir	Zoom out	Reducir
+Tamanho normal	Normal size	Tamaño normal
+Aumentar	Zoom in	Ampliar
+feitas	done	hechas
+desfeitas	undone	deshechas
+agora	now	ahora
+de	of	de
+feito	done	hecho
+problema	problem	problema
+parcial	partial	parcial
+aguardando	waiting	esperando
+movendo	moving	moviendo
+copiando	copying	copiando
+desfazendo	undoing	deshaciendo
+Movendo	Moving	Moviendo
+Copiando	Copying	Copiando
+Desfazendo	Undoing	Deshaciendo
+⚠ {0} desligada: {1}. As pesquisas seguem com as outras fontes. Para usar de novo, troque a chave e salve.	⚠ {0} turned off: {1}. Searches continue with the other sources. To use it again, change the key and save.	⚠ {0} desactivada: {1}. Las búsquedas siguen con las otras fuentes. Para usarla de nuevo, cambie la clave y guarde.
+Pasta para revisar e substituídas	Folder for review and replaced	Carpeta para revisar y sustituidas
+Vazio = dentro da pasta vigiada	Empty = inside the watched folder	Vacío = dentro de la carpeta vigilada
+Aqui ficam _Revisar e _Substituídas. Use uma pasta fora da pasta vigiada se outro app (ex.: Aurral) mexe nela.	_Revisar and _Substituídas are kept here. Use a folder outside the watched folder if another app (e.g. Aurral) changes it.	Aquí quedan _Revisar y _Substituídas. Use una carpeta fuera de la carpeta vigilada si otra app (ej.: Aurral) la modifica.
+[msg]
+lendo tags	reading tags	leyendo etiquetas
+lendo áudio	reading audio	leyendo audio
+som	sound	sonido
+busca online	online search	búsqueda en línea
+capa	cover	carátula
+letra	lyrics	letra
+qualidade	quality	calidad
+tags lidas	tags read	etiquetas leídas
+áudio lido	audio read	audio leído
+som lido	sound read	sonido leído
+busca feita	search done	búsqueda hecha
+capa verificada	cover checked	carátula verificada
+letra verificada	lyrics checked	letra verificada
+qualidade verificada	quality checked	calidad verificada
+Essa música já está na pasta de destino	This song is already in the destination folder	Esta canción ya está en la carpeta de destino
+Na fila	Queued	En cola
+Em andamento	Running	En curso
+Pausado	Paused	Pausado
+Concluído	Completed	Completado
+Falhou	Failed	Falló
+Cancelado	Cancelled	Cancelado
+Interrompido	Interrupted	Interrumpido
+Análise	Analysis	Análisis
+Organização	Organizing	Organización
+Desfazer	Undo	Deshacer
+Busca online	Online search	Búsqueda en línea
+Busca de capas	Cover search	Búsqueda de portadas
+Segunda opinião	Second opinion	Segunda opinión
+Identificação de álbuns	Album identification	Identificación de álbumes
+Checagem de qualidade	Quality check	Revisión de calidad
+Reconhecimento pelo som	Recognition by sound	Reconocimiento por el sonido
+Busca de letras	Lyrics search	Búsqueda de letras
+Leitura do som e qualidade	Reading sound and quality	Lectura de sonido y calidad
+Artista	Artist	Artista
+Título	Title	Título
+Álbum	Album	Álbum
+Artista do álbum	Album artist	Artista del álbum
+Ano	Year	Año
+Faixa	Track	Pista
+Disco	Disc	Disco
+Gênero	Genre	Género
+Total de faixas	Track total	Total de pistas
+Total de discos	Disc total	Total de discos
+Gravadora	Label	Sello
+Tipo de lançamento	Release type	Tipo de lanzamiento
+Código de barras	Barcode	Código de barras
+Compositor	Composer	Compositor
+calculando…	calculating…	calculando…
+menos de 1 s	less than 1 s	menos de 1 s
+Artista / Álbum / 01 - Título	Artist / Album / 01 - Title	Artista / Álbum / 01 - Título
+Artista / Ano - Álbum / 01 - Título	Artist / Year - Album / 01 - Title	Artista / Año - Álbum / 01 - Título
+Gênero / Artista / Álbum / 01 - Título	Genre / Artist / Album / 01 - Title	Género / Artista / Álbum / 01 - Título
+Artista / Artista - Título	Artist / Artist - Title	Artista / Artista - Título
+A-Z / Artista / Álbum / 01 - Título	A-Z / Artist / Album / 01 - Title	A-Z / Artista / Álbum / 01 - Título
+Personalizado (definido em Configurações)	Custom (defined in Settings)	Personalizado (definido en Configuración)
+Vários Artistas	Various Artists	Varios Artistas
+Artista desconhecido	Unknown Artist	Artista desconocido
+Sem título	Untitled	Sin título
+Sem gênero	No genre	Sin género
+Álbum identificado no {0} ({1} de {2} faixas)	Album identified on {0} ({1} of {2} tracks)	Álbum identificado en {0} ({1} de {2} pistas)
+Fora da lista oficial do álbum ({0})	Not in the album’s official track list ({0})	Fuera de la lista oficial del álbum ({0})
+não foi possível pesquisar o álbum: {0}	could not search the album: {0}	no se pudo buscar el álbum: {0}
+Extensão duplicada no nome do arquivo	Duplicate extension in the file name	Extensión duplicada en el nombre del archivo
+Grafia do álbum unificada para “{0}”	Album spelling unified to “{0}”	Escritura del álbum unificada como “{0}”
+Sem número de faixa	No track number	Sin número de pista
+Sem artista na tag	No artist in the tags	Sin artista en las etiquetas
+Sem artista na tag (usado o nome da pasta)	No artist in the tags (folder name used)	Sin artista en las etiquetas (se usó el nombre de la carpeta)
+Título da tag diferente do nome do arquivo	Title tag differs from the file name	El título de la etiqueta difiere del nombre del archivo
+Sem título na tag (usado o nome do arquivo)	No title in the tags (file name used)	Sin título en las etiquetas (se usó el nombre del archivo)
+Sem álbum na tag	No album in the tags	Sin álbum en las etiquetas
+Sem álbum (vai para Singles)	No album (goes to Singles)	Sin álbum (va a Singles)
+Álbum diferente das outras faixas da pasta (“{0}”)	Album differs from the other tracks in the folder (“{0}”)	Álbum diferente de las otras pistas de la carpeta (“{0}”)
+Possível duplicata	Possible duplicate	Posible duplicada
+Título limpo (número/artista removidos)	Title cleaned (number/artist removed)	Título limpiado (número/artista eliminados)
+Nome do arquivo com acentos quebrados (será corrigido)	File name has broken accents (will be fixed)	Nombre del archivo con acentos dañados (se corregirá)
+Arquivo ilegível: {0}	Unreadable file: {0}	Archivo ilegible: {0}
+Editado por você	Edited by you	Editado por ti
+Editado por você (em lote)	Edited by you (batch)	Editado por ti (en lote)
+capa não gravada ({0})	cover not written ({0})	portada no grabada ({0})
+chave recusada	key rejected	clave rechazada
+cole a chave primeiro	paste the key first	pega la clave primero
+fonte desconhecida	unknown source	fuente desconocida
+erro {0}	error {0}	error {0}
+fpcalc não encontrado	fpcalc not found	fpcalc no encontrado
+não foi possível ler o áudio	could not read the audio	no se pudo leer el audio
+Preparando...	Preparing...	Preparando...
+Contando arquivos...	Counting files...	Contando archivos...
+Analisando tags, nomes e pastas...	Analyzing tags, names and folders...	Analizando etiquetas, nombres y carpetas...
+Verificando quais músicas já têm letra...	Checking which songs already have lyrics...	Comprobando qué canciones ya tienen letra...
+Consultando o AcoustID...	Querying AcoustID...	Consultando AcoustID...
+Consultando o MusicBrainz...	Querying MusicBrainz...	Consultando MusicBrainz...
+Verificando quais músicas já têm capa...	Checking which songs already have a cover...	Comprobando qué canciones ya tienen portada...
+{0} de {1} músicas encontradas online	{0} of {1} songs found online	{0} de {1} canciones encontradas en línea
+{0} não encontradas	{0} not found	{0} no encontradas
+{0} com nome igual, mas som diferente (filtro “Som não confirma”)	{0} with the same name but different sound (“Sound mismatch” filter)	{0} con el mismo nombre pero sonido diferente (filtro “Sonido no coincide”)
+{0} não puderam ser pesquisadas	{0} could not be searched	{0} no se pudieron buscar
+{0} com diferenças (filtro “Diferenças” na Revisão)	{0} with differences (“Differences” filter in Review)	{0} con diferencias (filtro “Diferencias” en Revisión)
+{0} pelo ID do MusicBrainz	{0} by the MusicBrainz ID	{0} por el ID de MusicBrainz
+{0} sem nome (ficam para o reconhecimento pelo som)	{0} without a name (left for sound recognition)	{0} sin nombre (quedan para el reconocimiento por el sonido)
+Consultando o MusicBrainz pelo ID gravado nas músicas...	Querying MusicBrainz by the ID saved in the songs...	Consultando MusicBrainz por el ID guardado en las canciones...
+Confirmado pelo ID do MusicBrainz	Confirmed by the MusicBrainz ID	Confirmado por el ID de MusicBrainz
+Online diz: título “{0}” (pelo ID do MusicBrainz)	Online says: title “{0}” (by the MusicBrainz ID)	En línea dice: título “{0}” (por el ID de MusicBrainz)
+Online diz: artista “{0}” (pelo ID do MusicBrainz)	Online says: artist “{0}” (by the MusicBrainz ID)	En línea dice: artista “{0}” (por el ID de MusicBrainz)
+Online diz: faixa {0} (pelo ID do MusicBrainz)	Online says: track {0} (by the MusicBrainz ID)	En línea dice: pista {0} (por el ID de MusicBrainz)
+Nenhuma música para pesquisar nesta opção. Para refazer, escolha “Todas de novo”.	No songs to search with this option. To redo, choose “All again”.	No hay canciones para buscar con esta opción. Para repetir, elige “Todas de nuevo”.
+Sem conexão com a internet. Verifique e clique em “Retomar de onde parou”.	No internet connection. Check it and click “Resume where it stopped”.	Sin conexión a internet. Compruébala y haz clic en “Reanudar donde se detuvo”.
+A internet caiu no meio da pesquisa. Clique em “Retomar de onde parou”.	The connection was lost during the search. Click “Resume where it stopped”.	Se perdió la conexión durante la búsqueda. Haz clic en “Reanudar donde se detuvo”.
+Som e qualidade lidos em {0} músicas	Sound and quality read for {0} songs	Sonido y calidad leídos en {0} canciones
+{0} com alerta de qualidade. A pesquisa online agora confere pelo som.	{0} with quality alerts. The online search now checks by sound.	{0} con alerta de calidad. La búsqueda en línea ahora verifica por el sonido.
+{0} arquivo(s) não foram organizados. Use “Tentar de novo” abaixo.	{0} file(s) were not organized. Use “Try again” below.	{0} archivo(s) no se organizaron. Usa “Intentar de nuevo” abajo.
+Nome bate, som não confirma: {0}	Name matches, sound does not: {0}	El nombre coincide, el sonido no: {0}
+{0} de {1} músicas confirmadas em uma segunda fonte	{0} of {1} songs confirmed by a second source	{0} de {1} canciones confirmadas en una segunda fuente
+{0} de {1} álbuns identificados	{0} of {1} albums identified	{0} de {1} álbumes identificados
+{0} músicas atualizadas. Veja as faixas que faltam em Álbuns.	{0} songs updated. See missing tracks in Albums.	{0} canciones actualizadas. Mira las pistas que faltan en Álbumes.
+{0} de {1} músicas com algum alerta de qualidade (filtro “Qualidade” na Revisão).	{0} of {1} songs with a quality alert (“Quality” filter in Review).	{0} de {1} canciones con alguna alerta de calidad (filtro “Calidad” en Revisión).
+{0} de {1} músicas reconhecidas pelo som	{0} of {1} songs recognized by sound	{0} de {1} canciones reconocidas por el sonido
+Capa encontrada para {0} de {1} músicas sem capa. Ela é gravada nos arquivos ao organizar (com “Corrigir as tags”).	Covers found for {0} of {1} songs without one. They are written to the files when organizing (with “Fix tags”).	Portada encontrada para {0} de {1} canciones sin portada. Se graba en los archivos al organizar (con “Corregir las etiquetas”).
+Letra encontrada para {0} de {1} músicas sem letra. O .lrc é criado ao organizar (com “Levar letras”).	Lyrics found for {0} of {1} songs without them. The .lrc is created when organizing (with “Include lyrics”).	Letra encontrada para {0} de {1} canciones sin letra. El .lrc se crea al organizar (con “Llevar las letras”).
+Letras: {0} nova	Lyrics: {0} new	Letras: {0} nueva
+Letras: {0} novas	Lyrics: {0} new	Letras: {0} nuevas
+{0} já tinham	{0} already had them	{0} ya tenían
+{0} não existem no LRCLIB	{0} not on LRCLIB	{0} no existen en LRCLIB
+{0} não existem no LRCLIB nem no Vagalume	{0} not on LRCLIB or Vagalume	{0} no existen en LRCLIB ni en Vagalume
+{0} não existem no LRCLIB. O .lrc é criado ao organizar (com “Levar letras”).	{0} not on LRCLIB. The .lrc is created when organizing (with “Include lyrics”).	{0} no existen en LRCLIB. El .lrc se crea al organizar (con “Llevar las letras”).
+{0} não existem no LRCLIB nem no Vagalume. O .lrc é criado ao organizar (com “Levar letras”).	{0} not on LRCLIB or Vagalume. The .lrc is created when organizing (with “Include lyrics”).	{0} no existen en LRCLIB ni en Vagalume. El .lrc se crea al organizar (con “Llevar las letras”).
+{0} não puderam ser pesquisadas. O .lrc é criado ao organizar (com “Levar letras”).	{0} could not be searched. The .lrc is created when organizing (with “Include lyrics”).	{0} no se pudieron buscar. El .lrc se crea al organizar (con “Llevar las letras”).
+Pelo som (AcoustID) parece: {0}	By sound (AcoustID) it looks like: {0}	Por el sonido (AcoustID) parece: {0}
+Erro: {0}: {1}	Error: {0}: {1}	Error: {0}: {1}
+OSError: o arquivo mudou; analise a pasta de novo	OSError: the file changed; analyze the folder again	OSError: el archivo cambió; analiza la carpeta de nuevo
+o arquivo mudou; analise a pasta de novo	the file changed; analyze the folder again	el archivo cambió; analiza la carpeta de nuevo
+Erro: SearchError: {0}	Search error: {0}	Error de búsqueda: {0}
+Vagalume fora do ar agora	Vagalume is down right now	Vagalume no está disponible ahora
+sem resposta do Vagalume	no response from Vagalume	sin respuesta de Vagalume
+sem resposta de {0}	no response from {0}	sin respuesta de {0}
+limite do Deezer	Deezer limit reached	límite de Deezer
+{0} indisponível ({1})	{0} unavailable ({1})	{0} no disponible ({1})
+Online diz: álbum “{0}”	Online says: album “{0}”	En línea dice: álbum “{0}”
+Online diz: ano {0}	Online says: year {0}	En línea dice: año {0}
+Online diz: faixa {0}	Online says: track {0}	En línea dice: pista {0}
+Online diz: ano {0}, faixa {1}	Online says: year {0}, track {1}	En línea dice: año {0}, pista {1}
+Confirmado em {0} fontes ({1})	Confirmed by {0} sources ({1})	Confirmado en {0} fuentes ({1})
+Confirmado no {0}	Confirmed by {0}	Confirmado en {0}
+Som confirmado	Sound confirmed	Sonido confirmado
+Som não conferido (sem prévia)	Sound not checked (no preview)	Sonido no verificado (sin avance)
+o formato precisa ter {title}	the format must include {title}	el formato debe incluir {title}
+use só nomes de pasta, sem '..', ':' ou barra no começo	use folder names only, without '..', ':' or a leading slash	usa solo nombres de carpeta, sin '..', ':' ni barra al inicio
+chaves { } sem par	unmatched { } braces	llaves { } sin pareja
+campo desconhecido: {0}	unknown field: {0}	campo desconocido: {0}
+formato sem suporte para gravar tags	format does not support writing tags	formato sin soporte para grabar etiquetas
+tags não gravadas ({0})	tags not written ({0})	etiquetas no grabadas ({0})
+Arquivo de origem não existe mais	Source file no longer exists	El archivo de origen ya no existe
+Destino já existe	Destination already exists	El destino ya existe
+Letra não encontrada	Lyrics not found	Letra no encontrada
+Arquivo de destino não existe mais	Destination file no longer exists	El archivo de destino ya no existe
+Já existe um arquivo no local original	There is already a file at the original location	Ya existe un archivo en el lugar original
+Arquivo ilegível	Unreadable file	Archivo ilegible
+Duplicata (mantida a melhor versão)	Duplicate (best version kept)	Duplicada (se conserva la mejor versión)
+Já copiada antes	Already copied before	Ya copiada antes
+Nome repetido — numerado	Repeated name — numbered	Nombre repetido: numerado
+Já está no lugar certo	Already in the right place	Ya está en el lugar correcto
+Precisa de revisão	Needs review	Necesita revisión
+Não identificada	Not identified	No identificada
+Já existia um arquivo com esse nome — numerado	A file with that name already existed — numbered	Ya existía un archivo con ese nombre: numerado
+Qualidade baixa ({0} kbps)	Low quality ({0} kbps)	Calidad baja ({0} kbps)
+Taxa de amostragem baixa ({0} kHz)	Low sample rate ({0} kHz)	Frecuencia de muestreo baja ({0} kHz)
+Gravação mono	Mono recording	Grabación mono
+Erro ao decodificar: o arquivo parece corrompido	Decoding error: the file seems corrupted	Error al decodificar: el archivo parece dañado
+Possível alta resolução falsa (som só até {0} kHz, como um CD)	Possibly fake high resolution (sound only up to {0} kHz, like a CD)	Posible alta resolución falsa (sonido solo hasta {0} kHz, como un CD)
+Possível {0} convertido de MP3 (corte em {1} kHz, típico de 128 kbps)	Possible {0} converted from MP3 (cutoff at {1} kHz, typical of 128 kbps)	Posible {0} convertido de MP3 (corte en {1} kHz, típico de 128 kbps)
+Possível {0} convertido de MP3/AAC (corte em {1} kHz)	Possible {0} converted from MP3/AAC (cutoff at {1} kHz)	Posible {0} convertido de MP3/AAC (corte en {1} kHz)
+Formato não reconhecido	Unrecognized format	Formato no reconocido
+GitHub respondeu {0}	GitHub responded {0}	GitHub respondió {0}
+Tarefa não encontrada	Task not found	Tarea no encontrada
+Pasta não encontrada: {0}	Folder not found: {0}	Carpeta no encontrada: {0}
+Pasta não encontrada	Folder not found	Carpeta no encontrada
+Pasta não existe	Folder does not exist	La carpeta no existe
+Informe ao menos uma pasta.	Choose at least one folder.	Indica al menos una carpeta.
+Cadastre sua chave do AcoustID em Configurações → Fontes de dados	Add your AcoustID key in Settings → Data sources	Añade tu clave de AcoustID en Configuración → Fuentes de datos
+Reorganizar no lugar funciona quando a análise tem uma pasta de origem só.	Reorganize in place works when the analysis has a single source folder.	Reorganizar en el lugar funciona cuando el análisis tiene una sola carpeta de origen.
+Reorganizar no lugar precisa de uma pasta de origem só	Reorganize in place needs a single source folder	Reorganizar en el lugar necesita una sola carpeta de origen
+Escolha a pasta de destino.	Choose the destination folder.	Elige la carpeta de destino.
+Escolha a pasta de destino	Choose the destination folder	Elige la carpeta de destino
+O destino não pode ficar dentro da pasta de origem ao copiar.	When copying, the destination cannot be inside the source folder.	Al copiar, el destino no puede estar dentro de la carpeta de origen.
+Não foi possível criar a pasta de destino: {0}	Could not create the destination folder: {0}	No se pudo crear la carpeta de destino: {0}
+Nenhuma versão nova encontrada	No new version found	No se encontró una versión nueva
+Atualização automática só no app instalado	Automatic update only works in the installed app	La actualización automática solo funciona en la app instalada
+Falha ao baixar ({0})	Download failed ({0})	Error al descargar ({0})
+Falha ao buscar detalhes ({0})	Could not fetch details ({0})	Error al buscar detalles ({0})
+Janela de pastas indisponível	Folder window unavailable	Ventana de carpetas no disponible
+Início	Home	Inicio
+Área de Trabalho	Desktop	Escritorio
+Músicas	Music	Música
+Downloads	Downloads	Descargas
+Pasta fora das pastas permitidas: {0}	Folder outside the allowed folders: {0}	Carpeta fuera de las carpetas permitidas: {0}
+Pasta fora das pastas permitidas	Folder outside the allowed folders	Carpeta fuera de las carpetas permitidas
+Pasta de destino fora das pastas permitidas	Destination folder outside the allowed folders	Carpeta de destino fuera de las carpetas permitidas
+Entre com a senha	Sign in with the password	Entra con la contraseña
+Senha errada	Wrong password	Contraseña incorrecta
+Muitas tentativas erradas. Espere 5 minutos.	Too many wrong attempts. Wait 5 minutes.	Demasiados intentos fallidos. Espera 5 minutos.
+Host não permitido	Host not allowed	Host no permitido
+Acesso permitido só na rede local	Access allowed only on the local network	Acceso permitido solo en la red local
+agora	now	ahora
+A organização automática já está rodando.	Automatic organizing is already running.	La organización automática ya se está ejecutando.
+Pasta vigiada ou biblioteca fora das pastas permitidas.	Watched folder or library outside the allowed folders.	Carpeta vigilada o biblioteca fuera de las carpetas permitidas.
+A biblioteca não pode ficar dentro da pasta vigiada.	The library cannot be inside the watched folder.	La biblioteca no puede estar dentro de la carpeta vigilada.
+Tempo esgotado esperando as tarefas. A próxima rodada continua de onde parou.	Timed out waiting for the tasks. The next run continues where it stopped.	Tiempo agotado esperando las tareas. La próxima ronda continúa donde se detuvo.
+A tarefa #{0} não terminou. Nada foi movido; a próxima rodada tenta de novo.	Task #{0} did not finish. Nothing was moved; the next run tries again.	La tarea #{0} no terminó. No se movió nada; la próxima ronda lo intenta de nuevo.
+Usuário ou senha errados	Wrong username or password	Usuario o contraseña incorrectos
+As senhas não são iguais	The passwords do not match	Las contraseñas no coinciden
+A senha precisa ter pelo menos 8 caracteres	The password must have at least 8 characters	La contraseña debe tener al menos 8 caracteres
+A senha nova precisa ter pelo menos 8 caracteres	The new password must have at least 8 characters	La contraseña nueva debe tener al menos 8 caracteres
+Senha atual errada	Wrong current password	Contraseña actual incorrecta
+Crie o acesso primeiro	Create access first	Crea el acceso primero
+Usuário inválido (sem espaços, até 64 caracteres)	Invalid username (no spaces, up to 64 characters)	Usuario no válido (sin espacios, hasta 64 caracteres)
+Usuário ou código errado	Wrong username or code	Usuario o código incorrectos
+Acesso criado	Access created	Acceso creado
+Você já está dentro.	You are already signed in.	Ya has entrado.
+Senha trocada	Password changed	Contraseña cambiada
+Este é o seu novo código de recuperação. O antigo não vale mais.	This is your new recovery code. The old one no longer works.	Este es tu nuevo código de recuperación. El anterior ya no vale.
+Novo código de recuperação	New recovery code	Nuevo código de recuperación
+O código anterior não vale mais.	The previous code no longer works.	El código anterior ya no vale.
+Pedido de outro site recusado	Request from another site refused	Solicitud de otro sitio rechazada
+Conta ilegível — veja a pasta de dados	Account unreadable — check the data folder	Cuenta ilegible — revisa la carpeta de datos
+Sua conta ainda não foi criada. Saia e entre de novo com o usuário admin.	Your account has not been created yet. Sign out and sign in again as admin.	Tu cuenta aún no se ha creado. Cierra sesión y entra de nuevo como admin.
+Marca inválida	Invalid mark	Marca no válida
+Confirme para esvaziar a lixeira	Confirm to empty the trash	Confirma para vaciar la papelera
+Não foi possível criar a pasta	Could not create the folder	No se pudo crear la carpeta
+Marcada para revisar	Marked for review	Marcada para revisar
+Não organizar	Do not organize	No organizar
+Descartada/apagada	Discarded/deleted	Descartada/eliminada
+Pasta da lixeira não definida	Trash folder not set	Carpeta de la papelera no definida
+A lixeira não pode ser a raiz de uma unidade	The trash cannot be the root of a drive	La papelera no puede ser la raíz de una unidad
+A lixeira não pode ser uma pasta permitida nem estar acima dela	The trash cannot be an allowed folder or sit above one	La papelera no puede ser una carpeta permitida ni estar por encima de una
+Pasta inválida (vazia ou raiz de uma unidade)	Invalid folder (empty or a drive root)	Carpeta no válida (vacía o raíz de una unidad)
+A pasta de descarte e a da lixeira não podem ser a mesma nem ficar uma dentro da outra	The discard and trash folders cannot be the same or sit one inside the other	La carpeta de descarte y la de la papelera no pueden ser la misma ni estar una dentro de la otra
+Essa pasta contém a biblioteca, a pasta vigiada ou uma pasta analisada	This folder contains the library, the watched folder or an analyzed folder	Esta carpeta contiene la biblioteca, la carpeta vigilada o una carpeta analizada
+Essa pasta fica dentro da biblioteca, da pasta vigiada ou de uma pasta analisada	This folder is inside the library, the watched folder or an analyzed folder	Esta carpeta está dentro de la biblioteca, de la carpeta vigilada o de una carpeta analizada
+Essa pasta não tem a marca de lixeira do Tagwise	This folder does not have the Tagwise trash mark	Esta carpeta no tiene la marca de papelera de Tagwise
+Essa pasta tem músicas da biblioteca (segundo o histórico de análises)	This folder has library songs (according to the analysis history)	Esta carpeta tiene canciones de la biblioteca (según el historial de análisis)
+Já existe no destino em {0}	Already in the destination as {0}	Ya existe en el destino como {0}
+Troca a versão {0} (a antiga vai para {1})	Replaces the {0} version (the old one goes to {1})	Reemplaza la versión {0} (la antigua va a {1})
+Trocada pela versão {0}	Replaced by the {0} version	Reemplazada por la versión {0}
+A música não foi organizada	The song was not organized	La canción no fue organizada
+[js]
+Este computador	This computer	Este equipo
+💻 Unidades	💻 Drives	💻 Unidades
+.. (voltar)	.. (back)	.. (volver)
+Nenhuma subpasta.	No subfolders.	No hay subcarpetas.
+Aguardando a janela...	Waiting for the window...	Esperando la ventana...
+Abrindo o navegador de pastas do app	Opening the app’s folder browser	Abriendo el explorador de carpetas de la app
+Remover	Remove	Quitar
+Não foi possível abrir a pasta	Could not open the folder	No se pudo abrir la carpeta
+ Pausar	 Pause	 Pausar
+Áudio	Audio	Audio
+Não foi possível tocar este áudio	Could not play this audio	No se pudo reproducir este audio
+Sem conexão para procurar atualização	No connection to check for updates	Sin conexión para buscar actualizaciones
+Não foi possível verificar ({0})	Could not check ({0})	No se pudo comprobar ({0})
+Você já está na versão mais nova ({0})	You already have the latest version ({0})	Ya tienes la versión más reciente ({0})
+Atualizar para {0}	Update to {0}	Actualizar a {0}
+Tagwise {0} disponível	Tagwise {0} available	Tagwise {0} disponible
+Você usa a versão {0}. 	You are using version {0}. 	Usas la versión {0}.
+Deseja atualizar agora? O app fecha, instala e abre de novo sozinho.	Update now? The app closes, installs and reopens by itself.	¿Actualizar ahora? La app se cierra, se instala y se abre de nuevo sola.
+Baixe o instalador novo na página do GitHub.	Download the new installer from the GitHub page.	Descarga el nuevo instalador desde la página de GitHub.
+Atualizar agora	Update now	Actualizar ahora
+Abrir página de download	Open download page	Abrir página de descarga
+Baixando…	Downloading…	Descargando…
+erro	error	error
+Instalando… o app vai reabrir	Installing… the app will reopen	Instalando… la app se reabrirá
+Tentar de novo	Try again	Intentar de nuevo
+Falha: {0}	Failed: {0}	Error: {0}
+Chave funcionando. Clique em Salvar configurações.	Key works. Click Save settings.	La clave funciona. Haz clic en Guardar configuración.
+Não funcionou: {0}	It did not work: {0}	No funcionó: {0}
+Sem conexão para testar	No connection to test	Sin conexión para probar
+Pastas permitidas	Allowed folders	Carpetas permitidas

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% set active = 'organize' %}
+{% block content %}
+<div class="page-head"><div>
+  <h1>Organizar</h1>
+  <p class="sub" style="margin:0">Escolha onde as músicas organizadas vão ficar e veja a prévia antes de confirmar. {{ stats.total }} músicas na análise #{{ job_id }}.</p>
+</div><a class="btn" href="/review?job={{ job_id }}">← Voltar à revisão</a></div>
+
+{% if stats.flagged %}<div class="alert warn">⚑ {{ stats.flagged }} músicas marcadas para revisar — o Organizar não leva essas. <a href="/review?job={{ job_id }}&filter=flagged">Ver marcadas</a></div>{% endif %}
+{% if stats.issues %}<div class="alert warn">⚠️ Ainda há {{ stats.issues }} músicas marcadas para revisar. Você pode organizar mesmo assim (o app usa a melhor proposta) ou <a href="/review?job={{ job_id }}&filter=issues">revisar antes</a>.</div>{% endif %}
+
+<form method="get" action="/organize" id="org-form" data-busy="Gerando prévia…">
+<input type="hidden" name="job" value="{{ job_id }}"><input type="hidden" name="preview" value="1">
+<div class="grid g2">
+  <div class="card">
+    <h2>Pasta de destino</h2>
+    <div class="row">
+      <input class="input" id="dest" name="dest" value="{{ dest }}" placeholder="Clique em Procurar…" style="flex:1" {{ 'disabled' if mode == 'inplace' }}>
+      <button class="btn primary" type="button" onclick="mloPickInto('dest', this)">📂 Procurar…</button>
+      {% if not server_mode() %}<button class="btn" type="button" onclick="mloPickInto('dest', this, true)" title="Navegar no app">🗂️</button>{% endif %}
+    </div>
+    <p class="small" id="inplace-note" style="color:var(--accent)" {{ '' if mode == 'inplace' else 'hidden' }}>Reorganizar no lugar: as músicas serão arrumadas dentro da própria pasta de origem.</p>
+    <p class="muted small">Dica: escolha uma pasta nova/vazia, por ex. <code>Música Organizada</code>. Se ela não existir, será criada.</p>
+
+    <h2 style="margin-top:18px">Formato das pastas</h2>
+    <select name="pattern" onchange="this.form.dest.value && this.form.submit()">
+      {% for k, v in patterns.items() %}<option value="{{ k }}" {{ 'selected' if k == pattern }}>{{ v[0]|tr }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="card">
+    <h2>Como organizar</h2>
+    <div class="radio-cards" style="margin-bottom:12px">
+      <label><input type="radio" name="mode" value="copy" {{ 'checked' if mode != 'move' }}> <b>Copiar</b><br><span class="small muted">Recomendado. Originais ficam intactos.</span></label>
+      <label><input type="radio" name="mode" value="move" {{ 'checked' if mode == 'move' }}> <b>Mover</b><br><span class="small muted">Economiza espaço. Pode desfazer depois.</span></label>
+      <label style="grid-column:1/-1"><input type="radio" name="mode" value="inplace" {{ 'checked' if mode == 'inplace' }}> <b>Reorganizar no lugar</b><br><span class="small muted">Arruma as pastas dentro da própria origem, sem levar para outro lugar. Rápido no NAS. As tags são corrigidas nos arquivos originais (o Desfazer devolve nomes e tags).</span></label>
+    </div>
+    <label class="check"><input type="checkbox" name="write_tags" value="1" {{ 'checked' if write_tags }}><span><b>Corrigir as tags e gravar a capa</b><small>Grava artista, título, álbum, ano, faixa e a capa do álbum (quando encontrada online) nos arquivos de destino.</small></span></label>
+    <label class="check"><input type="checkbox" name="images" value="1" {{ 'checked' if images }}><span><b>Levar as imagens da pasta</b><small>Capas soltas (cover.jpg, folder.jpg, scans…) vão para a pasta do álbum.</small></span></label>
+    <label class="check"><input type="checkbox" name="lyrics" value="1" {{ 'checked' if lyrics }}><span><b>Levar as letras</b><small>Arquivos .lrc ou .txt com o mesmo nome da música vão junto e são renomeados igual.</small></span></label>
+    <label class="check"><input type="checkbox" name="skip_dups" value="1" {{ 'checked' if skip_dups }}><span><b>Pular duplicatas</b><small>Leva só a melhor versão de cada música ({{ stats.dups }} duplicatas).</small></span></label>
+    <label class="check"><input type="checkbox" name="include_unsure" value="1" {{ 'checked' if include_unsure }}><span><b>Incluir as com dúvida</b><small>Leva também as músicas que precisam de revisão. As não identificadas (sem artista) nunca vão.</small></span></label>
+    <button class="btn primary lg" type="submit" style="width:100%;justify-content:center;margin-top:6px">👁 Ver prévia</button>
+  </div>
+</div>
+</form>
+
+<div class="alert info" id="busy-note" hidden>⏳ Montando a prévia de {{ stats.total }} músicas. Em pasta de rede (NAS) isso pode levar alguns segundos.</div>
+{% if error %}<div class="alert bad">{{ error|tr }}</div>{% endif %}
+{% if plan is not none and mode == 'inplace' %}<div class="alert warn">⚠️ Reorganizar no lugar mexe nos seus arquivos originais. Na primeira vez, teste com uma pasta pequena. Duplicatas puladas e arquivos que não são música ficam onde estão.{% if write_tags %} Tags serão gravadas nos originais ({{ n_same }} já estão no lugar certo e só terão as tags corrigidas).{% endif %}</div>{% endif %}
+
+{% if plan is not none %}
+<div class="card">
+  <div class="page-head" style="margin-bottom:10px"><div>
+    <h2 style="margin:0">Prévia</h2>
+    <p class="muted" style="margin:4px 0 0">Destino: <code>{{ dest }}</code></p>
+  </div>
+  {% set verb = 'Reorganizar' if mode == 'inplace' else 'Mover' if mode == 'move' else 'Copiar' %}
+  {% set where = 'dentro da pasta de origem' if mode == 'inplace' else 'para a pasta de destino' %}
+  <form method="post" action="/organize" data-busy="Preparando…" onsubmit="return confirm('{{ verb }} {{ counts.ok + counts.warn }} músicas {{ where }}?')">
+    <input type="hidden" name="job" value="{{ job_id }}"><input type="hidden" name="dest" value="{{ dest }}">
+    <input type="hidden" name="pattern" value="{{ pattern }}"><input type="hidden" name="mode" value="{{ mode }}">
+    {% if write_tags %}<input type="hidden" name="write_tags" value="1">{% endif %}
+    {% if skip_dups %}<input type="hidden" name="skip_dups" value="1">{% endif %}
+    {% if images %}<input type="hidden" name="images" value="1">{% endif %}
+    {% if lyrics %}<input type="hidden" name="lyrics" value="1">{% endif %}
+    {% if include_unsure %}<input type="hidden" name="include_unsure" value="1">{% endif %}
+    <button class="btn primary lg" {{ 'disabled' if not (counts.ok + counts.warn) }}>✓ {{ 'Reorganizar' if mode == 'inplace' else 'Mover' if mode == 'move' else 'Copiar' }} {{ counts.ok + counts.warn }} músicas</button>
+  </form></div>
+  <div class="stats">
+    <div class="stat ok"><b>{{ counts.ok }}</b><span>prontas para ir</span></div>
+    <div class="stat warn"><b>{{ counts.warn }}</b><span>com nome ajustado</span></div>
+    <div class="stat"><b>{{ counts.skip }}</b><span>puladas</span></div>
+    <div class="stat"><b style="font-size:1.1em">≈ {{ tempo(t_est) }}</b><span>tempo estimado</span></div>
+    <div class="stat info"><b>{{ n_dirs }}</b><span>pastas</span></div>
+  </div>
+  {% if n_review %}<p class="muted small">⚠️ {{ n_review }} músicas precisam de revisão e ficaram de fora. <a href="/review?job={{ job_id }}&filter=issues">Revisar</a></p>{% endif %}
+  {% if images or lyrics %}<p class="muted small">Junto vão também: <b>{{ n_images }}</b> imagens e <b>{{ n_lyrics }}</b> letras.</p>{% endif %}
+  <div class="grid g2">
+    <div>
+      <h3>Como vai ficar</h3>
+      <div class="tree">
+        {% for d, files in tree %}<div class="d">📁 {{ d }}</div>{% for f in files %}<div class="f">{{ f }}</div>{% endfor %}{% endfor %}
+      </div>
+    </div>
+    <div>
+      <h3>Detalhes</h3>
+      <div class="tbl-wrap" style="max-height:520px;overflow:auto;box-shadow:none"><table>
+        <tr><th>Origem</th><th>Situação</th></tr>
+        {% for p in plan if p.status != 'ok' %}
+        <tr><td><div class="fn small">{{ p.src|fname }}</div>{% if p.dst %}<div class="fd">→ {{ p.dst|fname }}</div>{% endif %}</td>
+          <td><span class="badge {{ 'b-warn' if p.status == 'warn' else 'b-mute' }}">{{ p.note|tr }}</span></td></tr>
+        {% else %}<tr><td colspan="2" class="muted">Tudo certo — nenhum ajuste necessário.</td></tr>{% endfor %}
+      </table></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+<script>
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => {
+  const inplace = document.querySelector('input[name=mode]:checked').value === 'inplace';
+  document.getElementById('dest').disabled = inplace;
+  document.getElementById('inplace-note').hidden = !inplace;
+}));
+</script>
+{% endblock %}

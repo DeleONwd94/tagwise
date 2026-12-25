@@ -1,0 +1,46 @@
+{% set c = counts %}
+<div class="mv-counts">
+  <span class="chip ok">✓ {{ c.ok }} {{ 'desfeitas'|tr if job.kind == 'undo' else 'feitas'|tr }}</span>
+  {% if active %}<span class="chip run">⟳ {{ c.run }} {{ verb|lower|tr }} {{ 'agora'|tr }}</span>{% endif %}
+  <span class="chip">⏳ {{ c.wait }} {{ 'na fila'|tr }}</span>
+  <span class="chip {{ 'bad' if c.bad else '' }}">✗ {{ c.bad }} {{ 'com problema'|tr }}</span>
+  {% if root %}<span class="small muted">{{ 'Destino'|tr }}: <b>{{ root }}</b></span>{% endif %}
+</div>
+{% if not total %}
+<p class="muted small" style="margin:6px 0 0">{{ 'Preparando a lista de arquivos…'|tr if active else 'Nenhum arquivo nesta tarefa.'|tr }}</p>
+{% elif view == 'folders' %}
+<table class="live-tbl mv-tbl">
+{% for g in folders %}
+<tr class="{{ 'done' if g.state == 'ok' else '' }}">
+  <td class="mv-folder">📁 <b>{{ g.to }}</b></td>
+  <td class="mv-bar"><div class="bar"><div style="width:{{ g.pct }}%"></div></div></td>
+  <td class="small nowrap">{{ g.ok }} {{ 'de'|tr }} {{ g.n }}</td>
+  <td><span class="chip {{ 'ok' if g.state == 'ok' else 'run' if g.state == 'run' else 'bad' if g.state == 'bad' else '' }}">{{ ('✓ ' ~ 'concluída'|tr) if g.state == 'ok' else ('⟳ ' ~ 'em andamento'|tr) if g.state == 'run' else ('✗ ' ~ g.bad ~ ' ' ~ 'com problema'|tr) if g.state == 'bad' else ('◐ ' ~ 'parcial'|tr) if g.state == 'part' else ('⏳ ' ~ 'aguardando'|tr) }}</span></td>
+</tr>
+{% endfor %}
+</table>
+{% if more %}<p class="small muted" style="margin:8px 0 0">+ {{ more }} {{ 'pastas'|tr }}</p>{% endif %}
+{% elif view == 'errors' %}
+{% if not rows %}<p class="muted small" style="margin:6px 0 0">{{ 'Nenhum problema até agora.'|tr }}</p>{% else %}
+<table class="live-tbl mv-tbl">
+{% for o in rows %}
+<tr><td class="mv-name">{{ o.icon }} <b>{{ o.name }}</b><div class="small muted mv-path">{{ o.from }}</div></td>
+  <td class="small" style="color:var(--bad)">{{ (o.error or '')|tr }}</td></tr>
+{% endfor %}
+</table>{% endif %}
+{% else %}
+{% macro row(o, label) %}
+<tr class="{{ 'done' if o.state in ('ok', 'wait') and label != 'now' else '' }}">
+  <td class="mv-name">{{ o.icon }} <b>{{ o.name }}</b></td>
+  <td class="small mv-path"><span class="muted">{{ o.from }}</span> <span class="mv-arrow">→</span> {{ o.to }}</td>
+  <td class="nowrap"><span class="chip {{ 'ok' if o.state == 'ok' else 'run' if o.state == 'run' else 'bad' if o.state == 'bad' else '' }}" {% if o.error %}title="{{ o.error|tr }}"{% endif %}>{{ ('⟳ ' ~ verb|tr ~ '…') if o.state == 'run' else ('✓ ' ~ 'feito'|tr) if o.state == 'ok' else ('✗ ' ~ 'problema'|tr) if o.state == 'bad' else ('⏳ ' ~ 'na fila'|tr) }}</span></td>
+</tr>
+{% endmacro %}
+<table class="live-tbl mv-tbl">
+{% for o in now %}{{ row(o, 'now') }}{% endfor %}
+{% for o in done %}{{ row(o, 'done') }}{% endfor %}
+{% if next %}<tr><td colspan="3" class="small muted mv-sep">{{ 'Próximas na fila'|tr }}</td></tr>
+{% for o in next %}{{ row(o, 'next') }}{% endfor %}{% endif %}
+</table>
+{% if more %}<p class="small muted" style="margin:8px 0 0">+ {{ more }} {{ 'já feitas (veja “Por pasta” para o resumo)'|tr }}</p>{% endif %}
+{% endif %}

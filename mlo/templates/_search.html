@@ -1,0 +1,23 @@
+<div class="card search-card">
+  <h2 style="margin:0 0 4px">🌐 Pesquisar online</h2>
+  <p class="muted small" style="margin:0 0 12px">Só preenche o que falta e nunca muda o que você editou. Se a internet disser algo diferente, a música vai para o filtro <b>Diferenças</b> e você decide.</p>
+  <form method="post" action="/review/{{ sid }}/identify" class="row" style="align-items:end"
+        onsubmit="this.querySelectorAll('button').forEach(b => setTimeout(() => b.disabled = true))">
+    <label class="small muted">Quais músicas
+      <select class="input" name="scope" onchange="mloEst(this)">
+        {% set def = 'issues' if est.n.issues else 'missing' if est.n.missing else 'all' %}
+        {% for k, v in [('issues', 'Só com pendências'), ('missing', 'Não encontradas ainda'), ('failed', 'As que falharam'), ('all', 'Todas de novo')] %}
+        {% if est.n[k] or k == 'all' %}<option value="{{ k }}" data-fast="{{ tempo(est.n[k] * est.fast) }}" data-full="{{ tempo(est.n[k] * est.full) }}" {{ 'selected' if k == def }}>{{ v }} ({{ est.n[k] }})</option>{% endif %}
+        {% endfor %}
+      </select></label>
+    <button class="btn" name="fast" value="1" title="Para na primeira fonte que achar, começando pelo Deezer">⚡ Rápida · ≈ <span data-est="fast">{{ tempo(est.n[def] * est.fast) }}</span></button>
+    <button class="btn primary" name="fast" value="" title="Pergunta a todas as fontes e confere uma com a outra">🔎 Completa · ≈ <span data-est="full">{{ tempo(est.n[def] * est.full) }}</span></button>
+  </form>
+  <p class="muted small" style="margin:10px 0 0">Rápida: a primeira fonte que achar. Completa: todas as fontes, com mais dados e mais confiança. Até umas 200 músicas, a completa costuma valer a pena.</p>
+</div>
+<script>
+function mloEst(sel) {
+  const o = sel.selectedOptions[0];
+  sel.form.querySelectorAll('[data-est]').forEach(e => e.textContent = o.dataset[e.dataset.est]);
+}
+</script>

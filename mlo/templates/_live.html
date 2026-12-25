@@ -1,0 +1,14 @@
+{% if not rows %}
+<p class="muted small" style="margin:6px 0 0">{% if active %}Aguardando as primeiras músicas…{% else %}Sem detalhes desta tarefa (o quadro mostra só o que rodou desde que o Tagwise abriu).{% endif %}</p>
+{% else %}
+<table class="live-tbl">
+{% for r in rows %}
+<tr{% if not r.running %} class="done"{% endif %}>
+  <td class="live-name"><b>{{ r.name }}</b>{% if r.sub %}<div class="small muted">{{ r.sub }}</div>{% endif %}</td>
+  <td>{% for s in r.stages %}<span class="chip {{ 'ok' if s.state == 'ok' else 'run' if s.state == 'run' else 'bad' if s.state == 'bad' else '' }}">{{ '✓' if s.state == 'ok' else '⟳' if s.state == 'run' else '✗' if s.state == 'bad' else '–' }} {% if s.state == 'run' %}{{ (s.text or labels.get(s.stage, s.stage))|tr }}…{% else %}{{ (s.text or (done.get(s.stage, s.stage) if s.state == 'ok' else 'não concluído'))|tr }}{% endif %}</span>{% endfor %}
+    {% if r.verdict %}<span class="badge {{ 'b-ok' if r.verdict == 'Pronta' else 'b-warn' }}">{{ r.verdict|tr }}</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</table>
+<p class="small muted" style="margin:8px 0 0">As que estão rodando ficam no topo, as últimas terminadas embaixo (as mais antigas somem para não pesar).</p>
+{% endif %}
