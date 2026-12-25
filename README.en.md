@@ -10,9 +10,9 @@ Identifies your songs, fixes their information and organizes your folders, alway
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-0f766e" alt="GPL-3.0"></a>
 </p>
 
-<p align="center"><b><a href="https://github.com/DeleONwd94/tagwise-releases/releases/latest">Download the latest version</a> · <a href="server/README.md">Install with Docker</a></b></p>
+<p align="center"><b><a href="https://github.com/DeleONwd94/tagwise-releases/releases/latest">Download the latest version</a> · <a href="server/README.en.md">Install with Docker</a></b></p>
 
-![Tagwise review list: current information next to the suggested fixes, with cover and status for each song](docs/img/revisao.png)
+![Tagwise review list: current information next to the suggested fixes, with cover and status for each song](docs/img/en/review.png)
 
 ## What it is
 
@@ -39,7 +39,7 @@ In **Copy** mode, the original files are not changed. Every run can be undone.
 ### 1. Analyze
 Choose the folders. This step is read-only.
 
-![Home screen, where folders are chosen](docs/img/inicio.png)
+![Home screen, where folders are chosen](docs/img/en/home.png)
 
 ### 2. Review
 See what will change, edit, listen and compare with online results. You can also check which tracks are missing from each album.
@@ -49,9 +49,9 @@ See what will change, edit, listen and compare with online results. You can also
 ### 3. Organize
 Check the folder preview before confirming.
 
-![Preview of folders organized by artist and album](docs/img/previa.png)
+![Preview of folders organized by artist and album](docs/img/en/preview.png)
 
-<sub>Screenshots show the Portuguese interface and a demo library with fictional artists and songs.</sub>
+<sub>Screenshots show a demo library with fictional artists and songs. The albums screen is in Portuguese.</sub>
 
 ## Installation
 
@@ -78,7 +78,7 @@ The same interface in your browser, with an account and password, plus a watched
 3. Run `docker compose up -d` and open `http://SERVER-IP:8767` from your local network.
 4. Create the account right away and save the recovery code, which is shown only once.
 
-Use it on your local network or through a VPN; avoid exposing it to the internet. The full [server guide](server/README.md) is in Portuguese.
+Use it on your local network or through a VPN; avoid exposing it to the internet. See the full [server guide](server/README.en.md).
 
 ## Privacy
 

@@ -1,3 +1,5 @@
+<p align="right"><b>Português</b> · <a href="README.en.md">English</a></p>
+
 # Tagwise Servidor (Docker)
 
 O mesmo Tagwise num contêiner: abre pelo navegador (PC ou celular), com conta e senha, e pode organizar sozinho uma pasta vigiada.
@@ -17,6 +19,7 @@ Para construir a imagem a partir do código, na raiz do repositório: `docker bu
 |---|---|
 | `TAGWISE_ROOTS` | pastas que o app pode ver, separadas por `:` |
 | `TAGWISE_HOSTS` | endereços aceitos, separados por vírgula (ex.: `192.168.1.50:8767,tagwise.example.com`) |
+| `TAGWISE_COUNTRY` | país da loja do iTunes nas pesquisas, com 2 letras (ex.: `US`, `PT`); padrão `BR` |
 | `TAGWISE_DATA` | pasta dos dados (banco, configurações); padrão `/data` |
 | `TAGWISE_PASSWORD` | só para quem vem da versão 1.2.0: senha antiga do painel, usada para criar a conta |
 | `TAGWISE_SERVER=1` | liga o modo servidor (já vem na imagem) |

@@ -93,7 +93,8 @@ window.T = (s, ...a) => ((window.T_DICT || {})[s] || s).replace(/\{(\d)\}/g, (m,
       ta.value = a.join("\n"); render();
     }
     root.querySelector("[data-pick]").onclick = e => pickFolder(add, e.currentTarget);
-    root.querySelector("[data-browse]").onclick = () => openBrowser(add);
+    const nav = root.querySelector("[data-browse]");  // não existe no modo servidor
+    if (nav) nav.onclick = () => openBrowser(add);
     const manual = root.querySelector("[data-manual]");
     root.querySelector("[data-add]").onclick = () => { if (manual.value.trim()) { add(manual.value.trim().replace(/^"|"$/g, "")); manual.value = ""; } };
     manual.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); root.querySelector("[data-add]").click(); } });

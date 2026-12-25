@@ -35,7 +35,10 @@ def system_lang() -> str:
 
 
 def system_country() -> str:
-    """País do Windows (define a loja do iTunes pesquisada). Brasil se não der para saber."""
+    """País do Windows ou TAGWISE_COUNTRY (define a loja do iTunes pesquisada). Brasil se não der para saber."""
+    env = os.environ.get("TAGWISE_COUNTRY", "").strip().upper()
+    if re.fullmatch("[A-Z]{2}", env):
+        return env
     if os.name == "nt":
         try:
             import ctypes

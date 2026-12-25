@@ -455,7 +455,9 @@ def analyze_job(conn: sqlite3.Connection, job_id: int) -> int:
         albumartist = r["albumartist"]
         if not albumartist:
             guessed.add("albumartist")
-            if di["count"] > 1 and di["aa_share"] >= 0.5:
+            # o artista da pasta só vale para o mesmo álbum: numa pasta misturada, cada álbum fica com o seu
+            other_album = album and di["album"] and key(album) != key(di["album"])
+            if di["count"] > 1 and di["aa_share"] >= 0.5 and not other_album:
                 albumartist = di["albumartist"]
             elif di["count"] > 3 and di["aa_share"] < 0.5 and album:
                 albumartist = tr("Vários Artistas")
