@@ -12,6 +12,46 @@
   <span class="step"><i>3</i> Organizar</span>
 </div>
 
+{% if setup %}
+<div class="card" id="quick-setup">
+  <h2>Comece por aqui: escolha uma pasta</h2>
+  <p class="muted" style="margin:-4px 0 14px;max-width:72ch">O Tagwise cria o resto dentro dela e já deixa tudo configurado. Nenhuma música é movida ou apagada agora.</p>
+  {% if setup_error %}<div class="alert bad">{{ setup_error|tr }}</div>{% endif %}
+  <form method="post" action="/quick-setup">
+    <h3>Pasta principal</h3>
+    <div class="row">
+      <input class="input" id="qs_base" name="base" value="{{ setup.base }}" required style="flex:1" aria-label="Pasta principal">
+      <button class="btn" type="button" onclick="mloPickInto('qs_base', this, {{ server_mode()|tojson }})">📂 Procurar…</button>
+    </div>
+    <ul class="muted small" style="margin:12px 0;padding-left:18px;line-height:1.8">
+      {% if server_mode() %}<li><b>{{ names.inbox }}</b> — onde você coloca as músicas novas</li>{% endif %}
+      <li><b>{{ names.library }}</b> — onde ficam as músicas organizadas</li>
+      {% if server_mode() %}<li><b>{{ names.review }}</b> — as que precisam da sua decisão</li>{% endif %}
+      <li><b>{{ names.discard }}</b> — as que você descartar na revisão</li>
+      {% if server_mode() %}<li><b>{{ names.trash }}</b> — as que você apagar, até esvaziar a lixeira</li>{% endif %}
+    </ul>
+    <details style="margin:10px 0" {{ 'open' if setup.library or setup.inbox }}><summary class="muted small" style="cursor:pointer">Já tenho uma biblioteca organizada</summary>
+      <div class="row" style="margin-top:8px">
+        <input class="input" id="qs_library" name="library" value="{{ setup.library }}" placeholder="Vazio = criar uma nova" style="flex:1" aria-label="Biblioteca">
+        <button class="btn" type="button" onclick="mloPickInto('qs_library', this, {{ server_mode()|tojson }})">📂 Procurar…</button>
+      </div>
+      <input type="hidden" name="inbox" value="{{ setup.inbox }}">
+    </details>
+    {% if server_mode() %}
+    <label class="check"><input type="checkbox" name="auto_on" value="1" {{ 'checked' if setup.auto }}><span><b>Organizar sozinho o que chegar na pasta de entrada</b><small>A cada 10 minutos. Só vai para a biblioteca o que o Tagwise identificar com certeza. Dá para desfazer.</small></span></label>
+    {% endif %}
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <button class="btn" type="submit" name="skip" value="1" formnovalidate>Agora não</button>
+      <button class="btn primary lg" type="submit">Criar as pastas e começar →</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+{% if ready %}
+<div class="alert ok">Tudo pronto. {% if ready.auto_watch %}Coloque músicas em <b>{{ ready.auto_watch }}</b> ou escolha abaixo onde elas estão.{% else %}Escolha abaixo onde estão as suas músicas.{% endif %} As organizadas vão para <b>{{ ready.default_dest }}</b>.</div>
+{% endif %}
+
+{% if not setup %}
 <div class="grid g2">
   <div class="card" id="scan-box">
     <h2>1. Escolha as pastas com suas músicas</h2>
@@ -78,4 +118,5 @@
   {% if clean %}<p class="muted small" style="margin:10px 0 0">Tarefas de antes de abrir o app ficam em <a href="/settings#historico">Configurações → Histórico</a>.</p>{% endif %}
 </div>
 <script>document.addEventListener("DOMContentLoaded", () => mloFolders("scan-box"));</script>
+{% endif %}
 {% endblock %}

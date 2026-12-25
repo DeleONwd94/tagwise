@@ -23,7 +23,7 @@ from mlo.auto import AutoOrganizer
 from mlo import i18n
 from mlo.i18n import tr
 from mlo.fingerprint import fpcalc_path as fingerprint_ok
-from mlo import discard, sound
+from mlo import discard, quicksetup, sound
 from mlo.jobs import SCOPES, SEARCHABLE, JobRunner
 from mlo.live import DONE as LIVE_DONE, LIVE, STAGES as LIVE_STAGES
 from mlo.tags import EXTRA_KEYS, EXTRA_PT, TAG_KEYS
@@ -120,8 +120,14 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
         i18n.use_templates(templates.env)
         app.state.runner = JobRunner(db_path)
         app.state.runner.auto_extras_on = lambda: bool(settings.load(base)["auto_extras"])
-        app.state.runner.skip_dirs = lambda: [Path(v) for k in ("discard_dir", "trash_dir")
-                                              if (v := str(settings.load(base).get(k) or "").strip())]
+
+        def skip_dirs() -> list[Path]:
+            """Não entram nas análises: descarte, lixeira e, na configuração rápida, a biblioteca (já organizada)
+            quando se analisa a pasta de cima. Analisar a própria biblioteca continua funcionando."""
+            s = settings.load(base)
+            keys = ("discard_dir", "trash_dir", *(("default_dest",) if s["setup_base"] else ()))
+            return [Path(v) for k in keys if (v := str(s.get(k) or "").strip())]
+        app.state.runner.skip_dirs = skip_dirs
         app.state.runner.recover_interrupted()
         # NAS: a pasta vigiada é organizada sozinha (só o que tem certeza)
         app.state.auto = AutoOrganizer(app.state.runner, base) if config.server() else None
@@ -245,13 +251,47 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
         return False
 
     # ---------- início ----------
-    def home_page(request: Request, error: str | None = None, roots: str = "", status: int = 200):
+    def home_page(request: Request, error: str | None = None, roots: str = "", status: int = 200,
+                  setup_form: dict | None = None, setup_error: str | None = None):
         nav = latest_scan(request)
         start = since(request)
         jobs = [j for j in runner(request).list_jobs(15) if j["id"] >= start]
+        s = prefs(request)
+        show = setup_form is not None or not error and quicksetup.pending(s, bool(runner(request).list_jobs(1)))
+        if not roots and not error and s["setup_base"] and s["auto_watch"]:  # a Entrada já vem escolhida se tem algo
+            try:
+                roots = s["auto_watch"] if any(Path(s["auto_watch"]).iterdir()) else ""
+            except OSError:
+                pass
         return render(request, "index.html",
                       {"jobs": jobs, "error": error, "roots": roots, "clean": bool(start),
+                       "setup": (setup_form or quicksetup.suggest()) if show else None, "setup_error": setup_error,
+                       "names": {**{k: quicksetup.name(k) for k in quicksetup.NAMES},
+                                 **{k: scanner.special_name(k, Path()) for k in scanner.SPECIAL}},
+                       "ready": request.query_params.get("ready") == "1" and s,
                        "nav_job": nav, "stats": stats(request, nav) if nav else None}, status)
+
+    @app.post("/quick-setup")
+    def quick_setup(request: Request, base: str = Form(""), library: str = Form(""), inbox: str = Form(""),
+                    auto_on: str = Form(""), skip: str = Form("")):
+        if skip:
+            settings.save(request.app.state.data_dir, {"setup_done": True})
+            return RedirectResponse("/", status_code=303)
+        try:
+            folders = quicksetup.plan(base, library, inbox)
+            live = [folders[k] for k in ("library", "inbox", "review") if k in folders]
+            for k in ("discard", "trash"):  # as mesmas travas da troca manual em Configurações
+                if k in folders:
+                    other = [folders["trash" if k == "discard" else "discard"]] if "trash" in folders else []
+                    why = discard.folder_problem(folders[k], live + _protected(request), other)
+                    if why:
+                        raise quicksetup.SetupError(why)
+            quicksetup.create(folders)
+        except quicksetup.SetupError as e:
+            form = {"base": base, "library": library, "inbox": inbox, "auto": bool(auto_on)}
+            return home_page(request, status=400, setup_form=form, setup_error=str(e))
+        settings.save(request.app.state.data_dir, quicksetup.values(folders, bool(auto_on)))
+        return RedirectResponse("/?ready=1", status_code=303)
 
     # ---------- instalar como app (PWA) ----------
     @app.get("/manifest.webmanifest")
@@ -272,8 +312,8 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
         return {"ok": True, "version": __version__}
 
     @app.get("/", response_class=HTMLResponse)
-    def home(request: Request):
-        return home_page(request)
+    def home(request: Request, setup: str = ""):
+        return home_page(request, setup_form=quicksetup.suggest() if setup else None)
 
     @app.post("/scan")
     def scan(request: Request, roots: str = Form("")):
@@ -929,7 +969,7 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
         out = [Path(v) for k in ("auto_watch", "auto_dest", "default_dest") if (v := str(s.get(k) or "").strip())]
         if str(s.get("auto_watch") or "").strip():  # _Revisar e _Substituídas guardam músicas: esvaziar não pode apagar
             hold = auto.hold_root(s, Path(s["auto_watch"]))
-            out += [hold / scanner.REVIEW_DIR, hold / scanner.REPLACED_DIR]
+            out += [hold / n for k in ("review", "replaced") for n in set(scanner.SPECIAL[k].values())]
         c = conn(request)
         try:
             for roots, kind, params in c.execute("SELECT roots, kind, params FROM jobs WHERE kind IN ('scan','organize')"):
@@ -968,7 +1008,7 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
             return folder, None
         roots = runner(request)._scan_roots(job_id)
         base = roots[0] if roots else Path.home()
-        name = "_Descarte" if key == "discard_dir" else "_LIXEIRA"
+        name = scanner.special_name("discard" if key == "discard_dir" else "trash", base)
         return "", JSONResponse({"need": key, "suggest": str(base / name)}, 409)
 
     def _back(f, job_id: int, extra: str = "") -> RedirectResponse:
@@ -1328,7 +1368,8 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
             else:
                 srcs = [Path(r) for r in roots]
                 d = Path(dest.strip().strip('"'))
-                if any(d == s or s in d.parents for s in srcs) and mode == "copy":
+                own = bool(s["setup_base"]) and str(d) == s["default_dest"] and d not in srcs  # fora das análises
+                if any(d == r or r in d.parents for r in srcs) and mode == "copy" and not own:
                     ctx["error"] = "O destino não pode ficar dentro da pasta de origem ao copiar."
                 else:
                     c = conn(request)

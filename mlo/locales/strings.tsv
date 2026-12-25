@@ -18,8 +18,8 @@ Por álbum	By album	Por álbum
 Leva também as músicas que precisam de revisão. As não identificadas (sem artista) nunca vão.	Also takes the songs that need review. Unidentified ones (no artist) never go.	Lleva también las canciones que necesitan revisión. Las no identificadas (sin artista) nunca van.
 ⚠️ {0} músicas precisam de revisão e ficaram de fora. {1}Revisar{2}	⚠️ {0} songs need review and were left out. {1}Review{2}	⚠️ {0} canciones necesitan revisión y se quedaron fuera. {1}Revisar{2}
 Nenhuma duplicata foi movida: os arquivos não estão mais nas pastas analisadas. Analise a pasta de novo.	No duplicates were moved: the files are no longer in the analyzed folders. Analyze the folder again.	No se movió ningún duplicado: los archivos ya no están en las carpetas analizadas. Analiza la carpeta de nuevo.
-Mover as cópias para a pasta _Duplicadas? Nada é apagado e dá para desfazer.	Move the copies to the _Duplicadas folder? Nothing is deleted and it can be undone.	¿Mover las copias a la carpeta _Duplicadas? No se borra nada y se puede deshacer.
-A melhor versão fica no lugar; as cópias vão para a pasta _Duplicadas (nada é apagado).	The best version stays in place; the copies go to the _Duplicadas folder (nothing is deleted).	La mejor versión se queda en su lugar; las copias van a la carpeta _Duplicadas (no se borra nada).
+Mover as cópias para a pasta _Duplicadas? Nada é apagado e dá para desfazer.	Move the copies to the _Duplicates folder? Nothing is deleted and it can be undone.	¿Mover las copias a la carpeta _Duplicadas? No se borra nada y se puede deshacer.
+A melhor versão fica no lugar; as cópias vão para a pasta _Duplicadas (nada é apagado).	The best version stays in place; the copies go to the _Duplicates folder (nothing is deleted).	La mejor versión se queda en su lugar; las copias van a la carpeta _Duplicadas (no se borra nada).
 Separar duplicadas	Set duplicates aside	Separar duplicados
 Seu arquivo · música inteira	Your file · full song	Tu archivo · canción completa
 Ouvir seu arquivo	Play your file	Escuchar tu archivo
@@ -359,7 +359,7 @@ Digite a senha para entrar.	Enter the password to sign in.	Escribe la contraseñ
 Senha	Password	Contraseña
 Entrar	Sign in	Entrar
 Organização automática	Automatic organizing	Organización automática
-As músicas que chegam na pasta vigiada são analisadas e pesquisadas. Só as que o Tagwise tem certeza vão para a biblioteca; as outras vão para a pasta _Revisar, dentro da pasta vigiada.	Songs that arrive in the watched folder are analyzed and searched. Only the ones Tagwise is sure about go to the library; the others go to the _Revisar folder, inside the watched folder.	Las canciones que llegan a la carpeta vigilada se analizan y se buscan. Solo las que Tagwise tiene seguras van a la biblioteca; las demás van a la carpeta _Revisar, dentro de la carpeta vigilada.
+As músicas que chegam na pasta vigiada são analisadas e pesquisadas. Só as que o Tagwise tem certeza vão para a biblioteca; as outras vão para a pasta _Revisar.	Songs that arrive in the watched folder are analyzed and searched. Only the ones Tagwise is sure about go to the library; the others go to the _Review folder.	Las canciones que llegan a la carpeta vigilada se analizan y se buscan. Solo las que Tagwise tiene seguras van a la biblioteca; las demás van a la carpeta _Revisar.
 {0}Configurar{1}	{0}Set up{1}	{0}Configurar{1}
 Rodada iniciada. Atualize a página para acompanhar.	Run started. Refresh the page to follow it.	Ronda iniciada. Actualice la página para seguirla.
 Já tem uma rodada em andamento. Espere ela terminar.	A run is already in progress. Wait for it to finish.	Ya hay una ronda en curso. Espere a que termine.
@@ -372,7 +372,7 @@ rodando agora	running now	ejecutándose ahora
 {0}Próxima rodada:{1} {2}	{0}Next run:{1} {2}	{0}Próxima ronda:{1} {2}
 Rodar agora	Run now	Ejecutar ahora
 Arquivos que mudaram nos últimos 2 minutos ficam para a próxima rodada (podem estar chegando ainda). Nada é apagado: as duas organizações dá para desfazer na página da tarefa.	Files changed in the last 2 minutes wait for the next run (they may still be arriving). Nothing is deleted: both organizations can be undone on the task page.	Los archivos que cambiaron en los últimos 2 minutos quedan para la próxima ronda (pueden estar llegando todavía). Nada se borra: las dos organizaciones se pueden deshacer en la página de la tarea.
-Desfez uma rodada? As músicas voltam para a pasta vigiada e a próxima rodada as manda para _Revisar.	Undid a run? The songs go back to the watch folder and the next run sends them to _Revisar.	¿Deshiciste una ronda? Las canciones vuelven a la carpeta vigilada y la próxima ronda las manda a _Revisar.
+Desfez uma rodada? As músicas voltam para a pasta vigiada e a próxima rodada as manda para _Revisar.	Undid a run? The songs go back to the watch folder and the next run sends them to _Review.	¿Deshiciste una ronda? Las canciones vuelven a la carpeta vigilada y la próxima ronda las manda a _Revisar.
 Últimas rodadas	Latest runs	Últimas rondas
 Encontradas	Found	Encontradas
 Na biblioteca	In the library	En la biblioteca
@@ -383,7 +383,7 @@ Aviso	Note	Aviso
 Nenhuma rodada ainda. Rodadas sem músicas novas não aparecem aqui.	No runs yet. Runs without new songs are not listed here.	Ninguna ronda todavía. Las rondas sin canciones nuevas no aparecen aquí.
 Organizar{0}	Organize{0}	Organizar{0}
 Automático{0}	Automatic{0}	Automático{0}
-De tempos em tempos o Tagwise analisa a pasta vigiada, pesquisa as músicas e {0}move{1} para a biblioteca só as que tem certeza, com as tags corrigidas, capa e letra. As outras vão para a pasta _Revisar, dentro da pasta vigiada. Acompanhe em {2}Automático{3}.	From time to time Tagwise analyzes the watched folder, searches the songs and {0}moves{1} to the library only the ones it is sure about, with fixed tags, cover and lyrics. The others go to the _Revisar folder, inside the watched folder. Follow it in {2}Automatic{3}.	De vez en cuando Tagwise analiza la carpeta vigilada, busca las canciones y {0}mueve{1} a la biblioteca solo las que tiene seguras, con las etiquetas corregidas, portada y letra. Las demás van a la carpeta _Revisar, dentro de la carpeta vigilada. Siga en {2}Automático{3}.
+De tempos em tempos o Tagwise analisa a pasta vigiada, pesquisa as músicas e {0}move{1} para a biblioteca só as que tem certeza, com as tags corrigidas, capa e letra. As outras vão para a pasta _Revisar. Acompanhe em {2}Automático{3}.	From time to time Tagwise analyzes the watched folder, searches the songs and {0}moves{1} to the library only the ones it is sure about, with fixed tags, cover and lyrics. The others go to the _Review folder. Follow it in {2}Automatic{3}.	De vez en cuando Tagwise analiza la carpeta vigilada, busca las canciones y {0}mueve{1} a la biblioteca solo las que tiene seguras, con las etiquetas corregidas, portada y letra. Las demás van a la carpeta _Revisar. Siga en {2}Automático{3}.
 {0}Ligar a organização automática{1}	{0}Turn on automatic organizing{1}	{0}Activar la organización automática{1}
 Só funciona com as duas pastas preenchidas.	Only works with both folders filled in.	Solo funciona con las dos carpetas completadas.
 Pasta vigiada	Watched folder	Carpeta vigilada
@@ -521,7 +521,27 @@ Desfazendo	Undoing	Deshaciendo
 ⚠ {0} desligada: {1}. As pesquisas seguem com as outras fontes. Para usar de novo, troque a chave e salve.	⚠ {0} turned off: {1}. Searches continue with the other sources. To use it again, change the key and save.	⚠ {0} desactivada: {1}. Las búsquedas siguen con las otras fuentes. Para usarla de nuevo, cambie la clave y guarde.
 Pasta para revisar e substituídas	Folder for review and replaced	Carpeta para revisar y sustituidas
 Vazio = dentro da pasta vigiada	Empty = inside the watched folder	Vacío = dentro de la carpeta vigilada
-Aqui ficam _Revisar e _Substituídas. Use uma pasta fora da pasta vigiada se outro app (ex.: Aurral) mexe nela.	_Revisar and _Substituídas are kept here. Use a folder outside the watched folder if another app (e.g. Aurral) changes it.	Aquí quedan _Revisar y _Substituídas. Use una carpeta fuera de la carpeta vigilada si otra app (ej.: Aurral) la modifica.
+Aqui ficam _Revisar e _Substituídas. Use uma pasta fora da pasta vigiada se outro app (ex.: Aurral) mexe nela.	_Review and _Replaced are kept here. Use a folder outside the watched folder if another app (e.g. Aurral) changes it.	Aquí quedan _Revisar y _Reemplazadas. Use una carpeta fuera de la carpeta vigilada si otra app (ej.: Aurral) la modifica.
+Comece por aqui: escolha uma pasta	Start here: choose one folder	Empieza aquí: elige una carpeta
+O Tagwise cria o resto dentro dela e já deixa tudo configurado. Nenhuma música é movida ou apagada agora.	Tagwise creates the rest inside it and sets everything up. No music is moved or deleted now.	Tagwise crea el resto dentro de ella y lo deja todo configurado. Ahora no se mueve ni se borra ninguna canción.
+Pasta principal	Main folder	Carpeta principal
+{0}{1}{2} — onde você coloca as músicas novas	{0}{1}{2}: where you drop new music	{0}{1}{2}: donde pones la música nueva
+{0}{1}{2} — onde ficam as músicas organizadas	{0}{1}{2}: where organized music lives	{0}{1}{2}: donde queda la música organizada
+{0}{1}{2} — as que precisam da sua decisão	{0}{1}{2}: songs that need your decision	{0}{1}{2}: las que necesitan tu decisión
+{0}{1}{2} — as que você descartar na revisão	{0}{1}{2}: songs you discard while reviewing	{0}{1}{2}: las que descartes en la revisión
+{0}{1}{2} — as que você apagar, até esvaziar a lixeira	{0}{1}{2}: songs you delete, until you empty the trash	{0}{1}{2}: las que borres, hasta vaciar la papelera
+Já tenho uma biblioteca organizada	I already have an organized library	Ya tengo una biblioteca organizada
+Biblioteca	Library	Biblioteca
+Vazio = criar uma nova	Empty = create a new one	Vacío = crear una nueva
+{0}Organizar sozinho o que chegar na pasta de entrada{1}	{0}Organize new music in the inbox automatically{1}	{0}Organizar solo lo que llegue a la carpeta de entrada{1}
+A cada 10 minutos. Só vai para a biblioteca o que o Tagwise identificar com certeza. Dá para desfazer.	Every 10 minutes. Only songs Tagwise identifies with certainty go to the library. You can undo it.	Cada 10 minutos. Solo va a la biblioteca lo que Tagwise identifique con certeza. Se puede deshacer.
+Agora não	Not now	Ahora no
+Criar as pastas e começar →	Create the folders and start →	Crear las carpetas y empezar →
+{0}Configurar as pastas de uma vez{1}	{0}Set up all folders at once{1}	{0}Configurar las carpetas de una vez{1}
+Tudo pronto.	All set.	Todo listo.
+Coloque músicas em {0}{1}{2} ou escolha abaixo onde elas estão.	Drop music in {0}{1}{2} or choose below where it is.	Pon música en {0}{1}{2} o elige abajo dónde está.
+Escolha abaixo onde estão as suas músicas.	Choose below where your music is.	Elige abajo dónde está tu música.
+As organizadas vão para {0}{1}{2}.	Organized songs go to {0}{1}{2}.	Las organizadas van a {0}{1}{2}.
 [msg]
 lendo tags	reading tags	leyendo etiquetas
 lendo áudio	reading audio	leyendo audio
@@ -766,6 +786,12 @@ Já existe no destino em {0}	Already in the destination as {0}	Ya existe en el d
 Troca a versão {0} (a antiga vai para {1})	Replaces the {0} version (the old one goes to {1})	Reemplaza la versión {0} (la antigua va a {1})
 Trocada pela versão {0}	Replaced by the {0} version	Reemplazada por la versión {0}
 A música não foi organizada	The song was not organized	La canción no fue organizada
+Escolha a pasta principal.	Choose the main folder.	Elige la carpeta principal.
+Use o caminho completo da pasta.	Use the full folder path.	Usa la ruta completa de la carpeta.
+A pasta principal não pode ficar dentro da biblioteca. Escolha a pasta de cima.	The main folder cannot be the library or be inside it. Choose the folder above it.	La carpeta principal no puede ser la biblioteca ni estar dentro de ella. Elige la carpeta de arriba.
+A pasta de entrada e a biblioteca precisam ser separadas.	The inbox and the library must be separate folders.	La carpeta de entrada y la biblioteca deben estar separadas.
+O Tagwise não consegue gravar em {0}. Ele roda como usuário {1}: ajuste PUID e PGID para o dono da pasta e recrie o contêiner.	Tagwise cannot write to {0}. It runs as user {1}: set PUID and PGID to the folder owner and recreate the container.	Tagwise no puede escribir en {0}. Se ejecuta como usuario {1}: ajusta PUID y PGID al dueño de la carpeta y vuelve a crear el contenedor.
+O Tagwise não consegue gravar em {0}. Escolha outra pasta.	Tagwise cannot write to {0}. Choose another folder.	Tagwise no puede escribir en {0}. Elige otra carpeta.
 [js]
 Este computador	This computer	Este equipo
 💻 Unidades	💻 Drives	💻 Unidades

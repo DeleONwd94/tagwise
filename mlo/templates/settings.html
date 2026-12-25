@@ -4,7 +4,7 @@
 <div class="page-head"><div>
   <h1>Configurações</h1>
   <p class="sub" style="margin:0">Preferências usadas como padrão nas próximas organizações.</p>
-</div><a class="btn" href="/">← Início</a></div>
+</div><div class="row"><span><a class="btn" href="/?setup=1">Configurar as pastas de uma vez</a></span><a class="btn" href="/">← Início</a></div></div>
 
 {% if saved %}<div class="alert ok">Configurações salvas.</div>{% endif %}
 {% if perr %}<div class="alert bad">O formato personalizado não foi salvo: {{ perr|tr }}.</div>{% endif %}
@@ -56,7 +56,7 @@
 {% if server_mode() %}
 <div class="card" id="automatico">
   <h2>Organização automática</h2>
-  <p class="muted" style="margin:-6px 0 14px;max-width:72ch">De tempos em tempos o Tagwise analisa a pasta vigiada, pesquisa as músicas e <b>move</b> para a biblioteca só as que tem certeza, com as tags corrigidas, capa e letra. As outras vão para a pasta _Revisar, dentro da pasta vigiada. Acompanhe em <a href="/auto">Automático</a>.</p>
+  <p class="muted" style="margin:-6px 0 14px;max-width:72ch">De tempos em tempos o Tagwise analisa a pasta vigiada, pesquisa as músicas e <b>move</b> para a biblioteca só as que tem certeza, com as tags corrigidas, capa e letra. As outras vão para a pasta _Revisar. Acompanhe em <a href="/auto">Automático</a>.</p>
   <label class="check"><input type="checkbox" name="auto_enabled" value="1" {{ 'checked' if s.auto_enabled }}><span><b>Ligar a organização automática</b><small>Só funciona com as duas pastas preenchidas.</small></span></label>
   <div class="grid g2" style="grid-template-columns:1fr 1fr;margin-top:10px">
     <div>

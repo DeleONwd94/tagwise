@@ -8,6 +8,7 @@ from pathlib import Path
 
 import mutagen
 
+from mlo import i18n
 from mlo.tags import EXTRA_KEYS, MBID_KEYS, TAG_KEYS, TagResult, read_mbids, read_tags
 
 AUDIO_EXTS = frozenset({".flac", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".wav",
@@ -50,7 +51,7 @@ def iter_audio_entries(roots: list[Path], skip=()) -> Iterator[tuple[Path, int, 
             for e in entries:
                 try:
                     if e.is_dir(follow_symlinks=False):
-                        if not e.name.startswith(".") and unicodedata.normalize("NFC", e.name) not in ("$RECYCLE.BIN", DUP_DIR, REVIEW_DIR, REPLACED_DIR, *HIDDEN_DIRS) \
+                        if not e.name.startswith(".") and unicodedata.normalize("NFC", e.name) not in SKIP_NAMES \
                                 and not (skipped and os.path.normcase(os.path.abspath(e.path)) in skipped):
                             subdirs.append(e.path)
                         continue
@@ -64,10 +65,24 @@ def iter_audio_entries(roots: list[Path], skip=()) -> Iterator[tuple[Path, int, 
             stack.extend(reversed(subdirs))
 
 
-DUP_DIR = "_Duplicadas"  # para onde "Separar duplicadas" move as cópias: não entra nas análises
-HIDDEN_DIRS = ("_Descarte", "_LIXEIRA")  # pastas de descarte/lixeira sugeridas: não entram nas análises
-REVIEW_DIR = "_Revisar"  # organização automática: o que precisa de revisão fica aqui (não entra nas análises)
-REPLACED_DIR = "_Substituídas"  # organização automática: a versão com perda trocada pela sem perda (não entra)
+# Pastas que o Tagwise cria, no idioma do app. Nenhuma delas entra nas análises, em nenhum idioma.
+SPECIAL = {
+    "dup": {"pt": "_Duplicadas", "en": "_Duplicates", "es": "_Duplicadas"},        # cópias separadas
+    "discard": {"pt": "_Descarte", "en": "_Discarded", "es": "_Descartadas"},
+    "trash": {"pt": "_LIXEIRA", "en": "_Trash", "es": "_Papelera"},
+    "review": {"pt": "_Revisar", "en": "_Review", "es": "_Revisar"},               # automática: com dúvida
+    "replaced": {"pt": "_Substituídas", "en": "_Replaced", "es": "_Reemplazadas"},  # automática: trocada pela sem perda
+}
+DUP_DIR, REVIEW_DIR, REPLACED_DIR = (SPECIAL[k]["pt"] for k in ("dup", "review", "replaced"))
+HIDDEN_DIRS = (*SPECIAL["discard"].values(), *SPECIAL["trash"].values())
+SKIP_NAMES = frozenset({"$RECYCLE.BIN"} | {n for v in SPECIAL.values() for n in v.values()})
+
+
+def special_name(kind: str, parent: Path) -> str:
+    """Nome da pasta especial em parent. Se já existe uma (de outro idioma ou versão), continua nela."""
+    names = SPECIAL[kind]
+    mine = names.get(i18n.lang(), names["en"])
+    return next((n for n in (mine, *names.values()) if (Path(parent) / n).is_dir()), mine)
 
 
 def iter_audio_files(roots: list[Path], skip=()) -> Iterator[Path]:

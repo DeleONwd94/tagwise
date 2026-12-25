@@ -1,129 +1,117 @@
-<p align="right"><b>Português</b> · <a href="README.en.md">English</a></p>
-<p align="center"><img src="installer/tagwise.png" width="88" alt="Ícone do Tagwise"></p>
+<p align="center"><img src="installer/tagwise.png" width="88" alt="Tagwise icon"></p>
 <h1 align="center">Tagwise</h1>
-<p align="center">Organizador de biblioteca musical para Windows e servidores Docker, de código aberto.<br>
-Identifica suas músicas, corrige as informações e organiza as pastas, sempre com a sua aprovação.</p>
+<p align="center">Open-source music library organizer for Windows and Docker.<br>
+Identifies your songs, fixes their tags and organizes your folders, always with your approval.</p>
 
 <p align="center">
-<a href="https://github.com/DeleONwd94/tagwise-releases/releases/latest"><img src="https://img.shields.io/github/v/release/DeleONwd94/tagwise-releases?label=vers%C3%A3o&color=2dd4bf" alt="Versão mais recente"></a>
-<a href="https://github.com/DeleONwd94/tagwise/actions/workflows/tests.yml"><img src="https://github.com/DeleONwd94/tagwise/actions/workflows/tests.yml/badge.svg" alt="Testes"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-0f766e" alt="GPL-3.0"></a>
+<a href="https://github.com/DeleONwd94/tagwise-releases/releases/latest"><img src="https://img.shields.io/github/v/release/DeleONwd94/tagwise-releases?label=version&color=2dd4bf" alt="Latest version"></a>
+<a href="https://github.com/DeleONwd94/tagwise/actions/workflows/tests.yml"><img src="https://github.com/DeleONwd94/tagwise/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-0f766e" alt="GPL-3.0"></a>
 </p>
 
-<p align="center"><b><a href="https://github.com/DeleONwd94/tagwise-releases/releases/latest">Baixar a versão mais recente</a> · <a href="server/README.md">Instalar com Docker</a></b></p>
+<p align="center"><b><a href="https://github.com/DeleONwd94/tagwise-releases/releases/latest/download/Tagwise-Setup.exe">Download for Windows</a> · <a href="#docker-nas-or-server">Install with Docker</a></b></p>
 
-![Lista de revisão do Tagwise: informações atuais ao lado das corrigidas, com capa e situação de cada música](docs/img/revisao.png)
+![Tagwise review list: current tags next to the suggested fixes, with the status of each song](docs/img/en/review.png)
 
-## O que é
+Music collections end up with missing artists, inconsistent album names, repeated tracks and messy folders. Tagwise reads each file, compares it with online sources and shows what it would change. You review, adjust if you like, and only then organize.
 
-Coleções de música costumam ter arquivos sem artista, álbuns com nomes diferentes, faixas repetidas e pastas desorganizadas. O Tagwise analisa cada arquivo, compara com fontes online e mostra o que propõe mudar. Você revisa, ajusta se quiser e só então organiza.
+**Your music is safe:** in **Copy** mode the original files are not changed, nothing is overwritten, and every organize run can be undone.
 
-No modo **Copiar**, os arquivos originais não são alterados. Toda organização pode ser desfeita.
-
-## Recursos
-
-| | |
-|---|---|
-| **Análise** | Compara metadados, nome do arquivo e pasta. Limpa títulos, unifica grafias de álbuns e encontra duplicatas. |
-| **Pesquisa online** | Consulta Deezer, iTunes e MusicBrainz sem cadastro. Discogs e Last.fm são opcionais, com a sua chave. |
-| **Conferência pelo som** | Compara o áudio do arquivo com a prévia oficial de 30 segundos. Se o nome bate mas o som não, apenas avisa. |
-| **Álbuns** | Compara com a lista oficial de faixas e mostra o que falta. |
-| **Qualidade** | Aponta bitrate baixo, FLAC possivelmente convertido de MP3, alta resolução falsa e arquivos corrompidos. |
-| **Capas e letras** | Busca capas e letras, sincronizadas quando disponíveis. |
-| **Organização** | Copia, move ou reorganiza no lugar, com prévia das pastas, formatos prontos ou personalizado e opção de desfazer. |
-| **Desempenho** | Lê várias músicas ao mesmo tempo e reduz o ritmo quando o computador está ocupado. Funciona com pastas de rede (NAS). |
-| **Idiomas** | Português do Brasil, inglês e espanhol. |
-
-## Como funciona
-
-### 1. Analisar
-Escolha as pastas. Esta etapa é somente leitura.
-
-![Tela inicial, com a escolha das pastas](docs/img/inicio.png)
-
-### 2. Revisar
-Veja o que vai mudar, edite, ouça e compare com os resultados online. Também dá para conferir quais faixas faltam em cada álbum.
-
-![Tela de álbuns, com as faixas que faltam](docs/img/albuns.png)
-
-### 3. Organizar
-Confira a prévia das pastas antes de confirmar.
-
-![Prévia da organização em pastas por artista e álbum](docs/img/previa.png)
-
-<sub>As imagens usam uma biblioteca de demonstração, com artistas e músicas fictícios.</sub>
-
-## Instalação
+## Install
 
 ### Windows
 
-1. Abra a [página da versão mais recente](https://github.com/DeleONwd94/tagwise-releases/releases/latest) e baixe `Tagwise-Setup-x.y.z.exe`.
-2. Execute o instalador. Não é preciso ser administrador.
-3. Abra o **Tagwise** pelo Menu Iniciar ou pela Área de Trabalho.
+1. [Download Tagwise-Setup.exe](https://github.com/DeleONwd94/tagwise-releases/releases/latest/download/Tagwise-Setup.exe) and run it. No administrator rights needed.
+2. Choose one folder. Tagwise creates the rest.
 
-> **"O Windows protegeu o computador"?** O instalador ainda não tem assinatura digital. Clique em **Mais informações** e depois em **Executar assim mesmo**.
+> **"Windows protected your PC"?** The installer is not digitally signed yet. Click **More info**, then **Run anyway**.
 
-**Idioma:** o Tagwise segue o idioma do Windows. Para trocar, abra **Configurações → Idioma**.
+Requires Windows 10 or 11. Tagwise tells you when there is a new version and asks before installing it.
 
-**Atualizações:** ao abrir, o Tagwise verifica se há versão nova e pergunta antes de instalar.
+### Docker (NAS or server)
 
-**Requisitos:** Windows 10 ou 11. Internet para as pesquisas online.
+Replace `/path/to/your/music` and run:
 
-### Docker (NAS ou servidor)
-
-A mesma interface no navegador, com conta e senha, e uma pasta vigiada que se organiza sozinha. Imagem: `ghcr.io/deleonwd94/tagwise` (amd64 e arm64). Siga o [guia do servidor](server/README.md) e use na rede local ou por VPN.
-
-## Privacidade
-
-- Suas músicas não são enviadas para a internet. A conferência com a prévia é feita no seu computador.
-- As pesquisas enviam informações como artista, título e álbum às fontes consultadas.
-- O reconhecimento pelo AcoustID é opcional e envia a impressão digital do áudio, não a música.
-- Chaves de acesso e histórico ficam guardados apenas no seu computador.
-
-## Eficiência em uso real
-
-O [relatório de eficiência](docs/RELATORIO_EFICIENCIA.md) mostra 13 dias de uso numa biblioteca de 27 mil músicas em NAS. Há também uma [avaliação com pontos fracos e comparação com o Picard](https://github.com/DeleONwd94/tagwise-releases/blob/main/docs/RELATORIO_TAGWISE.md).
-
-## Desenvolvimento
-
-Python 3.12, FastAPI, HTMX e SQLite, em janela própria com pywebview. O `run.bat` prepara o ambiente e abre o app no navegador.
-
-```
-.venv\Scripts\python -m pytest -q      # testes
-.venv\Scripts\python tagwise.py        # abre em janela própria
-build.bat                              # gera dist\Tagwise-Setup-<versão>.exe
+```bash
+docker run -d --name tagwise --restart unless-stopped -p 8767:8767 \
+  -v /path/to/your/music:/music -v tagwise-data:/data \
+  ghcr.io/deleonwd94/tagwise:latest
 ```
 
-Para reconhecer músicas pelo som, baixe o [fpcalc (Chromaprint)](https://acoustid.org/chromaprint) e coloque `fpcalc.exe` em `tools\`. Os testes do som e o `build.bat` precisam dele; o `build.bat` usa também o [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+Open `http://SERVER-IP:8767`, create your account, and choose one folder. There are no permissions to set up: Tagwise runs as the owner of your music folder.
 
-| Módulo | Responsabilidade |
+Prefer Compose, TrueNAS, Synology or Unraid? See the [server guide](server/README.md).
+
+## First run: one folder
+
+Tagwise asks for a single main folder, then creates and configures everything inside it.
+
+![First-run screen asking for one main folder, with the list of folders it will create](docs/img/en/setup.png)
+
+| Folder | What it is for | Windows | Docker |
+|---|---|:-:|:-:|
+| `Inbox` | drop new music here | | ✓ |
+| `Library` | your organized music | ✓ | ✓ |
+| `_Review` | songs that need your decision | | ✓ |
+| `_Discarded` | songs you discard while reviewing | ✓ | ✓ |
+| `_Trash` | songs you delete, until you empty it | * | ✓ |
+
+\* On a local Windows disk, deleted songs go to the Recycle Bin. `_Trash` is only created for network folders.
+
+Already have a library? Point to it on the same screen. You can change any folder later in **Settings**.
+
+## How it works
+
+**1. Analyze.** Choose where your music is. This step only reads files.
+
+![Home screen with the inbox folder already selected](docs/img/en/home.png)
+
+**2. Review.** See what will change, edit, listen and compare with online results. The Albums screen shows which tracks are missing.
+
+![Albums screen showing two missing tracks of an album](docs/img/en/albums.png)
+
+**3. Organize.** Check the folder preview, then confirm.
+
+![Preview of the new folders, by artist and album](docs/img/en/preview.png)
+
+<sub>Screenshots use a demo library with fictional artists and songs.</sub>
+
+## Features
+
+| | |
 |---|---|
-| `mlo/scanner.py`, `mlo/tags.py` | Leitura de arquivos e metadados |
-| `mlo/analyze.py` | Comparação local e propostas de correção |
-| `mlo/online.py`, `mlo/mb.py` | Pesquisa online e letras |
-| `mlo/sound.py`, `mlo/fingerprint.py` | Impressão digital e conferência pelo som |
-| `mlo/quality.py` | Qualidade do áudio |
-| `mlo/albums.py`, `mlo/covers.py` | Álbuns e capas |
-| `mlo/organize.py` | Organização e desfazer |
-| `mlo/jobs.py`, `mlo/perf.py` | Tarefas em segundo plano e paralelismo |
-| `mlo/auto.py` | Organização automática da pasta vigiada |
-| `mlo/auth.py`, `mlo/account.py` | Conta e acesso do modo servidor |
-| `mlo/web.py`, `mlo/desktop.py` | Interface e janela do aplicativo |
+| **Tag fixes** | Compares tags, file name and folder. Cleans titles, unifies album spellings and finds duplicates. |
+| **Online search** | Deezer, iTunes and MusicBrainz, with no sign-up. Discogs, Last.fm and AcoustID are optional, with your own key. |
+| **Sound check** | Compares your file with the official 30-second preview and warns you when the name matches but the sound does not. |
+| **Quality check** | Flags low bitrate, FLAC files probably converted from MP3, fake high resolution and corrupted files. |
+| **Covers and lyrics** | Finds both, with synced lyrics when available. |
+| **Organizing** | Copies, moves or reorganizes in place, with preset or custom folder formats. |
+| **Automatic inbox** (Docker) | Organizes what lands in `Inbox`. Songs it is not sure about go to `_Review`. |
+| **Languages** | English, Spanish and Brazilian Portuguese. |
 
-Os dados do app ficam em `%LOCALAPPDATA%\Tagwise`. Quer ajudar? Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+## Privacy
 
-## Limitações conhecidas
+- Your music is never uploaded, and there is no telemetry.
+- Searches send details such as artist, title and album to the online sources.
+- AcoustID is optional. It sends an audio fingerprint, not the song.
+- Keys and history stay on your computer or server.
 
-- Músicas regionais, inéditas ou pouco divulgadas podem não existir nas fontes online.
-- Nem toda música tem prévia para conferir o som, nem letra disponível.
-- As notas das versões são, na maioria, em português.
+## Known limitations
 
-## Problemas e sugestões
+- Regional, unreleased or little-known music may not exist in the online sources.
+- Not every song has a preview for the sound check, or lyrics.
+- The desktop app is Windows only. On macOS and Linux, use Docker.
 
-Abra uma [issue](https://github.com/DeleONwd94/tagwise/issues) informando a versão do Tagwise e o que aconteceu. Falhas de segurança: veja [SECURITY.md](SECURITY.md).
+## More
 
-## Licença
+- [How well it works on a real 27,000-song library](https://github.com/DeleONwd94/tagwise-releases/blob/main/docs/EFFICIENCY-REPORT.md)
+- [Strengths, weaknesses and comparison with MusicBrainz Picard](https://github.com/DeleONwd94/tagwise-releases/blob/main/docs/STRENGTHS-AND-WEAKNESSES.md)
+- [Using Tagwise with Aurral](https://github.com/DeleONwd94/tagwise-releases/blob/main/docs/USING-WITH-AURRAL.md)
+- [Development and contributing](CONTRIBUTING.md)
+- Found a problem? [Open an issue](https://github.com/DeleONwd94/tagwise/issues) with your Tagwise version and what happened. For security problems, see [SECURITY.md](SECURITY.md).
 
-[GPL-3.0](LICENSE) ou posterior. Você pode usar, estudar, mudar e redistribuir; versões modificadas que você distribuir precisam manter a mesma licença e o código aberto. Fora do repositório, o instalador inclui o [Chromaprint](https://acoustid.org/chromaprint) (fpcalc, com FFmpeg) e as bibliotecas Python de `requirements.txt`, cada uma com a sua licença; o [htmx](https://htmx.org) vem em `mlo/static/`.
+## License
 
-<sub>Deezer, iTunes, MusicBrainz, Discogs, Last.fm, AcoustID e LRCLIB pertencem aos seus respectivos donos. O Tagwise não é afiliado a esses serviços.</sub>
+[GPL-3.0](LICENSE) or later. The Windows installer also includes [Chromaprint](https://acoustid.org/chromaprint) (fpcalc, with FFmpeg) and the Python libraries in `requirements.txt`, each under its own license. [htmx](https://htmx.org) is in `mlo/static/`.
+
+<sub>Deezer, iTunes, MusicBrainz, Discogs, Last.fm, AcoustID and LRCLIB belong to their respective owners. Tagwise is not affiliated with these services.</sub>

@@ -24,6 +24,8 @@ DEFAULTS = {
     "auto_pattern": "artist_album",
     "discard_dir": "",        # para onde vão as músicas descartadas na revisão (vazio = pergunta na 1ª vez)
     "trash_dir": "",          # lixeira (NAS ou pasta de rede); vazio = pergunta na 1ª vez
+    "setup_done": False,      # configuração rápida feita ou dispensada
+    "setup_base": "",         # pasta principal escolhida nela
     "auto_interval": 10,      # minutos entre uma rodada e outra (mínimo 1)
 }
 

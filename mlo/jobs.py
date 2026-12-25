@@ -176,7 +176,7 @@ class JobRunner:
                 root = next((x for x in roots if organize.inside(src, x)), None)
                 if root is None or not src.exists():
                     continue
-                dst = root / scanner.DUP_DIR / Path(*src.parts[len(root.parts):])
+                dst = root / scanner.special_name("dup", root) / Path(*src.parts[len(root.parts):])
                 ops.append((r["id"], str(src), str(dst)))
                 for ext in (".lrc", ".txt"):
                     side = src.with_suffix(ext)

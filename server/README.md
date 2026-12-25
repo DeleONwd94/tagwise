@@ -1,45 +1,94 @@
-<p align="right"><b>Português</b> · <a href="README.en.md">English</a></p>
+# Tagwise Server (Docker)
 
-# Tagwise Servidor (Docker)
+Tagwise in a container: open it in the browser of any computer or phone, with your own account. It can also organize new music by itself.
 
-O mesmo Tagwise num contêiner: abre pelo navegador (PC ou celular), com conta e senha, e pode organizar sozinho uma pasta vigiada.
+## Install
 
-## Instalar
+You only need the path of your music folder.
 
-1. Baixe o [compose.yaml](compose.yaml) e ajuste as pastas e o `user` (o dono das músicas; `id -u` e `id -g` mostram os números).
-2. Crie a pasta dos dados com esse mesmo dono: `mkdir data && chown 1000:1000 data`.
-3. Rode `docker compose up -d`. No TrueNAS: **Apps → Discover → Custom App → Install via YAML**, com caminhos completos em `volumes`.
-4. Pela rede local, abra `http://IP-DO-SERVIDOR:8767`, crie a conta e guarde o **código de recuperação**, que aparece uma única vez.
+### Docker Compose
 
-Para construir a imagem a partir do código, na raiz do repositório: `docker build -t tagwise -f server/Dockerfile .`
+1. Save [compose.yaml](compose.yaml) in an empty folder.
+2. Replace `/path/to/your/music` with your folder. Keep the `:/music` at the end.
+3. Run `docker compose up -d`.
 
-## Variáveis
+### Docker command
 
-| Variável | Para quê |
+```bash
+docker run -d --name tagwise --restart unless-stopped -p 8767:8767 \
+  -v /path/to/your/music:/music -v tagwise-data:/data \
+  ghcr.io/deleonwd94/tagwise:latest
+```
+
+### TrueNAS, Synology, Unraid and Portainer
+
+| System | Where |
 |---|---|
-| `TAGWISE_ROOTS` | pastas que o app pode ver, separadas por `:` |
-| `TAGWISE_HOSTS` | endereços aceitos, separados por vírgula (ex.: `192.168.1.50:8767,tagwise.example.com`) |
-| `TAGWISE_COUNTRY` | país da loja do iTunes nas pesquisas, com 2 letras (ex.: `US`, `PT`); padrão `BR` |
-| `TAGWISE_DATA` | pasta dos dados (banco, configurações); padrão `/data` |
-| `TAGWISE_PASSWORD` | só para quem vem da versão 1.2.0: senha antiga do painel, usada para criar a conta |
-| `TAGWISE_SERVER=1` | liga o modo servidor (já vem na imagem) |
+| TrueNAS | **Apps → Discover Apps → Custom App → Install via YAML** |
+| Synology | **Container Manager → Project → Create** |
+| Unraid | the **Docker Compose Manager** plugin |
+| Portainer | **Stacks → Add stack** |
 
-## Organização automática
+Paste [compose.yaml](compose.yaml) and use **full paths** for both folders. Example: `/mnt/tank/apps/tagwise:/data` instead of `./tagwise-data:/data`.
 
-Em **Configurações → Organização automática**, escolha a pasta vigiada e a biblioteca. O que o Tagwise identifica com certeza vai para a biblioteca; o resto vai para `_Revisar`.
+## First run
 
-Se a pasta vigiada fica dentro da pasta de outro app, monte a pasta de cima: alguns apps apagam subpastas vazias, e um volume montado direto nela deixaria de funcionar. Veja também [Usando com o Aurral](https://github.com/DeleONwd94/tagwise-releases/blob/main/docs/USANDO-COM-AURRAL.md).
+1. Open `http://SERVER-IP:8767` and create your account.
+2. Save the **recovery code**. It is shown only once.
+3. Confirm the main folder. Tagwise creates `Inbox`, `Library`, `_Review`, `_Discarded` and `_Trash` in it and configures them.
+4. Drop music in `Inbox`, or choose any other folder inside `/music`, and click **Analyze**.
 
-## Segurança
+![First-run screen asking for one main folder](../docs/img/en/setup.png)
 
-- Use na rede local ou por VPN (WireGuard, Tailscale). O painel move e regrava arquivos, então evite deixá-lo aberto na internet.
-- **Crie a conta logo depois de instalar.** Enquanto ela não existe, quem estiver na rede local pode criá-la. Atrás de um proxy ou do Docker, um acesso de fora pode parecer local.
-- 5 senhas erradas do mesmo IP em 5 minutos bloqueiam esse IP por 5 minutos; 20 no total bloqueiam o login de todos por 5 minutos. O `X-Forwarded-For` é ignorado, porque pode ser falsificado: atrás de um proxy, o IP contado é o do proxy.
+**Already have a library?** Map the folder *above* it to `/music`. Then open **I already have an organized library** on this screen and choose it.
 
-## Conta e acesso
+**Music all over the main folder?** That works too: analyze `/music` itself. `Library` is skipped because it is already organized.
 
-- **Perfil** (Configurações → Perfil): trocar nome, usuário e senha, gerar outro código de recuperação e sair dos outros aparelhos.
-- **Esqueci a senha:** na tela de login, use o usuário e o código de recuperação. O código vale uma vez e gera outro.
-- **Último recurso:** apague o `account.json` da pasta de dados e crie a conta de novo.
-- **`account.json` ilegível:** o servidor responde 503 a tudo até você corrigir ou apagar o arquivo; ele nunca recria a conta sozinho.
-- **Vindo da 1.2.0 com `TAGWISE_PASSWORD`:** entre com o usuário `admin` e a senha antiga. Isso cria a conta e a variável deixa de ser usada.
+To see this screen again, open **Settings → Set up all folders at once**.
+
+## Automatic organizing
+
+Tick **Organize new music in the inbox automatically** on the first run, or turn it on later in **Settings → Automatic organizing**. Every 10 minutes, Tagwise moves the songs it identifies with certainty from `Inbox` to `Library`. The rest go to `_Review`. You can undo any run.
+
+If another app downloads into your inbox, keep `_Review` and `Library` outside that app's folder, because some apps delete files they did not create. See [Using Tagwise with Aurral](https://github.com/DeleONwd94/tagwise-releases/blob/main/docs/USING-WITH-AURRAL.md).
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| **"Tagwise cannot write to..."** | Run `ls -ln /path/to/your/music` on the server and set `PUID` and `PGID` to the two numbers shown for your files. Then run `docker compose up -d` again. |
+| **My folder is not in the list** | Tagwise only sees what is mapped to `/music`. Check the left side of that line in the compose file. |
+| **The page does not open** | Check that the container is running with `docker logs tagwise`, and that port 8767 is free. |
+| **Forgot the password** | Use your user and recovery code on the login page. Without the code, delete `account.json` from the data folder and create the account again. |
+
+## Update
+
+Run `docker compose pull && docker compose up -d`. Your settings stay in the data folder.
+
+Installations from before 1.2.0.9 keep working with no changes, including `user:` and separate library and inbox volumes.
+
+## Variables
+
+All are optional.
+
+| Variable | What it does |
+|---|---|
+| `PUID`, `PGID` | user and group Tagwise runs as. Default: the owner of your music folder, or `1000` if that is root |
+| `TZ` | time zone, such as `Europe/London` |
+| `TAGWISE_COUNTRY` | iTunes store used in searches, 2 letters (`US`, `GB`...). Default: `BR` |
+| `TAGWISE_ROOTS` | folders Tagwise may use, separated by `:`. Default: `/music` |
+| `TAGWISE_HOSTS` | accepted addresses, separated by commas (`192.168.1.50:8767,tagwise.example.com`). Empty accepts any |
+| `TAGWISE_DATA` | data folder. Default: `/data` |
+| `TAGWISE_PASSWORD` | only when upgrading from 1.2.0: the old panel password, used to create the account |
+
+## Security
+
+- Use it on your local network or through a VPN (WireGuard, Tailscale). Tagwise moves and rewrites files, so do not expose it to the internet.
+- **Create the account right after installing.** Until then, anyone on the local network can create it. Behind a proxy, outside access may look local.
+- The container starts as root only to pick the right user, then drops to it. Set `user: "UID:GID"` to never start as root. The folders must then already belong to that user.
+- Five wrong passwords from one address in 5 minutes block it for 5 minutes; 20 in total block login for everyone for 5 minutes. Behind a proxy, the counted address is the proxy's.
+- If `account.json` is unreadable, the server answers 503 until you fix or delete it. It never recreates the account by itself.
+
+## Build from source
+
+In the repository root: `docker build -t tagwise -f server/Dockerfile .`

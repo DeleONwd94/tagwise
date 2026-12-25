@@ -238,7 +238,7 @@ class AutoOrganizer:
         if safe:
             org = r.start_organize(scan, str(dest), s["auto_pattern"], "move", True, True, images=True, lyrics=True,
                                    include_unsure=False, file_ids=safe,
-                                   replace_dir=str(hold / scanner.REPLACED_DIR))
+                                   replace_dir=str(hold / scanner.special_name("replaced", hold)))
             res["organize_job"] = org
             self._record(run_id, organize_job=org)
             wait(org)
@@ -248,7 +248,7 @@ class AutoOrganizer:
         # as com dúvida e as que não foram (já estavam na biblioteca, erro...); "Não organizar" e as
         # descartadas ficam onde estão; "Para revisar" vai para _Revisar como as com dúvida
         if rest:
-            job = r.start_move_to(scan, rest, str(hold / scanner.REVIEW_DIR))
+            job = r.start_move_to(scan, rest, str(hold / scanner.special_name("review", hold)))
             if job:
                 res["review_job"] = job
                 self._record(run_id, review_job=job)

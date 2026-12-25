@@ -15,7 +15,8 @@ def client(tmp_path):
 
 def test_home_ok(client):
     r = client.get("/")
-    assert r.status_code == 200 and "Pastas de origem" in r.text
+    assert r.status_code == 200 and "Pasta principal" in r.text and "Pastas de origem" not in r.text  # primeiro uso
+    assert "Pastas de origem" in client.post("/quick-setup", data={"skip": "1"}).text
 
 
 def test_scan_invalid_folder(client, tmp_path):

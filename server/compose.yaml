@@ -1,17 +1,16 @@
-# Exemplo: ajuste as pastas (lado esquerdo dos volumes), o usuário e o fuso horário.
 services:
   tagwise:
     image: ghcr.io/deleonwd94/tagwise:latest
     container_name: tagwise
     restart: unless-stopped
-    user: "1000:1000"   # precisa poder ler e gravar nas pastas abaixo
     ports:
       - "8767:8767"
-    environment:
-      TAGWISE_ROOTS: /music/library:/music/inbox
-      # TAGWISE_HOSTS: 192.168.1.50:8767,tagwise.example.com
-      TZ: Etc/UTC
     volumes:
-      - ./data:/data
-      - /path/to/library:/music/library
-      - /path/to/inbox:/music/inbox
+      - /path/to/your/music:/music   # <-- the only line you need to change (keep ":/music")
+      - ./tagwise-data:/data         # settings and history
+    environment:
+      TZ: Etc/UTC
+      # Optional. By default Tagwise runs as the owner of your music folder.
+      # PUID: 1000
+      # PGID: 1000
+      # TAGWISE_COUNTRY: US          # iTunes store used in searches

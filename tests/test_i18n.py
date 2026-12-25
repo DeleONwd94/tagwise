@@ -78,7 +78,7 @@ def test_rows_are_complete_and_keep_placeholders():
 def _py_messages():
     """Textos de aviso que o Python monta e mostra: issues.append(...), JSON de erro, message=..."""
     out = set()
-    for name in ("analyze", "albums", "quality", "online", "jobs", "organize", "covers", "web"):
+    for name in ("analyze", "albums", "quality", "online", "jobs", "organize", "covers", "web", "quicksetup"):
         tree = ast.parse((MLO / f"{name}.py").read_text(encoding="utf-8"))
         for n in ast.walk(tree):
             vals = []
@@ -86,7 +86,7 @@ def _py_messages():
                     getattr(n.func.value, "id", "") in ("issues", "iss"):
                 vals = n.args
             elif isinstance(n, ast.Call) and getattr(n.func, "id", getattr(n.func, "attr", "")) in (
-                    "SearchError", "tr", "HTTPException"):
+                    "SearchError", "SetupError", "tr", "HTTPException"):
                 vals = n.args
             elif isinstance(n, ast.keyword) and n.arg in ("message", "note"):
                 vals = [n.value]
